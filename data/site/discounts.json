@@ -1,0 +1,67 @@
+{
+  "document_type": "site_page",
+  "page_name": "discounts",
+  "url": "https://nextleveled.com/discounts/",
+  "title": "Discounts for Veterans - Next Level Education",
+  "scraped_at": "2025-10-22T03:26:21.535145",
+  "date": "2025-01-01T00:00:00",
+  "content": "Discounts for Veterans - Next Level Education Skip to content Discounts Veteran DiscountsAt Next Level Education, we proudly support our veterans by offering exclusive discounts on our training programs. We recognize and appreciate the hard work and sacrifices you have made in service to our country. Our mission is to empower you on your journey to becoming a successful mortgage loan officer.With our comprehensive courses and dedicated support, we’re here to provide you with the skills and knowledge you need to thrive in the mortgage industry. Join us in taking the next step in your career, and let us help you achieve your professional goals. Together, we can make your ambitions a reality. For a 10% discount, enter the VET10 code at checkout. Company Packages Supporting the growth of your employees strengthens the foundation of your organization. Let us design a customized mortgage training program tailored to meet both your needs and those of your organization. Complete the form to have a Sales Representative reach out to you today! Name Company Name Company NMLS Id Email Tel Send × Inquire For Please enter a valid Name. Please enter a valid Email address. Please enter a valid mobile number using digits only. Submit Get in touch with us! Please enter a valid Name. Please enter a valid Email address. Please enter a valid mobile number using digits only. Message cannot be empty. Submit",
+  "content_length": 1407,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Discounts"
+    },
+    {
+      "level": 4,
+      "text": "Veteran Discounts"
+    },
+    {
+      "level": 4,
+      "text": "Company Packages"
+    },
+    {
+      "level": 4,
+      "text": "Inquire For"
+    },
+    {
+      "level": 4,
+      "text": "Get in touch with us!"
+    }
+  ],
+  "paragraphs": [
+    "At Next Level Education, we proudly support our veterans by offering exclusive discounts on our training programs. We recognize and appreciate the hard work and sacrifices you have made in service to our country. Our mission is to empower you on your journey to becoming a successful mortgage loan officer.",
+    "With our comprehensive courses and dedicated support, we’re here to provide you with the skills and knowledge you need to thrive in the mortgage industry. Join us in taking the next step in your career, and let us help you achieve your professional goals. Together, we can make your ambitions a reality. For a 10% discount, enter the VET10 code at checkout.",
+    "Supporting the growth of your employees strengthens the foundation of your organization.",
+    "Let us design a customized mortgage training program tailored to meet both your needs and those of your organization. Complete the form to have a Sales Representative reach out to you today!"
+  ],
+  "lists": [],
+  "links": [
+    {
+      "text": "Skip to content",
+      "url": "#content"
+    }
+  ],
+  "metadata": {
+    "description": "Join our mortgage training with veteran discounts. Boost your career today!"
+  },
+  "source": "nextleveled.com",
+  "optimized_for": [
+    "MemGPT",
+    "LlamaIndex",
+    "Qdrant"
+  ],
+  "keywords": [
+    "mortgage",
+    "loan",
+    "education",
+    "training"
+  ],
+  "topics": [
+    "mlo_training",
+    "success_tips",
+    "education",
+    "licensing"
+  ],
+  "content_type": "educational_tips"
+}

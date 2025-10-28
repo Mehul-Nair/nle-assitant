@@ -1,0 +1,86 @@
+# --- OS / Editors ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# --- Python: bytecode / builds / tooling ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+
+# Distributions
+build/
+dist/
+.eggs/
+*.egg-info/
+*.dist-info/
+
+# Virtual envs
+.venv/
+venv/
+ENV/
+env/
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+
+# Type checkers / linters
+.mypy_cache/
+.pytype/
+.dmypy.json
+.pyre/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+logs/
+*.log
+
+# --- Project specific (Python backend) ---
+chroma_db/
+indices/
+
+# Environment files (root + backend)
+.env
+.env.local
+.env.*.local
+
+# --- Node / Next.js (frontend) ---
+frontend/node_modules/
+frontend/.next/
+frontend/.turbo/
+frontend/.vercel/
+frontend/out/
+frontend/coverage/
+frontend/.eslintcache
+frontend/.cache/
+
+# Frontend env files
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# Frontend logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+
+# Playwright outputs
+frontend/test-results/
+frontend/playwright-report/
+frontend/playwright/.cache/
+
+# Misc caches
+**/.sass-cache/
+**/.nyc_output/

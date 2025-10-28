@@ -1,0 +1,78 @@
+{
+  "document_type": "site_page",
+  "page_name": "media",
+  "url": "https://nextleveled.com/media/",
+  "title": "Media - Next Level Education",
+  "scraped_at": "2025-10-22T03:26:18.275611",
+  "date": "2025-01-01T00:00:00",
+  "content": "Media - Next Level Education Skip to content Media Next Level Education Acquires Summit Mortgage Training May 15, 2025 NMLS-Approved Training and Continuing Education Provider Establishes Greater Presence in Eastern U.S. Marketplace Read More » Two Mortgage Industry Veterans Form Next Level Education April 7, 2025 NMLS-Approved Training and Continuing Education Provider Deploys Fresh Approach to Professional Development Read More » × Inquire For Please enter a valid Name. Please enter a valid Email address. Please enter a valid mobile number using digits only. Submit Get in touch with us! Please enter a valid Name. Please enter a valid Email address. Please enter a valid mobile number using digits only. Message cannot be empty. Submit",
+  "content_length": 744,
+  "headings": [
+    {
+      "level": 1,
+      "text": "Media"
+    },
+    {
+      "level": 3,
+      "text": "Next Level Education Acquires Summit Mortgage Training"
+    },
+    {
+      "level": 3,
+      "text": "Two Mortgage Industry Veterans Form Next Level Education"
+    },
+    {
+      "level": 4,
+      "text": "Inquire For"
+    },
+    {
+      "level": 4,
+      "text": "Get in touch with us!"
+    }
+  ],
+  "paragraphs": [
+    "NMLS-Approved Training and Continuing Education Provider Establishes Greater Presence in Eastern U.S. Marketplace",
+    "NMLS-Approved Training and Continuing Education Provider Deploys Fresh Approach to Professional Development"
+  ],
+  "lists": [],
+  "links": [
+    {
+      "text": "Skip to content",
+      "url": "#content"
+    },
+    {
+      "text": "Next Level Education Acquires Summit Mortgage Training",
+      "url": "https://nextleveled.com/media/next-level-education-acquires-summit-mortgage-training/"
+    },
+    {
+      "text": "Read More »",
+      "url": "https://nextleveled.com/media/next-level-education-acquires-summit-mortgage-training/"
+    },
+    {
+      "text": "Two Mortgage Industry Veterans Form Next Level Education",
+      "url": "https://nextleveled.com/media/two-mortgage-industry-veterans-form-next-level-education/"
+    },
+    {
+      "text": "Read More »",
+      "url": "https://nextleveled.com/media/two-mortgage-industry-veterans-form-next-level-education/"
+    }
+  ],
+  "metadata": {
+    "description": "Media Archive - Next Level Education"
+  },
+  "source": "nextleveled.com",
+  "optimized_for": [
+    "MemGPT",
+    "LlamaIndex",
+    "Qdrant"
+  ],
+  "keywords": [
+    "mortgage",
+    "education",
+    "training"
+  ],
+  "topics": [
+    "education",
+    "licensing"
+  ],
+  "content_type": "industry_analysis"
+}

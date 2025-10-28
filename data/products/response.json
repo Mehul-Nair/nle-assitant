@@ -1,0 +1,2920 @@
+[
+    {
+        "id": 16466,
+        "name": "Package: 4 Hour 2025 CE: 2-hour NJ & 2-hour Elective",
+        "slug": "package-2025-continuing-education-2-hour-nj-2-hour-elective",
+        "permalink": "https:\/\/nextleveled.com\/course\/package-2025-continuing-education-2-hour-nj-2-hour-elective\/",
+        "date_created": "2025-09-05T18:51:31",
+        "date_created_gmt": "2025-09-05T18:51:31",
+        "date_modified": "2025-10-23T15:11:34",
+        "date_modified_gmt": "2025-10-23T15:11:34",
+        "type": "variable",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "<p>This is a webinar course.&nbsp;&nbsp;Technical requirements:<\/p>\n<p>&nbsp;<\/p>\n<ul>\n<li>To attend this course, you must have a reliable high-speed internet connection and a working webcam.&nbsp;&nbsp;<\/li>\n<li>Your webcam is required to be on for the duration of the course, and you must be physically present and visible from the shoulders up for the entirety of the course.&nbsp;&nbsp;<\/li>\n<li>Important: You will&nbsp;<strong>not<\/strong>&nbsp;be permitted to attend this course without a working webcam.&nbsp;<\/li>\n<\/ul>\n<p class=\"ql-align-center\">\n \n<\/p>\n<p>Courses included in this package:<\/p>\n<p><strong>2 Hour NJ SAFE CE: New Jersey Mortgage Law<\/strong><\/p>\n<p><span>NMLS ID: <\/span> 17336<\/p>\n<p><span>This course provides New Jersey MLOs with essential knowledge of state mortgage laws, licensing requirements, ethical lending practices, and consumer protection regulations. Topics include compliance with the NJ Home Ownership Security Act (HOSA), advertising and fee restrictions, disciplinary actions by DOBI, and state housing initiatives. Through real-world applications, MLOs will learn to navigate legal requirements and maintain ethical, compliant mortgage practices.&nbsp;<\/span><\/p>\n<p><strong>2 Hour SAFE CE: Emerging Trends in Mortgage Fraud<\/strong><\/p>\n<p><span>NMLS ID: <\/span> 17328<\/p>\n<p>This course is designed to fulfill the SAFE Act requirement as a 2-hour general elective for continuing education. The course will explore the latest and most sophisticated forms of mortgage fraud. As&nbsp;technology continues to evolve the tactics used by fraudsters are evolving. In this course we will&nbsp;examine synthetic ID schemes, AI-generated document fraud, real estate investment scams, wire&nbsp;fraud, and crypto-based laundering. We will also discuss how the various agencies tasked with&nbsp;oversight and working to detect, investigate and prosecute cases of mortgage fraud.<\/p>\n",
+        "short_description": "<p>This course provides mortgage professionals with a comprehensive review of key state-specific regulations.<\/p>\n",
+        "sku": "API-course:14386706",
+        "price": "99",
+        "regular_price": "",
+        "sale_price": "",
+        "date_on_sale_from": null,
+        "date_on_sale_from_gmt": null,
+        "date_on_sale_to": null,
+        "date_on_sale_to_gmt": null,
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 13,
+        "virtual": false,
+        "downloadable": false,
+        "downloads": [],
+        "download_limit": -1,
+        "download_expiry": -1,
+        "external_url": "",
+        "button_text": "",
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 100000,
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "low_stock_amount": null,
+        "sold_individually": true,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "shipping_required": true,
+        "shipping_taxable": true,
+        "shipping_class": "",
+        "shipping_class_id": 0,
+        "reviews_allowed": true,
+        "average_rating": "0.00",
+        "rating_count": 0,
+        "upsell_ids": [],
+        "cross_sell_ids": [],
+        "parent_id": 0,
+        "purchase_note": "",
+        "categories": [
+            {
+                "id": 15,
+                "name": "Uncategorized",
+                "slug": "uncategorized"
+            }
+        ],
+        "brands": [],
+        "tags": [
+            {
+                "id": 11111,
+                "name": "Continuing Education",
+                "slug": "continuing-education"
+            }
+        ],
+        "images": [
+            {
+                "id": 26417,
+                "date_created": "2025-10-22T14:21:18",
+                "date_created_gmt": "2025-10-22T14:21:18",
+                "date_modified": "2025-10-22T14:21:18",
+                "date_modified_gmt": "2025-10-22T14:21:18",
+                "src": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-09-0520185721.35495721Welcome20NJ_ebd4a4521a42446498a20d98c279897d-8.png",
+                "name": "Package: 4 Hour 2025 CE: 2-hour NJ &#038; 2-hour Elective",
+                "alt": "",
+                "srcset": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-09-0520185721.35495721Welcome20NJ_ebd4a4521a42446498a20d98c279897d-8.png 330w, https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-09-0520185721.35495721Welcome20NJ_ebd4a4521a42446498a20d98c279897d-8-300x200.png 300w",
+                "sizes": "(max-width: 330px) 100vw, 330px",
+                "thumbnail": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-09-0520185721.35495721Welcome20NJ_ebd4a4521a42446498a20d98c279897d-8-300x220.png"
+            }
+        ],
+        "attributes": [
+            {
+                "id": 0,
+                "name": "Instance",
+                "slug": "Instance",
+                "position": 1,
+                "visible": true,
+                "variation": true,
+                "options": [
+                    "Default Instance",
+                    "Package: 2-hour NJ & 2-hour Elective October Session 1",
+                    "Package: 2-hour NJ & 2-hour Elective October Session 2",
+                    "Package: 2-hour NJ & 2-hour Elective November Session 1"
+                ]
+            }
+        ],
+        "default_attributes": [],
+        "variations": [
+            16498,
+            16499,
+            16500,
+            16501
+        ],
+        "grouped_products": [],
+        "menu_order": 0,
+        "price_html": "",
+        "related_ids": [
+            14006,
+            14509,
+            24281,
+            2612,
+            14118
+        ],
+        "meta_data": [
+            {
+                "id": 110207,
+                "key": "course_id",
+                "value": "course:14386706"
+            },
+            {
+                "id": 110208,
+                "key": "rating",
+                "value": "0"
+            },
+            {
+                "id": 110209,
+                "key": "ratings_count",
+                "value": "0"
+            },
+            {
+                "id": 110210,
+                "key": "type",
+                "value": "course"
+            },
+            {
+                "id": 110211,
+                "key": "format",
+                "value": "Webinar"
+            },
+            {
+                "id": 110212,
+                "key": "author",
+                "value": "1"
+            },
+            {
+                "id": 110213,
+                "key": "duration",
+                "value": "0"
+            },
+            {
+                "id": 110214,
+                "key": "banner_image",
+                "value": ""
+            },
+            {
+                "id": 110215,
+                "key": "overview",
+                "value": "This is a webinar course.\u00a0\u00a0Technical requirements: \u00a0 To attend this course, you must have a reliable high-speed internet connection and a working webcam.\u00a0\u00a0 Your webcam is required to be on for the duration of the course, and you must be physically present and visible from the shoulders up for the entirety of the course.\u00a0\u00a0 Important: You will\u00a0not\u00a0be permitted to attend this course without a working webcam.\u00a0 Courses included in this package: 2 Hour NJ SAFE CE: New Jersey Mortgage Law NMLS ID: 17336 This course provides New Jersey MLOs with essential knowledge of state mortgage laws, licensing requirements, ethical lending practices, and consumer protection regulations. Topics include compliance with the NJ Home Ownership Security Act (HOSA), advertising and fee restrictions, disciplinary actions by DOBI, and state housing initiatives. Through real-world applications, MLOs will learn to navigate legal requirements and maintain ethical, compliant mortgage practices.\u00a0 2 Hour SAFE CE: Emerging Trends in Mortgage Fraud NMLS ID: 17328 This course is designed to fulfill the SAFE Act requirement as a 2-hour general elective for continuing education. The course will explore the latest and most sophisticated forms of mortgage fraud. As\u00a0technology continues to evolve the tactics used by fraudsters are evolving. In this course we will\u00a0examine synthetic ID schemes, AI-generated document fraud, real estate investment scams, wire\u00a0fraud, and crypto-based laundering. We will also discuss how the various agencies tasked with\u00a0oversight and working to detect, investigate and prosecute cases of mortgage fraud."
+            },
+            {
+                "id": 110216,
+                "key": "date_updated",
+                "value": "2025-10-13T18:01:57.000Z"
+            },
+            {
+                "id": 110217,
+                "key": "state",
+                "value": "Published"
+            },
+            {
+                "id": 110218,
+                "key": "price",
+                "value": "99"
+            },
+            {
+                "id": 110219,
+                "key": "nmls_id",
+                "value": "17336,17328"
+            },
+            {
+                "id": 110220,
+                "key": "instances",
+                "value": "course:14386706_15096234,course:14386706_15096245,course:14386706_15096250,course:14386706_15096255"
+            },
+            {
+                "id": 110221,
+                "key": "min_start_date",
+                "value": "2025-11-06 13:30:00"
+            },
+            {
+                "id": 110222,
+                "key": "max_end_date",
+                "value": "2025-11-06 17:30:00"
+            },
+            {
+                "id": 110449,
+                "key": "_seo_setup_canonical_url",
+                "value": "https:\/\/nextleveled.com\/course\/package-2025-continuing-education-2-hour-nj-2-hour-elective\/"
+            },
+            {
+                "id": 110450,
+                "key": "ekit_post_views_count",
+                "value": "311"
+            },
+            {
+                "id": 160162,
+                "key": "_elementor_page_assets",
+                "value": []
+            }
+        ],
+        "stock_status": "instock",
+        "has_options": true,
+        "post_password": "",
+        "global_unique_id": "",
+        "_links": {
+            "self": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products\/16466",
+                    "targetHints": {
+                        "allow": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 14509,
+        "name": "2 DAY PACKAGE: 7 HOUR SAFE CE 2025 : PLUS 1 Hour FL",
+        "slug": "oct-package-8-hour-safe-2025-cont-education-fl",
+        "permalink": "https:\/\/nextleveled.com\/course\/oct-package-8-hour-safe-2025-cont-education-fl\/",
+        "date_created": "2025-08-21T16:02:29",
+        "date_created_gmt": "2025-08-21T16:02:29",
+        "date_modified": "2025-10-22T14:24:26",
+        "date_modified_gmt": "2025-10-22T14:24:26",
+        "type": "variable",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "<p>Technical requirements&nbsp;&nbsp;<\/p>\n<p>&nbsp;<\/p>\n<ul>\n<li>To attend this course, you must have a reliable high-speed internet connection and a working webcam.&nbsp;&nbsp;<\/li>\n<li>Your webcam is required to be on for the duration of the course, and you must be physically present and visible from the shoulders up for the entirety of the course.&nbsp;&nbsp;<\/li>\n<li>Important: You will&nbsp;<strong>not<\/strong>&nbsp;be permitted to attend this course without a working webcam.&nbsp;<\/li>\n<\/ul>\n<p>\n \n<\/p>\n<p><strong>7 Hour SAFE Core: Essential Topics 2025&nbsp;<\/strong><\/p>\n<p>NMLS ID: 17140<\/p>\n<p>This 7-hour Continuing Education course provides essential knowledge for navigating the financial industry. Participants will explore critical topics, including&nbsp;<strong>Federal Laws<\/strong>,&nbsp;<strong>Ethics<\/strong>, and&nbsp;<strong>Non-Traditional Lending<\/strong>&nbsp;practices. These areas are designed to ensure compliance, protect consumers from harmful industry practices, and uphold professional standards. By mastering these frameworks, MLOs gain the knowledge and tools needed to ensure compliance, build trust with clients, and navigate the complexities of a highly regulated industry with confidence and integrity.&nbsp;<\/p>\n<p>\n \n<\/p>\n<p>1 Hour FL SAFE: Florida Mortgage Law<\/p>\n<p>NMLS Course ID#<span>17369<\/span><\/p>\n<p><span>\ufeffThis 1-hour Florida Continuing Education course provides mortgage professionals with a comprehensive review of key state-specific regulations governing mortgage transactions. Covering critical topics such as compliance filings, escrow and trust account management, disclosures, advertising regulations, enforcement actions, and disciplinary penalties, this course ensures that licensees fully understand their obligations under Florida Statutes Chapter 494 and related administrative codes. Participants will gain insight into the investigation and examination processes conducted by the Florida Office of Financial Regulation (OFR), as well as the penalties for violations, including fines, license suspensions, and criminal charges for mortgage fraud. Additionally, the course addresses limitations on high-cost loans, prohibited practices, and the requirements for individuals engaging solely in loan processing. By completing this course, mortgage professionals will strengthen their compliance knowledge, mitigate risk, and uphold ethical lending standards in Florida\u2019s mortgage industry.&nbsp;<\/span><\/p>\n",
+        "short_description": "<p>7 HOUR SAFE CORE &#038; 1 HOUR FLORIDA<\/p>\n",
+        "sku": "API-course:14304000",
+        "price": "169",
+        "regular_price": "",
+        "sale_price": "",
+        "date_on_sale_from": null,
+        "date_on_sale_from_gmt": null,
+        "date_on_sale_to": null,
+        "date_on_sale_to_gmt": null,
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 0,
+        "virtual": false,
+        "downloadable": false,
+        "downloads": [],
+        "download_limit": -1,
+        "download_expiry": -1,
+        "external_url": "",
+        "button_text": "",
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 100000,
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "low_stock_amount": null,
+        "sold_individually": true,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "shipping_required": true,
+        "shipping_taxable": true,
+        "shipping_class": "",
+        "shipping_class_id": 0,
+        "reviews_allowed": true,
+        "average_rating": "0.00",
+        "rating_count": 0,
+        "upsell_ids": [],
+        "cross_sell_ids": [],
+        "parent_id": 0,
+        "purchase_note": "",
+        "categories": [
+            {
+                "id": 15,
+                "name": "Uncategorized",
+                "slug": "uncategorized"
+            }
+        ],
+        "brands": [],
+        "tags": [
+            {
+                "id": 11111,
+                "name": "Continuing Education",
+                "slug": "continuing-education"
+            }
+        ],
+        "images": [
+            {
+                "id": 26343,
+                "date_created": "2025-10-22T14:19:03",
+                "date_created_gmt": "2025-10-22T14:19:03",
+                "date_modified": "2025-10-22T14:19:03",
+                "date_modified_gmt": "2025-10-22T14:19:03",
+                "src": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-06-3020183550.830613375florida20building_32a0fd7bff57466bbd3a885ebf787575-14.png",
+                "name": "2 DAY PACKAGE: 7 HOUR SAFE CE 2025 : PLUS 1 Hour FL",
+                "alt": "",
+                "srcset": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-06-3020183550.830613375florida20building_32a0fd7bff57466bbd3a885ebf787575-14.png 330w, https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-06-3020183550.830613375florida20building_32a0fd7bff57466bbd3a885ebf787575-14-300x232.png 300w",
+                "sizes": "(max-width: 330px) 100vw, 330px",
+                "thumbnail": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-06-3020183550.830613375florida20building_32a0fd7bff57466bbd3a885ebf787575-14-300x255.png"
+            }
+        ],
+        "attributes": [
+            {
+                "id": 0,
+                "name": "Instance",
+                "slug": "Instance",
+                "position": 1,
+                "visible": true,
+                "variation": true,
+                "options": [
+                    "Default Instance"
+                ]
+            }
+        ],
+        "default_attributes": [],
+        "variations": [
+            14664
+        ],
+        "grouped_products": [],
+        "menu_order": 0,
+        "price_html": "<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\">&#36;<\/span>169.00<\/bdi><\/span>",
+        "related_ids": [
+            22760,
+            7882,
+            26325,
+            8861,
+            26316
+        ],
+        "meta_data": [
+            {
+                "id": 100577,
+                "key": "course_id",
+                "value": "course:14304000"
+            },
+            {
+                "id": 100578,
+                "key": "rating",
+                "value": "0"
+            },
+            {
+                "id": 100579,
+                "key": "ratings_count",
+                "value": "0"
+            },
+            {
+                "id": 100580,
+                "key": "type",
+                "value": "course"
+            },
+            {
+                "id": 100581,
+                "key": "format",
+                "value": "Webinar"
+            },
+            {
+                "id": 100582,
+                "key": "author",
+                "value": "1"
+            },
+            {
+                "id": 100583,
+                "key": "duration",
+                "value": "28800"
+            },
+            {
+                "id": 100584,
+                "key": "banner_image",
+                "value": ""
+            },
+            {
+                "id": 100585,
+                "key": "overview",
+                "value": "Technical requirements\u00a0\u00a0 \u00a0 To attend this course, you must have a reliable high-speed internet connection and a working webcam.\u00a0\u00a0 Your webcam is required to be on for the duration of the course, and you must be physically present and visible from the shoulders up for the entirety of the course.\u00a0\u00a0 Important: You will\u00a0not\u00a0be permitted to attend this course without a working webcam.\u00a0 7 Hour SAFE Core: Essential Topics 2025\u00a0 NMLS ID: 17140 This 7-hour Continuing Education course provides essential knowledge for navigating the financial industry. Participants will explore critical topics, including\u00a0Federal Laws,\u00a0Ethics, and\u00a0Non-Traditional Lending\u00a0practices. These areas are designed to ensure compliance, protect consumers from harmful industry practices, and uphold professional standards. By mastering these frameworks, MLOs gain the knowledge and tools needed to ensure compliance, build trust with clients, and navigate the complexities of a highly regulated industry with confidence and integrity.\u00a0 1 Hour FL SAFE: Florida Mortgage Law NMLS Course ID#17369 \ufeffThis 1-hour Florida Continuing Education course provides mortgage professionals with a comprehensive review of key state-specific regulations governing mortgage transactions. Covering critical topics such as compliance filings, escrow and trust account management, disclosures, advertising regulations, enforcement actions, and disciplinary penalties, this course ensures that licensees fully understand their obligations under Florida Statutes Chapter 494 and related administrative codes. Participants will gain insight into the investigation and examination processes conducted by the Florida Office of Financial Regulation (OFR), as well as the penalties for violations, including fines, license suspensions, and criminal charges for mortgage fraud. Additionally, the course addresses limitations on high-cost loans, prohibited practices, and the requirements for individuals engaging solely in loan processing. By completing this course, mortgage professionals will strengthen their compliance knowledge, mitigate risk, and uphold ethical lending standards in Florida\u2019s mortgage industry.\u00a0"
+            },
+            {
+                "id": 100586,
+                "key": "date_updated",
+                "value": "2025-10-17T19:57:07.000Z"
+            },
+            {
+                "id": 100587,
+                "key": "state",
+                "value": "Published"
+            },
+            {
+                "id": 100588,
+                "key": "price",
+                "value": "169"
+            },
+            {
+                "id": 100589,
+                "key": "nmls_id",
+                "value": "17140,17369"
+            },
+            {
+                "id": 100590,
+                "key": "instances",
+                "value": "course:14304000_15010426"
+            },
+            {
+                "id": 100591,
+                "key": "min_start_date",
+                "value": "2025-11-04 13:30:00"
+            },
+            {
+                "id": 100592,
+                "key": "max_end_date",
+                "value": "2025-11-05 16:00:00"
+            },
+            {
+                "id": 100696,
+                "key": "_seo_setup_canonical_url",
+                "value": "https:\/\/nextleveled.com\/course\/oct-package-8-hour-safe-2025-cont-education-fl\/"
+            },
+            {
+                "id": 100697,
+                "key": "ekit_post_views_count",
+                "value": "319"
+            },
+            {
+                "id": 160176,
+                "key": "_elementor_page_assets",
+                "value": []
+            }
+        ],
+        "stock_status": "instock",
+        "has_options": true,
+        "post_password": "",
+        "global_unique_id": "",
+        "_links": {
+            "self": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products\/14509",
+                    "targetHints": {
+                        "allow": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 14118,
+        "name": "2025 CE Guaranteed Rate - OCTOBER 22ND",
+        "slug": "2025-ce-guaranteed-rate-october-22nd",
+        "permalink": "https:\/\/nextleveled.com\/course\/2025-ce-guaranteed-rate-october-22nd\/",
+        "date_created": "2025-08-20T19:47:45",
+        "date_created_gmt": "2025-08-20T19:47:45",
+        "date_modified": "2025-10-22T14:24:25",
+        "date_modified_gmt": "2025-10-22T14:24:25",
+        "type": "variable",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "<p class=\"ql-align-center\"><strong>YOU ARE PURCHASING A PACKAGE OF 12 HOURS OF CONTINUING EDUCATION. <\/strong><\/p>\n<p class=\"ql-align-center\"><strong>CLASS WILL BE IN PERSON IN THE 1500 WALNUT STREET STE 803 LOCATION<\/strong><\/p>\n<p>Courses included in this package:<\/p>\n<p><strong>7 Hour SAFE Essential Topics 2025<\/strong><\/p>\n<p>NMLS Course ID:&nbsp;&nbsp;17165&nbsp;<\/p>\n<p>This 7-hour Continuing Education course provides essential knowledge for navigating the financial industry. Participants will explore critical topics, including&nbsp;<strong>Federal Laws<\/strong>,&nbsp;<strong>Ethics<\/strong>, and&nbsp;<strong>Non-Traditional Lending<\/strong>&nbsp;practices. These areas are designed to ensure compliance, protect consumers from harmful industry practices, and uphold professional standards. By mastering these frameworks, MLOs gain the knowledge and tools needed to ensure compliance, build trust with clients, and navigate the complexities of a highly regulated industry with confidence and integrity.&nbsp;<\/p>\n<p><strong>1 Hour PA SAFE CE: Pennsylvania Mortgage Law<\/strong><\/p>\n<p>NMLS:&nbsp;&nbsp;17370<\/p>\n<p>This 1-hour Pennsylvania SAFE Continuing Education (CE) course provides Mortgage Loan Originators with a comprehensive review of state-specific mortgage laws, regulatory requirements, and ethical lending practices. Covering key topics such as licensing and compliance obligations, prohibited and required conduct, consumer protection laws, and the role of the Pennsylvania Housing Finance Agency (PHFA), this course ensures that MLOs stay informed on the latest legal and ethical standards. Through real-world case studies, multiple-choice assessments, and practical applications, participants will gain the knowledge needed to navigate Pennsylvania\u2019s mortgage regulations effectively while maintaining compliance and protecting consumers in the lending process.<\/p>\n<p><strong>2 Hour NJ SAFE CE: New Jersey Mortgage Law<\/strong><\/p>\n<p><span>NMLS ID: <\/span> 17335<\/p>\n<p><span>This course provides New Jersey MLOs with essential knowledge of state mortgage laws, licensing requirements, ethical lending practices, and consumer protection regulations. Topics include compliance with the NJ Home Ownership Security Act (HOSA), advertising and fee restrictions, disciplinary actions by DOBI, and state housing initiatives. Through real-world applications, MLOs will learn to navigate legal requirements and maintain ethical, compliant mortgage practices.&nbsp;<\/span><\/p>\n<p><strong>2 Hour SAFE CE: Emerging Trends in Mortgage Fraud<\/strong><\/p>\n<p><span>NMLS ID: <\/span> 17329<\/p>\n<p>This course is designed to fulfill the SAFE Act requirement as a 2-hour general elective for continuing education. The course will explore the latest and most sophisticated forms of mortgage fraud. As&nbsp;technology continues to evolve the tactics used by fraudsters are evolving. In this course we will&nbsp;examine synthetic ID schemes, AI-generated document fraud, real estate investment scams, wire&nbsp;fraud, and crypto-based laundering. We will also discuss how the various agencies tasked with&nbsp;oversight and working to detect, investigate and prosecute cases of mortgage fraud.<\/p>\n",
+        "short_description": "<p>In Person Course at 1500 Walnut St Ste 803, Philadelphia, PA 19102<\/p>\n",
+        "sku": "API-course:14301977",
+        "price": "229",
+        "regular_price": "",
+        "sale_price": "",
+        "date_on_sale_from": null,
+        "date_on_sale_from_gmt": null,
+        "date_on_sale_to": null,
+        "date_on_sale_to_gmt": null,
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 22,
+        "virtual": false,
+        "downloadable": false,
+        "downloads": [],
+        "download_limit": -1,
+        "download_expiry": -1,
+        "external_url": "",
+        "button_text": "",
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 100000,
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "low_stock_amount": null,
+        "sold_individually": true,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "shipping_required": true,
+        "shipping_taxable": true,
+        "shipping_class": "",
+        "shipping_class_id": 0,
+        "reviews_allowed": true,
+        "average_rating": "0.00",
+        "rating_count": 0,
+        "upsell_ids": [],
+        "cross_sell_ids": [],
+        "parent_id": 0,
+        "purchase_note": "",
+        "categories": [
+            {
+                "id": 15,
+                "name": "Uncategorized",
+                "slug": "uncategorized"
+            }
+        ],
+        "brands": [],
+        "tags": [
+            {
+                "id": 95,
+                "name": "Hidden from Course Catalog",
+                "slug": "hidden-from-course-catalog"
+            }
+        ],
+        "images": [
+            {
+                "id": 26352,
+                "date_created": "2025-10-22T14:19:19",
+                "date_created_gmt": "2025-10-22T14:19:19",
+                "date_modified": "2025-10-22T14:19:19",
+                "date_modified_gmt": "2025-10-22T14:19:19",
+                "src": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-08-2020193226.804263921GUARANTEED20RATE_03afd622b2d84386ad9a913854e285c9-12.png",
+                "name": "2025 CE Guaranteed Rate &#8211; OCTOBER 22ND",
+                "alt": "",
+                "srcset": "",
+                "sizes": "(max-width: 186px) 100vw, 186px",
+                "thumbnail": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-08-2020193226.804263921GUARANTEED20RATE_03afd622b2d84386ad9a913854e285c9-12.png"
+            }
+        ],
+        "attributes": [
+            {
+                "id": 0,
+                "name": "Instance",
+                "slug": "Instance",
+                "position": 1,
+                "visible": true,
+                "variation": true,
+                "options": [
+                    "Default Instance"
+                ]
+            }
+        ],
+        "default_attributes": [],
+        "variations": [
+            14545
+        ],
+        "grouped_products": [],
+        "menu_order": 0,
+        "price_html": "<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\">&#36;<\/span>229.00<\/bdi><\/span>",
+        "related_ids": [
+            25841,
+            2530,
+            23856,
+            26325,
+            22758
+        ],
+        "meta_data": [
+            {
+                "id": 99070,
+                "key": "course_id",
+                "value": "course:14301977"
+            },
+            {
+                "id": 99071,
+                "key": "rating",
+                "value": "0"
+            },
+            {
+                "id": 99072,
+                "key": "ratings_count",
+                "value": "0"
+            },
+            {
+                "id": 99073,
+                "key": "type",
+                "value": "course"
+            },
+            {
+                "id": 99074,
+                "key": "format",
+                "value": "Classroom"
+            },
+            {
+                "id": 99075,
+                "key": "author",
+                "value": "1"
+            },
+            {
+                "id": 99076,
+                "key": "duration",
+                "value": "43200"
+            },
+            {
+                "id": 99077,
+                "key": "banner_image",
+                "value": ""
+            },
+            {
+                "id": 99078,
+                "key": "overview",
+                "value": "YOU ARE PURCHASING A PACKAGE OF 12 HOURS OF CONTINUING EDUCATION. CLASS WILL BE IN PERSON IN THE 1500 WALNUT STREET STE 803 LOCATION Courses included in this package: 7 Hour SAFE Essential Topics 2025 NMLS Course ID:\u00a0\u00a017165\u00a0 This 7-hour Continuing Education course provides essential knowledge for navigating the financial industry. Participants will explore critical topics, including\u00a0Federal Laws,\u00a0Ethics, and\u00a0Non-Traditional Lending\u00a0practices. These areas are designed to ensure compliance, protect consumers from harmful industry practices, and uphold professional standards. By mastering these frameworks, MLOs gain the knowledge and tools needed to ensure compliance, build trust with clients, and navigate the complexities of a highly regulated industry with confidence and integrity.\u00a0 1 Hour PA SAFE CE: Pennsylvania Mortgage Law NMLS:\u00a0\u00a017370 This 1-hour Pennsylvania SAFE Continuing Education (CE) course provides Mortgage Loan Originators with a comprehensive review of state-specific mortgage laws, regulatory requirements, and ethical lending practices. Covering key topics such as licensing and compliance obligations, prohibited and required conduct, consumer protection laws, and the role of the Pennsylvania Housing Finance Agency (PHFA), this course ensures that MLOs stay informed on the latest legal and ethical standards. Through real-world case studies, multiple-choice assessments, and practical applications, participants will gain the knowledge needed to navigate Pennsylvania\u2019s mortgage regulations effectively while maintaining compliance and protecting consumers in the lending process. 2 Hour NJ SAFE CE: New Jersey Mortgage Law NMLS ID: 17335 This course provides New Jersey MLOs with essential knowledge of state mortgage laws, licensing requirements, ethical lending practices, and consumer protection regulations. Topics include compliance with the NJ Home Ownership Security Act (HOSA), advertising and fee restrictions, disciplinary actions by DOBI, and state housing initiatives. Through real-world applications, MLOs will learn to navigate legal requirements and maintain ethical, compliant mortgage practices.\u00a0 2 Hour SAFE CE: Emerging Trends in Mortgage Fraud NMLS ID: 17329 This course is designed to fulfill the SAFE Act requirement as a 2-hour general elective for continuing education. The course will explore the latest and most sophisticated forms of mortgage fraud. As\u00a0technology continues to evolve the tactics used by fraudsters are evolving. In this course we will\u00a0examine synthetic ID schemes, AI-generated document fraud, real estate investment scams, wire\u00a0fraud, and crypto-based laundering. We will also discuss how the various agencies tasked with\u00a0oversight and working to detect, investigate and prosecute cases of mortgage fraud."
+            },
+            {
+                "id": 99079,
+                "key": "date_updated",
+                "value": "2025-10-17T19:31:46.000Z"
+            },
+            {
+                "id": 99080,
+                "key": "state",
+                "value": "Published"
+            },
+            {
+                "id": 99081,
+                "key": "price",
+                "value": "229"
+            },
+            {
+                "id": 99082,
+                "key": "nmls_id",
+                "value": "17165,17335,17329,17370"
+            },
+            {
+                "id": 99083,
+                "key": "instances",
+                "value": "course:14301977_15008322"
+            },
+            {
+                "id": 99084,
+                "key": "min_start_date",
+                "value": "2025-10-22 11:30:00"
+            },
+            {
+                "id": 99085,
+                "key": "max_end_date",
+                "value": "2025-10-22 23:30:00"
+            },
+            {
+                "id": 99331,
+                "key": "_seo_setup_canonical_url",
+                "value": "https:\/\/nextleveled.com\/course\/2025-ce-guaranteed-rate-october-22nd\/"
+            },
+            {
+                "id": 99332,
+                "key": "ekit_post_views_count",
+                "value": "131"
+            }
+        ],
+        "stock_status": "instock",
+        "has_options": true,
+        "post_password": "",
+        "global_unique_id": "",
+        "_links": {
+            "self": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products\/14118",
+                    "targetHints": {
+                        "allow": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 14006,
+        "name": "2025 CE Guaranteed Rate -OCTOBER 23ND",
+        "slug": "2025-ce-guaranteed-rate",
+        "permalink": "https:\/\/nextleveled.com\/course\/2025-ce-guaranteed-rate\/",
+        "date_created": "2025-08-20T19:36:14",
+        "date_created_gmt": "2025-08-20T19:36:14",
+        "date_modified": "2025-10-22T14:24:25",
+        "date_modified_gmt": "2025-10-22T14:24:25",
+        "type": "variable",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "<p class=\"ql-align-center\"><strong>YOU ARE PURCHASING A PACKAGE OF 12 HOURS OF CONTINUING EDUCATION. <\/strong><\/p>\n<p class=\"ql-align-center\"><strong>CLASS WILL BE IN PERSON IN THE 1500 WALNUT STREET STE 803 LOCATION<\/strong><\/p>\n<p>Courses included in this package:<\/p>\n<p><strong>7 Hour SAFE Essential Topics 2025<\/strong><\/p>\n<p>NMLS Course ID:&nbsp;&nbsp;17165&nbsp;<\/p>\n<p>This 7-hour Continuing Education course provides essential knowledge for navigating the financial industry. Participants will explore critical topics, including&nbsp;<strong>Federal Laws<\/strong>,&nbsp;<strong>Ethics<\/strong>, and&nbsp;<strong>Non-Traditional Lending<\/strong>&nbsp;practices. These areas are designed to ensure compliance, protect consumers from harmful industry practices, and uphold professional standards. By mastering these frameworks, MLOs gain the knowledge and tools needed to ensure compliance, build trust with clients, and navigate the complexities of a highly regulated industry with confidence and integrity.&nbsp;<\/p>\n<p><strong>1 Hour PA SAFE CE: Pennsylvania Mortgage Law<\/strong><\/p>\n<p>NMLS:&nbsp;&nbsp;17370<\/p>\n<p>This 1-hour Pennsylvania SAFE Continuing Education (CE) course provides Mortgage Loan Originators with a comprehensive review of state-specific mortgage laws, regulatory requirements, and ethical lending practices. Covering key topics such as licensing and compliance obligations, prohibited and required conduct, consumer protection laws, and the role of the Pennsylvania Housing Finance Agency (PHFA), this course ensures that MLOs stay informed on the latest legal and ethical standards. Through real-world case studies, multiple-choice assessments, and practical applications, participants will gain the knowledge needed to navigate Pennsylvania\u2019s mortgage regulations effectively while maintaining compliance and protecting consumers in the lending process.<\/p>\n<p><strong>2 Hour NJ SAFE CE: New Jersey Mortgage Law<\/strong><\/p>\n<p><span>NMLS ID: <\/span> 17335<\/p>\n<p><span>This course provides New Jersey MLOs with essential knowledge of state mortgage laws, licensing requirements, ethical lending practices, and consumer protection regulations. Topics include compliance with the NJ Home Ownership Security Act (HOSA), advertising and fee restrictions, disciplinary actions by DOBI, and state housing initiatives. Through real-world applications, MLOs will learn to navigate legal requirements and maintain ethical, compliant mortgage practices.&nbsp;<\/span><\/p>\n<p><strong>2 Hour SAFE CE: Emerging Trends in Mortgage Fraud<\/strong><\/p>\n<p><span>NMLS ID: <\/span> 17329<\/p>\n<p>This course is designed to fulfill the SAFE Act requirement as a 2-hour general elective for continuing education. The course will explore the latest and most sophisticated forms of mortgage fraud. As&nbsp;technology continues to evolve the tactics used by fraudsters are evolving. In this course we will&nbsp;examine synthetic ID schemes, AI-generated document fraud, real estate investment scams, wire&nbsp;fraud, and crypto-based laundering. We will also discuss how the various agencies tasked with&nbsp;oversight and working to detect, investigate and prosecute cases of mortgage fraud.<\/p>\n",
+        "short_description": "<p>In Person Course at 1500 Walnut St Ste 803, Philadelphia, PA 19102<\/p>\n",
+        "sku": "API-course:14301972",
+        "price": "229",
+        "regular_price": "",
+        "sale_price": "",
+        "date_on_sale_from": null,
+        "date_on_sale_from_gmt": null,
+        "date_on_sale_to": null,
+        "date_on_sale_to_gmt": null,
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 10,
+        "virtual": false,
+        "downloadable": false,
+        "downloads": [],
+        "download_limit": -1,
+        "download_expiry": -1,
+        "external_url": "",
+        "button_text": "",
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 100000,
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "low_stock_amount": null,
+        "sold_individually": true,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "shipping_required": true,
+        "shipping_taxable": true,
+        "shipping_class": "",
+        "shipping_class_id": 0,
+        "reviews_allowed": false,
+        "average_rating": "0.00",
+        "rating_count": 0,
+        "upsell_ids": [],
+        "cross_sell_ids": [],
+        "parent_id": 0,
+        "purchase_note": "",
+        "categories": [
+            {
+                "id": 15,
+                "name": "Uncategorized",
+                "slug": "uncategorized"
+            }
+        ],
+        "brands": [],
+        "tags": [
+            {
+                "id": 95,
+                "name": "Hidden from Course Catalog",
+                "slug": "hidden-from-course-catalog"
+            }
+        ],
+        "images": [
+            {
+                "id": 26353,
+                "date_created": "2025-10-22T14:19:20",
+                "date_created_gmt": "2025-10-22T14:19:20",
+                "date_modified": "2025-10-22T14:19:20",
+                "date_modified_gmt": "2025-10-22T14:19:20",
+                "src": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-08-2020193226.804263921GUARANTEED20RATE_03afd622b2d84386ad9a913854e285c9-13.png",
+                "name": "2025 CE Guaranteed Rate -OCTOBER 23ND",
+                "alt": "",
+                "srcset": "",
+                "sizes": "(max-width: 186px) 100vw, 186px",
+                "thumbnail": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-08-2020193226.804263921GUARANTEED20RATE_03afd622b2d84386ad9a913854e285c9-13.png"
+            }
+        ],
+        "attributes": [
+            {
+                "id": 0,
+                "name": "Instance",
+                "slug": "Instance",
+                "position": 1,
+                "visible": true,
+                "variation": true,
+                "options": [
+                    "Default Instance"
+                ]
+            }
+        ],
+        "default_attributes": [],
+        "variations": [
+            14544
+        ],
+        "grouped_products": [],
+        "menu_order": 0,
+        "price_html": "<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\">&#36;<\/span>229.00<\/bdi><\/span>",
+        "related_ids": [
+            22677,
+            25841,
+            23856,
+            4379,
+            16466
+        ],
+        "meta_data": [
+            {
+                "id": 98684,
+                "key": "course_id",
+                "value": "course:14301972"
+            },
+            {
+                "id": 98685,
+                "key": "rating",
+                "value": "0"
+            },
+            {
+                "id": 98686,
+                "key": "ratings_count",
+                "value": "0"
+            },
+            {
+                "id": 98687,
+                "key": "type",
+                "value": "course"
+            },
+            {
+                "id": 98688,
+                "key": "format",
+                "value": "Classroom"
+            },
+            {
+                "id": 98689,
+                "key": "author",
+                "value": "1"
+            },
+            {
+                "id": 98690,
+                "key": "duration",
+                "value": "43200"
+            },
+            {
+                "id": 98691,
+                "key": "banner_image",
+                "value": ""
+            },
+            {
+                "id": 98692,
+                "key": "overview",
+                "value": "YOU ARE PURCHASING A PACKAGE OF 12 HOURS OF CONTINUING EDUCATION. CLASS WILL BE IN PERSON IN THE 1500 WALNUT STREET STE 803 LOCATION Courses included in this package: 7 Hour SAFE Essential Topics 2025 NMLS Course ID:\u00a0\u00a017165\u00a0 This 7-hour Continuing Education course provides essential knowledge for navigating the financial industry. Participants will explore critical topics, including\u00a0Federal Laws,\u00a0Ethics, and\u00a0Non-Traditional Lending\u00a0practices. These areas are designed to ensure compliance, protect consumers from harmful industry practices, and uphold professional standards. By mastering these frameworks, MLOs gain the knowledge and tools needed to ensure compliance, build trust with clients, and navigate the complexities of a highly regulated industry with confidence and integrity.\u00a0 1 Hour PA SAFE CE: Pennsylvania Mortgage Law NMLS:\u00a0\u00a017370 This 1-hour Pennsylvania SAFE Continuing Education (CE) course provides Mortgage Loan Originators with a comprehensive review of state-specific mortgage laws, regulatory requirements, and ethical lending practices. Covering key topics such as licensing and compliance obligations, prohibited and required conduct, consumer protection laws, and the role of the Pennsylvania Housing Finance Agency (PHFA), this course ensures that MLOs stay informed on the latest legal and ethical standards. Through real-world case studies, multiple-choice assessments, and practical applications, participants will gain the knowledge needed to navigate Pennsylvania\u2019s mortgage regulations effectively while maintaining compliance and protecting consumers in the lending process. 2 Hour NJ SAFE CE: New Jersey Mortgage Law NMLS ID: 17335 This course provides New Jersey MLOs with essential knowledge of state mortgage laws, licensing requirements, ethical lending practices, and consumer protection regulations. Topics include compliance with the NJ Home Ownership Security Act (HOSA), advertising and fee restrictions, disciplinary actions by DOBI, and state housing initiatives. Through real-world applications, MLOs will learn to navigate legal requirements and maintain ethical, compliant mortgage practices.\u00a0 2 Hour SAFE CE: Emerging Trends in Mortgage Fraud NMLS ID: 17329 This course is designed to fulfill the SAFE Act requirement as a 2-hour general elective for continuing education. The course will explore the latest and most sophisticated forms of mortgage fraud. As\u00a0technology continues to evolve the tactics used by fraudsters are evolving. In this course we will\u00a0examine synthetic ID schemes, AI-generated document fraud, real estate investment scams, wire\u00a0fraud, and crypto-based laundering. We will also discuss how the various agencies tasked with\u00a0oversight and working to detect, investigate and prosecute cases of mortgage fraud."
+            },
+            {
+                "id": 98693,
+                "key": "date_updated",
+                "value": "2025-10-17T19:31:30.000Z"
+            },
+            {
+                "id": 98694,
+                "key": "state",
+                "value": "Published"
+            },
+            {
+                "id": 98695,
+                "key": "price",
+                "value": "229"
+            },
+            {
+                "id": 98696,
+                "key": "nmls_id",
+                "value": "17165,17335,17329,17370"
+            },
+            {
+                "id": 98697,
+                "key": "instances",
+                "value": "course:14301972_15008306"
+            },
+            {
+                "id": 98698,
+                "key": "min_start_date",
+                "value": "2025-10-23 11:30:00"
+            },
+            {
+                "id": 98699,
+                "key": "max_end_date",
+                "value": "2025-10-23 23:30:00"
+            },
+            {
+                "id": 98888,
+                "key": "_seo_setup_canonical_url",
+                "value": "https:\/\/nextleveled.com\/course\/2025-ce-guaranteed-rate\/"
+            },
+            {
+                "id": 98889,
+                "key": "ekit_post_views_count",
+                "value": "61"
+            },
+            {
+                "id": 102575,
+                "key": "rank_math_seo_score",
+                "value": "11"
+            },
+            {
+                "id": 102577,
+                "key": "rank_math_primary_product_brand",
+                "value": "0"
+            },
+            {
+                "id": 102578,
+                "key": "rank_math_primary_product_cat",
+                "value": "0"
+            },
+            {
+                "id": 102579,
+                "key": "rank_math_primary_product_skill",
+                "value": "0"
+            },
+            {
+                "id": 102580,
+                "key": "rank_math_primary_product_state",
+                "value": "0"
+            },
+            {
+                "id": 102581,
+                "key": "rank_math_primary_license-type",
+                "value": "0"
+            },
+            {
+                "id": 102582,
+                "key": "rank_math_primary_course-format",
+                "value": "0"
+            }
+        ],
+        "stock_status": "instock",
+        "has_options": true,
+        "post_password": "",
+        "global_unique_id": "",
+        "_links": {
+            "self": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products\/14006",
+                    "targetHints": {
+                        "allow": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 8861,
+        "name": "1 Hour FL SAFE: Florida Mortgage Law",
+        "slug": "1-hour-fl-safe-florida-mortgage-law",
+        "permalink": "https:\/\/nextleveled.com\/course\/1-hour-fl-safe-florida-mortgage-law\/",
+        "date_created": "2025-07-01T13:53:34",
+        "date_created_gmt": "2025-07-01T13:53:34",
+        "date_modified": "2025-10-24T15:06:36",
+        "date_modified_gmt": "2025-10-24T15:06:36",
+        "type": "variable",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "<p>This is a webinar course.&nbsp;&nbsp;Technical requirements:<\/p>\n<p>&nbsp;<\/p>\n<ul>\n<li>To attend this course, you must have a reliable high-speed internet connection and a working webcam.&nbsp;&nbsp;<\/li>\n<li>Your webcam is required to be on for the duration of the course, and you must be physically present and visible from the shoulders up for the entirety of the course.&nbsp;&nbsp;<\/li>\n<li>Important: You will&nbsp;<strong>not<\/strong>&nbsp;be permitted to attend this course without a working webcam.&nbsp;<\/li>\n<\/ul>\n<p>\n \n<\/p>\n<p>1 Hour FL SAFE: Florida Mortgage Law<\/p>\n<p><strong>NMLS Course ID#<\/strong><strong>17369<\/strong><\/p>\n<p><span>\ufeffThis 1-hour Florida Continuing Education course provides mortgage professionals with a comprehensive review of key state-specific regulations governing mortgage transactions. Covering critical topics such as compliance filings, escrow and trust account management, disclosures, advertising regulations, enforcement actions, and disciplinary penalties, this course ensures that licensees fully understand their obligations under Florida Statutes Chapter 494 and related administrative codes. Participants will gain insight into the investigation and examination processes conducted by the Florida Office of Financial Regulation (OFR), as well as the penalties for violations, including fines, license suspensions, and criminal charges for mortgage fraud. Additionally, the course addresses limitations on high-cost loans, prohibited practices, and the requirements for individuals engaging solely in loan processing. By completing this course, mortgage professionals will strengthen their compliance knowledge, mitigate risk, and uphold ethical lending standards in Florida\u2019s mortgage industry.&nbsp;<\/span><\/p>\n",
+        "short_description": "<p>This course provides mortgage professionals with a comprehensive review of key state-specific regulations.<\/p>\n",
+        "sku": "API-course:13865893",
+        "price": "39",
+        "regular_price": "",
+        "sale_price": "",
+        "date_on_sale_from": null,
+        "date_on_sale_from_gmt": null,
+        "date_on_sale_to": null,
+        "date_on_sale_to_gmt": null,
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 53,
+        "virtual": false,
+        "downloadable": false,
+        "downloads": [],
+        "download_limit": -1,
+        "download_expiry": -1,
+        "external_url": "",
+        "button_text": "",
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 100000,
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "low_stock_amount": null,
+        "sold_individually": true,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "shipping_required": true,
+        "shipping_taxable": true,
+        "shipping_class": "",
+        "shipping_class_id": 0,
+        "reviews_allowed": true,
+        "average_rating": "0.00",
+        "rating_count": 0,
+        "upsell_ids": [],
+        "cross_sell_ids": [],
+        "parent_id": 0,
+        "purchase_note": "",
+        "categories": [
+            {
+                "id": 15,
+                "name": "Uncategorized",
+                "slug": "uncategorized"
+            }
+        ],
+        "brands": [],
+        "tags": [
+            {
+                "id": 11111,
+                "name": "Continuing Education",
+                "slug": "continuing-education"
+            }
+        ],
+        "images": [
+            {
+                "id": 26320,
+                "date_created": "2025-10-22T14:18:24",
+                "date_created_gmt": "2025-10-22T14:18:24",
+                "date_modified": "2025-10-22T14:18:24",
+                "date_modified_gmt": "2025-10-22T14:18:24",
+                "src": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-06-3020175355.773566726florida20building_dfbffaeb96834e8db5d08a6b5d17dfe4-12.png",
+                "name": "1 Hour FL SAFE: Florida Mortgage Law",
+                "alt": "",
+                "srcset": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-06-3020175355.773566726florida20building_dfbffaeb96834e8db5d08a6b5d17dfe4-12.png 330w, https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-06-3020175355.773566726florida20building_dfbffaeb96834e8db5d08a6b5d17dfe4-12-300x232.png 300w",
+                "sizes": "(max-width: 330px) 100vw, 330px",
+                "thumbnail": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-06-3020175355.773566726florida20building_dfbffaeb96834e8db5d08a6b5d17dfe4-12-300x255.png"
+            }
+        ],
+        "attributes": [
+            {
+                "id": 0,
+                "name": "Instance",
+                "slug": "Instance",
+                "position": 1,
+                "visible": true,
+                "variation": true,
+                "options": [
+                    "1 Hour FL SAFE: Florida Mortgage Law - October Session",
+                    "1 Hour FL SAFE: Florida Mortgage Law - November Session",
+                    "1 Hour FL SAFE: Florida Mortgage Law - September Session",
+                    "Instance Sep 17, 2025",
+                    "Instance Oct 08, 2025",
+                    "1 Hour FL SAFE: Florida Mortgage Law (Nov session 2)"
+                ]
+            }
+        ],
+        "default_attributes": [],
+        "variations": [
+            10249,
+            10250,
+            10251,
+            22201,
+            25630,
+            26001
+        ],
+        "grouped_products": [],
+        "menu_order": 0,
+        "price_html": "<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\">&#36;<\/span>39.00<\/bdi><\/span>",
+        "related_ids": [
+            25839,
+            24281,
+            22758,
+            26314,
+            24030
+        ],
+        "meta_data": [
+            {
+                "id": 69300,
+                "key": "course_id",
+                "value": "course:13865893"
+            },
+            {
+                "id": 69301,
+                "key": "rating",
+                "value": "5"
+            },
+            {
+                "id": 69302,
+                "key": "ratings_count",
+                "value": "4"
+            },
+            {
+                "id": 69303,
+                "key": "type",
+                "value": "course"
+            },
+            {
+                "id": 69304,
+                "key": "format",
+                "value": "Webinar"
+            },
+            {
+                "id": 69305,
+                "key": "author",
+                "value": "1"
+            },
+            {
+                "id": 69306,
+                "key": "duration",
+                "value": "3900"
+            },
+            {
+                "id": 69307,
+                "key": "banner_image",
+                "value": ""
+            },
+            {
+                "id": 69308,
+                "key": "overview",
+                "value": "This is a webinar course.\u00a0\u00a0Technical requirements: \u00a0 To attend this course, you must have a reliable high-speed internet connection and a working webcam.\u00a0\u00a0 Your webcam is required to be on for the duration of the course, and you must be physically present and visible from the shoulders up for the entirety of the course.\u00a0\u00a0 Important: You will\u00a0not\u00a0be permitted to attend this course without a working webcam.\u00a0 1 Hour FL SAFE: Florida Mortgage Law NMLS Course ID#17369 \ufeffThis 1-hour Florida Continuing Education course provides mortgage professionals with a comprehensive review of key state-specific regulations governing mortgage transactions. Covering critical topics such as compliance filings, escrow and trust account management, disclosures, advertising regulations, enforcement actions, and disciplinary penalties, this course ensures that licensees fully understand their obligations under Florida Statutes Chapter 494 and related administrative codes. Participants will gain insight into the investigation and examination processes conducted by the Florida Office of Financial Regulation (OFR), as well as the penalties for violations, including fines, license suspensions, and criminal charges for mortgage fraud. Additionally, the course addresses limitations on high-cost loans, prohibited practices, and the requirements for individuals engaging solely in loan processing. By completing this course, mortgage professionals will strengthen their compliance knowledge, mitigate risk, and uphold ethical lending standards in Florida\u2019s mortgage industry.\u00a0"
+            },
+            {
+                "id": 69309,
+                "key": "date_updated",
+                "value": "2025-10-17T15:48:15.000Z"
+            },
+            {
+                "id": 69310,
+                "key": "state",
+                "value": "Published"
+            },
+            {
+                "id": 69311,
+                "key": "nmls_id",
+                "value": "17369"
+            },
+            {
+                "id": 69312,
+                "key": "instances",
+                "value": "course:13865893_14570969,course:13865893_14570971,course:13865893_14570972,course:13865893_15113842,course:13865893_15147233,course:13865893_15159303"
+            },
+            {
+                "id": 69756,
+                "key": "_seo_setup_canonical_url",
+                "value": "https:\/\/nextleveled.com\/course\/1-hour-fl-safe-florida-mortgage-law\/"
+            },
+            {
+                "id": 69757,
+                "key": "ekit_post_views_count",
+                "value": "790"
+            },
+            {
+                "id": 73744,
+                "key": "min_start_date",
+                "value": "2025-11-05 15:00:00"
+            },
+            {
+                "id": 77192,
+                "key": "price",
+                "value": "39"
+            },
+            {
+                "id": 77193,
+                "key": "max_end_date",
+                "value": "2025-11-05 16:00:00"
+            },
+            {
+                "id": 160192,
+                "key": "_elementor_page_assets",
+                "value": []
+            }
+        ],
+        "stock_status": "instock",
+        "has_options": true,
+        "post_password": "",
+        "global_unique_id": "",
+        "_links": {
+            "self": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products\/8861",
+                    "targetHints": {
+                        "allow": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 7882,
+        "name": "1 Hour SAFE Elective: Affordable Housing in Mortgage Lending",
+        "slug": "1-hour-safe-elective-affordable-housing-in-mortgage-lending",
+        "permalink": "https:\/\/nextleveled.com\/course\/1-hour-safe-elective-affordable-housing-in-mortgage-lending\/",
+        "date_created": "2025-06-24T05:47:24",
+        "date_created_gmt": "2025-06-24T05:47:24",
+        "date_modified": "2025-10-22T14:24:20",
+        "date_modified_gmt": "2025-10-22T14:24:20",
+        "type": "variable",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "<p>NMLS ID: 17752<\/p>\n<p>This self-paced, online course provides a comprehensive overview of affordable housing within the context of mortgage lending, with a focus on advancing equitable access to homeownership. Participants will examine the challenges of housing affordability and financial inequities, while exploring the economic and social benefits of affordable housing initiatives.<\/p>\n<p>\n \n<\/p>\n<p>The course covers key federal and state programs\u2014such as FHA, USDA, VA, and HomeReady loans\u2014as well as collaborative initiatives like the Convergence Affordable Housing Program. Learners will also explore ethical considerations and regulatory frameworks, including predatory lending practices, fair lending laws, and the importance of transparency and cultural competence in serving diverse borrower populations.<\/p>\n<p>\n \n<\/p>\n<p>Course Format:<\/p>\n<ul>\n<li>Delivered in an online, self-study format<\/li>\n<li>Organized into three interactive modules, each focusing on specific topics<\/li>\n<li>Each module includes an engaging activity or case study to reinforce key concepts<\/li>\n<li>Quizzes follow each module, with a final exam at the end of the course<\/li>\n<li>Participants must complete all content sections, activities, quizzes, and the final exam to receive course credit<\/li>\n<li>A certificate of completion will be awarded upon successful completion<\/li>\n<\/ul>\n",
+        "short_description": "<p>This self-paced, online course provides a comprehensive overview of affordable housing.<\/p>\n",
+        "sku": "API-course:13832228",
+        "price": "39",
+        "regular_price": "",
+        "sale_price": "",
+        "date_on_sale_from": null,
+        "date_on_sale_from_gmt": null,
+        "date_on_sale_to": null,
+        "date_on_sale_to_gmt": null,
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 2,
+        "virtual": false,
+        "downloadable": false,
+        "downloads": [],
+        "download_limit": -1,
+        "download_expiry": -1,
+        "external_url": "",
+        "button_text": "",
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 100000,
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "low_stock_amount": null,
+        "sold_individually": true,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "shipping_required": true,
+        "shipping_taxable": true,
+        "shipping_class": "",
+        "shipping_class_id": 0,
+        "reviews_allowed": false,
+        "average_rating": "0.00",
+        "rating_count": 0,
+        "upsell_ids": [],
+        "cross_sell_ids": [],
+        "parent_id": 0,
+        "purchase_note": "",
+        "categories": [
+            {
+                "id": 15,
+                "name": "Uncategorized",
+                "slug": "uncategorized"
+            }
+        ],
+        "brands": [],
+        "tags": [
+            {
+                "id": 11111,
+                "name": "Continuing Education",
+                "slug": "continuing-education"
+            }
+        ],
+        "images": [
+            {
+                "id": 26336,
+                "date_created": "2025-10-22T14:18:51",
+                "date_created_gmt": "2025-10-22T14:18:51",
+                "date_modified": "2025-10-22T14:18:51",
+                "date_modified_gmt": "2025-10-22T14:18:51",
+                "src": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-10-1420142548.715386047image_439139b8aba4404680f2e30fdfcaf0ce-3.png",
+                "name": "1 Hour SAFE Elective: Affordable Housing in Mortgage Lending",
+                "alt": "",
+                "srcset": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-10-1420142548.715386047image_439139b8aba4404680f2e30fdfcaf0ce-3.png 330w, https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-10-1420142548.715386047image_439139b8aba4404680f2e30fdfcaf0ce-3-300x174.png 300w",
+                "sizes": "(max-width: 330px) 100vw, 330px",
+                "thumbnail": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-10-1420142548.715386047image_439139b8aba4404680f2e30fdfcaf0ce-3-300x191.png"
+            }
+        ],
+        "attributes": [
+            {
+                "id": 0,
+                "name": "Instance",
+                "slug": "Instance",
+                "position": 1,
+                "visible": true,
+                "variation": true,
+                "options": [
+                    "Default Instance"
+                ]
+            }
+        ],
+        "default_attributes": [],
+        "variations": [
+            10247
+        ],
+        "grouped_products": [],
+        "menu_order": 0,
+        "price_html": "<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\">&#36;<\/span>39.00<\/bdi><\/span>",
+        "related_ids": [
+            3896,
+            7884,
+            24030,
+            16466,
+            23856
+        ],
+        "meta_data": [
+            {
+                "id": 63547,
+                "key": "course_id",
+                "value": "course:13832228"
+            },
+            {
+                "id": 63548,
+                "key": "rating",
+                "value": "5"
+            },
+            {
+                "id": 63549,
+                "key": "ratings_count",
+                "value": "2"
+            },
+            {
+                "id": 63550,
+                "key": "type",
+                "value": "course"
+            },
+            {
+                "id": 63551,
+                "key": "format",
+                "value": "Self Paced"
+            },
+            {
+                "id": 63552,
+                "key": "author",
+                "value": "1"
+            },
+            {
+                "id": 63553,
+                "key": "duration",
+                "value": "4020"
+            },
+            {
+                "id": 63554,
+                "key": "banner_image",
+                "value": ""
+            },
+            {
+                "id": 63555,
+                "key": "overview",
+                "value": "NMLS ID: 17752 This self-paced, online course provides a comprehensive overview of affordable housing within the context of mortgage lending, with a focus on advancing equitable access to homeownership. Participants will examine the challenges of housing affordability and financial inequities, while exploring the economic and social benefits of affordable housing initiatives. The course covers key federal and state programs\u2014such as FHA, USDA, VA, and HomeReady loans\u2014as well as collaborative initiatives like the Convergence Affordable Housing Program. Learners will also explore ethical considerations and regulatory frameworks, including predatory lending practices, fair lending laws, and the importance of transparency and cultural competence in serving diverse borrower populations. Course Format: Delivered in an online, self-study format Organized into three interactive modules, each focusing on specific topics Each module includes an engaging activity or case study to reinforce key concepts Quizzes follow each module, with a final exam at the end of the course Participants must complete all content sections, activities, quizzes, and the final exam to receive course credit A certificate of completion will be awarded upon successful completion"
+            },
+            {
+                "id": 63556,
+                "key": "date_updated",
+                "value": "2025-10-15T16:17:43.000Z"
+            },
+            {
+                "id": 63557,
+                "key": "state",
+                "value": "Published"
+            },
+            {
+                "id": 63558,
+                "key": "nmls_id",
+                "value": "17752"
+            },
+            {
+                "id": 63559,
+                "key": "instances",
+                "value": "course:13832228_14539416"
+            },
+            {
+                "id": 64462,
+                "key": "_seo_setup_canonical_url",
+                "value": "https:\/\/nextleveled.com\/course\/1-hour-safe-elective-affordable-housing-in-mortgage-lending\/"
+            },
+            {
+                "id": 64464,
+                "key": "ekit_post_views_count",
+                "value": "512"
+            },
+            {
+                "id": 73800,
+                "key": "min_start_date",
+                "value": ""
+            },
+            {
+                "id": 77260,
+                "key": "price",
+                "value": "39"
+            },
+            {
+                "id": 77261,
+                "key": "max_end_date",
+                "value": ""
+            },
+            {
+                "id": 82227,
+                "key": "rank_math_seo_score",
+                "value": "9"
+            },
+            {
+                "id": 82229,
+                "key": "rank_math_primary_product_brand",
+                "value": "0"
+            },
+            {
+                "id": 82230,
+                "key": "rank_math_primary_product_cat",
+                "value": "0"
+            },
+            {
+                "id": 82231,
+                "key": "rank_math_primary_product_skill",
+                "value": "0"
+            },
+            {
+                "id": 82232,
+                "key": "rank_math_primary_product_state",
+                "value": "0"
+            },
+            {
+                "id": 82233,
+                "key": "rank_math_primary_license-type",
+                "value": "0"
+            },
+            {
+                "id": 82234,
+                "key": "rank_math_primary_course-format",
+                "value": "0"
+            },
+            {
+                "id": 160207,
+                "key": "_elementor_page_assets",
+                "value": []
+            }
+        ],
+        "stock_status": "instock",
+        "has_options": true,
+        "post_password": "",
+        "global_unique_id": "",
+        "_links": {
+            "self": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products\/7882",
+                    "targetHints": {
+                        "allow": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 4379,
+        "name": "Emerging Trends In Mortgage Fraud",
+        "slug": "emerging-trends-in-mortgage-fraud",
+        "permalink": "https:\/\/nextleveled.com\/course\/emerging-trends-in-mortgage-fraud\/",
+        "date_created": "2025-05-15T04:36:06",
+        "date_created_gmt": "2025-05-15T04:36:06",
+        "date_modified": "2025-10-22T14:24:06",
+        "date_modified_gmt": "2025-10-22T14:24:06",
+        "type": "variable",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "<p><\/p>\n<p><span>This course will explore the latest and most sophisticated forms of mortgage fraud.&nbsp;As technology continues to evolve the tactics used by fraudsters are evolving.&nbsp;In this course we will examine synthetic ID schemes, AI-generated document fraud, real estate investment scams, wire fraud, and crypto-based laundering.&nbsp;&nbsp;We will also discuss how the various agencies tasked with oversight are working to detect, investigate and prosecute cases of mortgage fraud.&nbsp;&nbsp;<\/span><\/p>\n",
+        "short_description": "<p>This course will explore the latest and most sophisticated forms of mortgage fraud.<\/p>\n",
+        "sku": "API-course:13252439",
+        "price": "59",
+        "regular_price": "",
+        "sale_price": "",
+        "date_on_sale_from": null,
+        "date_on_sale_from_gmt": null,
+        "date_on_sale_to": null,
+        "date_on_sale_to_gmt": null,
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 0,
+        "virtual": false,
+        "downloadable": false,
+        "downloads": [],
+        "download_limit": -1,
+        "download_expiry": -1,
+        "external_url": "",
+        "button_text": "",
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 100000,
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "low_stock_amount": null,
+        "sold_individually": true,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "shipping_required": true,
+        "shipping_taxable": true,
+        "shipping_class": "",
+        "shipping_class_id": 0,
+        "reviews_allowed": true,
+        "average_rating": "0.00",
+        "rating_count": 0,
+        "upsell_ids": [],
+        "cross_sell_ids": [],
+        "parent_id": 0,
+        "purchase_note": "",
+        "categories": [
+            {
+                "id": 15,
+                "name": "Uncategorized",
+                "slug": "uncategorized"
+            }
+        ],
+        "brands": [],
+        "tags": [
+            {
+                "id": 94,
+                "name": "Contact Us for Enrollment",
+                "slug": "contact-us-for-enrollment"
+            },
+            {
+                "id": 2222,
+                "name": "Professional Development",
+                "slug": "professional-development"
+            }
+        ],
+        "images": [
+            {
+                "id": 26376,
+                "date_created": "2025-10-22T14:19:54",
+                "date_created_gmt": "2025-10-22T14:19:54",
+                "date_modified": "2025-10-22T14:19:54",
+                "date_modified_gmt": "2025-10-22T14:19:54",
+                "src": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-1320145301.88983495AdobeStock_260033923_1e31089fc4654c10af4ec4913333cbeb-8.png",
+                "name": "Emerging Trends In Mortgage Fraud",
+                "alt": "",
+                "srcset": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-1320145301.88983495AdobeStock_260033923_1e31089fc4654c10af4ec4913333cbeb-8.png 281w, https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-1320145301.88983495AdobeStock_260033923_1e31089fc4654c10af4ec4913333cbeb-8-255x300.png 255w",
+                "sizes": "(max-width: 281px) 100vw, 281px",
+                "thumbnail": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-1320145301.88983495AdobeStock_260033923_1e31089fc4654c10af4ec4913333cbeb-8-281x300.png"
+            }
+        ],
+        "attributes": [
+            {
+                "id": 0,
+                "name": "Instance",
+                "slug": "Instance",
+                "position": 1,
+                "visible": true,
+                "variation": true,
+                "options": [
+                    "Default Instance"
+                ]
+            }
+        ],
+        "default_attributes": [],
+        "variations": [
+            10245
+        ],
+        "grouped_products": [],
+        "menu_order": 0,
+        "price_html": "<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\">&#36;<\/span>59.00<\/bdi><\/span>",
+        "related_ids": [
+            2612,
+            22758,
+            24030,
+            26314,
+            25839
+        ],
+        "meta_data": [
+            {
+                "id": 43056,
+                "key": "rank_math_internal_links_processed",
+                "value": "1"
+            },
+            {
+                "id": 43077,
+                "key": "course_id",
+                "value": "course:13252439"
+            },
+            {
+                "id": 43078,
+                "key": "rating",
+                "value": "0"
+            },
+            {
+                "id": 43079,
+                "key": "ratings_count",
+                "value": "0"
+            },
+            {
+                "id": 43080,
+                "key": "type",
+                "value": "course"
+            },
+            {
+                "id": 43081,
+                "key": "format",
+                "value": "Webinar"
+            },
+            {
+                "id": 43082,
+                "key": "author",
+                "value": "1"
+            },
+            {
+                "id": 43083,
+                "key": "duration",
+                "value": "0"
+            },
+            {
+                "id": 43084,
+                "key": "banner_image",
+                "value": ""
+            },
+            {
+                "id": 43085,
+                "key": "overview",
+                "value": "This course will explore the latest and most sophisticated forms of mortgage fraud.\u00a0As technology continues to evolve the tactics used by fraudsters are evolving.\u00a0In this course we will examine synthetic ID schemes, AI-generated document fraud, real estate investment scams, wire fraud, and crypto-based laundering.\u00a0\u00a0We will also discuss how the various agencies tasked with oversight are working to detect, investigate and prosecute cases of mortgage fraud.\u00a0\u00a0"
+            },
+            {
+                "id": 43086,
+                "key": "date_updated",
+                "value": "2025-05-15T21:27:11.000Z"
+            },
+            {
+                "id": 43087,
+                "key": "state",
+                "value": "Published"
+            },
+            {
+                "id": 43088,
+                "key": "nmls_id",
+                "value": ""
+            },
+            {
+                "id": 43089,
+                "key": "hide_course",
+                "value": ""
+            },
+            {
+                "id": 43090,
+                "key": "show_contact",
+                "value": ""
+            },
+            {
+                "id": 43091,
+                "key": "instances",
+                "value": "course:13252439_13973461"
+            },
+            {
+                "id": 43417,
+                "key": "_seo_setup_canonical_url",
+                "value": "https:\/\/nextleveled.com\/course\/emerging-trends-in-mortgage-fraud\/"
+            },
+            {
+                "id": 47488,
+                "key": "ekit_post_views_count",
+                "value": "272"
+            },
+            {
+                "id": 73949,
+                "key": "min_start_date",
+                "value": ""
+            },
+            {
+                "id": 77440,
+                "key": "price",
+                "value": "59"
+            },
+            {
+                "id": 77441,
+                "key": "max_end_date",
+                "value": ""
+            },
+            {
+                "id": 160199,
+                "key": "_elementor_page_assets",
+                "value": []
+            }
+        ],
+        "stock_status": "instock",
+        "has_options": true,
+        "post_password": "",
+        "global_unique_id": "",
+        "_links": {
+            "self": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products\/4379",
+                    "targetHints": {
+                        "allow": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 4041,
+        "name": "PACKAGE- 8 Hour CE Package: National Plus 1 Hour General Elective",
+        "slug": "package-8-hour-safe-2025-continuing-education-2",
+        "permalink": "https:\/\/nextleveled.com\/course\/package-8-hour-safe-2025-continuing-education-2\/",
+        "date_created": "2025-05-09T11:08:53",
+        "date_created_gmt": "2025-05-09T11:08:53",
+        "date_modified": "2025-10-22T14:24:05",
+        "date_modified_gmt": "2025-10-22T14:24:05",
+        "type": "variable",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "<p class=\"ql-align-center\"><strong>YOU ARE PURCHASING A PACKAGE OF 8 HOURS OF CONTINUING EDUCATION. THIS IS A WEBINAR COURSE THAT WILL BE HELD IN OUR VIRTUAL CLASSROOM.<\/strong><\/p>\n<p>\n \n<\/p>\n<p>Technical requirements&nbsp;&nbsp;<\/p>\n<p>&nbsp;<\/p>\n<ul>\n<li>To attend this course, you must have a reliable high-speed internet connection and a working webcam.&nbsp;&nbsp;<\/li>\n<li>Your webcam is required to be on for the duration of the course, and you must be physically present and visible from the shoulders up for the entirety of the course.&nbsp;&nbsp;<\/li>\n<li>Important: You will <strong>not<\/strong> be permitted to attend this course without a working webcam.&nbsp;<\/li>\n<\/ul>\n<p>&nbsp;<\/p>\n<p>\n \n<\/p>\n<p><strong>7 Hour SAFE Core: Essential Topics 2025&nbsp;<\/strong><\/p>\n<p>NMLS ID: 17140<\/p>\n<p>This 7-hour Continuing Education course provides essential knowledge for navigating the financial industry. Participants will explore critical topics, including&nbsp;<strong>Federal Laws<\/strong>,&nbsp;<strong>Ethics<\/strong>, and&nbsp;<strong>Non-Traditional Lending<\/strong>&nbsp;practices. These areas are designed to ensure compliance, protect consumers from harmful industry practices, and uphold professional standards. By mastering these frameworks, MLOs gain the knowledge and tools needed to ensure compliance, build trust with clients, and navigate the complexities of a highly regulated industry with confidence and integrity.&nbsp;<\/p>\n<p><strong>1 Hour SAFE: Affordable Housing in Mortgage Lending&nbsp;<\/strong><\/p>\n<p>NMLS ID: 17139&nbsp;<\/p>\n<p><span>This course provides a comprehensive overview of affordable housing in mortgage lending, focusing on strategies to advance equitable access to homeownership. Participants will explore the challenges of housing affordability and financial inequities, while examining the economic and social benefits of affordable housing programs. The course explores key federal and state programs such as FHA, USDA, VA, and HomeReady loans, along with collaborative initiatives like the Convergence Affordable Housing Program. Through an ethical and regulatory lens, learners will analyze predatory lending practices, fair lending laws, and the importance of transparency and cultural competence in serving diverse borrower populations. By the end of the course, participants will be equipped to navigate affordable housing solutions and support clients in overcoming barriers to achieve their homeownership goals.&nbsp;<\/span><\/p>\n",
+        "short_description": "<p>7 HOUR SAFE CORE &#038; 1 HOUR SAFE ELECTIVE<\/p>\n",
+        "sku": "API-course:12659877",
+        "price": "169",
+        "regular_price": "",
+        "sale_price": "",
+        "date_on_sale_from": null,
+        "date_on_sale_from_gmt": null,
+        "date_on_sale_to": null,
+        "date_on_sale_to_gmt": null,
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 1,
+        "virtual": false,
+        "downloadable": false,
+        "downloads": [],
+        "download_limit": -1,
+        "download_expiry": -1,
+        "external_url": "",
+        "button_text": "",
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 100000,
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "low_stock_amount": null,
+        "sold_individually": true,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "shipping_required": true,
+        "shipping_taxable": true,
+        "shipping_class": "",
+        "shipping_class_id": 0,
+        "reviews_allowed": true,
+        "average_rating": "0.00",
+        "rating_count": 0,
+        "upsell_ids": [],
+        "cross_sell_ids": [],
+        "parent_id": 0,
+        "purchase_note": "",
+        "categories": [
+            {
+                "id": 15,
+                "name": "Uncategorized",
+                "slug": "uncategorized"
+            }
+        ],
+        "brands": [],
+        "tags": [
+            {
+                "id": 11111,
+                "name": "Continuing Education",
+                "slug": "continuing-education"
+            }
+        ],
+        "images": [
+            {
+                "id": 26412,
+                "date_created": "2025-10-22T14:21:08",
+                "date_created_gmt": "2025-10-22T14:21:08",
+                "date_modified": "2025-10-22T14:21:08",
+                "date_modified_gmt": "2025-10-22T14:21:08",
+                "src": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-0720162200.392White20house_a9bfc993d7a04c9ea9a0b559aed15051-18.png",
+                "name": "PACKAGE- 8 Hour CE Package: National Plus 1 Hour General Elective",
+                "alt": "",
+                "srcset": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-0720162200.392White20house_a9bfc993d7a04c9ea9a0b559aed15051-18.png 330w, https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-0720162200.392White20house_a9bfc993d7a04c9ea9a0b559aed15051-18-300x200.png 300w",
+                "sizes": "(max-width: 330px) 100vw, 330px",
+                "thumbnail": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-0720162200.392White20house_a9bfc993d7a04c9ea9a0b559aed15051-18-300x220.png"
+            }
+        ],
+        "attributes": [
+            {
+                "id": 0,
+                "name": "Instance",
+                "slug": "Instance",
+                "position": 1,
+                "visible": true,
+                "variation": true,
+                "options": [
+                    "Default InstancePACKAGE: 8 HOUR SAFE 2025 CONTINUING EDUCATION General Elective - September Session",
+                    "PACKAGE: 8 HOUR SAFE 2025 CONTINUING EDUCATION General Elective -November Session",
+                    "PACKAGE: 8 HOUR SAFE 2025 CONTINUING EDUCATION General Elective - December Session"
+                ]
+            }
+        ],
+        "default_attributes": [],
+        "variations": [
+            10241,
+            10242,
+            10243
+        ],
+        "grouped_products": [],
+        "menu_order": 0,
+        "price_html": "",
+        "related_ids": [
+            25839,
+            22760,
+            23856,
+            22644,
+            5106
+        ],
+        "meta_data": [
+            {
+                "id": 40658,
+                "key": "rank_math_internal_links_processed",
+                "value": "1"
+            },
+            {
+                "id": 40679,
+                "key": "course_id",
+                "value": "course:12659877"
+            },
+            {
+                "id": 40680,
+                "key": "rating",
+                "value": "0"
+            },
+            {
+                "id": 40681,
+                "key": "ratings_count",
+                "value": "0"
+            },
+            {
+                "id": 40682,
+                "key": "type",
+                "value": "course"
+            },
+            {
+                "id": 40683,
+                "key": "format",
+                "value": "Webinar"
+            },
+            {
+                "id": 40684,
+                "key": "author",
+                "value": "1"
+            },
+            {
+                "id": 40685,
+                "key": "duration",
+                "value": "29100"
+            },
+            {
+                "id": 40686,
+                "key": "banner_image",
+                "value": ""
+            },
+            {
+                "id": 40687,
+                "key": "overview",
+                "value": "YOU ARE PURCHASING A PACKAGE OF 8 HOURS OF CONTINUING EDUCATION. THIS IS A WEBINAR COURSE THAT WILL BE HELD IN OUR VIRTUAL CLASSROOM. Technical requirements\u00a0\u00a0 \u00a0 To attend this course, you must have a reliable high-speed internet connection and a working webcam.\u00a0\u00a0 Your webcam is required to be on for the duration of the course, and you must be physically present and visible from the shoulders up for the entirety of the course.\u00a0\u00a0 Important: You will not be permitted to attend this course without a working webcam.\u00a0 \u00a0 7 Hour SAFE Core: Essential Topics 2025\u00a0 NMLS ID: 17140 This 7-hour Continuing Education course provides essential knowledge for navigating the financial industry. Participants will explore critical topics, including\u00a0Federal Laws,\u00a0Ethics, and\u00a0Non-Traditional Lending\u00a0practices. These areas are designed to ensure compliance, protect consumers from harmful industry practices, and uphold professional standards. By mastering these frameworks, MLOs gain the knowledge and tools needed to ensure compliance, build trust with clients, and navigate the complexities of a highly regulated industry with confidence and integrity.\u00a0 1 Hour SAFE: Affordable Housing in Mortgage Lending\u00a0 NMLS ID: 17139\u00a0 This course provides a comprehensive overview of affordable housing in mortgage lending, focusing on strategies to advance equitable access to homeownership. Participants will explore the challenges of housing affordability and financial inequities, while examining the economic and social benefits of affordable housing programs. The course explores key federal and state programs such as FHA, USDA, VA, and HomeReady loans, along with collaborative initiatives like the Convergence Affordable Housing Program. Through an ethical and regulatory lens, learners will analyze predatory lending practices, fair lending laws, and the importance of transparency and cultural competence in serving diverse borrower populations. By the end of the course, participants will be equipped to navigate affordable housing solutions and support clients in overcoming barriers to achieve their homeownership goals.\u00a0"
+            },
+            {
+                "id": 40688,
+                "key": "date_updated",
+                "value": "2025-10-17T19:47:40.000Z"
+            },
+            {
+                "id": 40689,
+                "key": "state",
+                "value": "Published"
+            },
+            {
+                "id": 40690,
+                "key": "nmls_id",
+                "value": "17140,17139"
+            },
+            {
+                "id": 40691,
+                "key": "instances",
+                "value": "course:12659877_13383499,course:12659877_14570980,course:12659877_14570982"
+            },
+            {
+                "id": 40889,
+                "key": "_seo_setup_canonical_url",
+                "value": "https:\/\/nextleveled.com\/course\/package-8-hour-safe-2025-continuing-education-2\/"
+            },
+            {
+                "id": 43276,
+                "key": "hide_course",
+                "value": ""
+            },
+            {
+                "id": 43277,
+                "key": "show_contact",
+                "value": ""
+            },
+            {
+                "id": 47503,
+                "key": "ekit_post_views_count",
+                "value": "550"
+            },
+            {
+                "id": 74109,
+                "key": "min_start_date",
+                "value": "2025-12-02 13:30:00"
+            },
+            {
+                "id": 77638,
+                "key": "price",
+                "value": "169"
+            },
+            {
+                "id": 77639,
+                "key": "max_end_date",
+                "value": "2025-12-02 21:30:00"
+            },
+            {
+                "id": 160175,
+                "key": "_elementor_page_assets",
+                "value": []
+            }
+        ],
+        "stock_status": "instock",
+        "has_options": true,
+        "post_password": "",
+        "global_unique_id": "",
+        "_links": {
+            "self": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products\/4041",
+                    "targetHints": {
+                        "allow": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 3896,
+        "name": "PACKAGE: 12 HOUR 2025 CONTINUING EDUCATION: PA & NJ",
+        "slug": "package-12-hour-2025-continuing-education-pa-nj",
+        "permalink": "https:\/\/nextleveled.com\/course\/package-12-hour-2025-continuing-education-pa-nj\/",
+        "date_created": "2025-05-06T13:59:40",
+        "date_created_gmt": "2025-05-06T13:59:40",
+        "date_modified": "2025-10-23T18:06:44",
+        "date_modified_gmt": "2025-10-23T18:06:44",
+        "type": "variable",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "<p class=\"ql-align-center\"><strong>YOU ARE PURCHASING A PACKAGE OF 12 HOURS OF CONTINUING EDUCATION. CLASS WILL BE HELD ON TWO SEPARATE DAYS IN THE SAME WEEK. THIS IS A WEBINAR COURSE. A WORKING WEBCAM IS REQUIRED TO ATTEND THIS COURSE!<\/strong><\/p>\n<p class=\"ql-align-center\"><\/p>\n<p>Courses included in this package:<\/p>\n<p><\/p>\n<p><strong>7 Hour SAFE Essential Topics 2025<\/strong><\/p>\n<p>NMLS Course ID: 17140<\/p>\n<p>This 7-hour Continuing Education course provides essential knowledge for navigating the financial industry. Participants will explore critical topics, including&nbsp;<strong>Federal Laws<\/strong>,&nbsp;<strong>Ethics<\/strong>, and&nbsp;<strong>Non-Traditional Lending<\/strong>&nbsp;practices. These areas are designed to ensure compliance, protect consumers from harmful industry practices, and uphold professional standards. By mastering these frameworks, MLOs gain the knowledge and tools needed to ensure compliance, build trust with clients, and navigate the complexities of a highly regulated industry with confidence and integrity.&nbsp;<\/p>\n<p><\/p>\n<p><strong>1 Hour PA SAFE CE: Pennsylvania Mortgage Law<\/strong><\/p>\n<p>NMLS: 17371<\/p>\n<p>This 1-hour Pennsylvania SAFE Continuing Education (CE) course provides Mortgage Loan Originators with a comprehensive review of state-specific mortgage laws, regulatory requirements, and ethical lending practices. Covering key topics such as licensing and compliance obligations, prohibited and required conduct, consumer protection laws, and the role of the Pennsylvania Housing Finance Agency (PHFA), this course ensures that MLOs stay informed on the latest legal and ethical standards. Through real-world case studies, multiple-choice assessments, and practical applications, participants will gain the knowledge needed to navigate Pennsylvania\u2019s mortgage regulations effectively while maintaining compliance and protecting consumers in the lending process.<\/p>\n<p><\/p>\n<p><strong>2 Hour NJ SAFE CE: New Jersey Mortgage Law<\/strong><\/p>\n<p><span>NMLS ID: 17336<\/span><\/p>\n<p><span>This course provides New Jersey MLOs with essential knowledge of state mortgage laws, licensing requirements, ethical lending practices, and consumer protection regulations. Topics include compliance with the NJ Home Ownership Security Act (HOSA), advertising and fee restrictions, disciplinary actions by DOBI, and state housing initiatives. Through real-world applications, MLOs will learn to navigate legal requirements and maintain ethical, compliant mortgage practices.&nbsp;<\/span><\/p>\n<p><\/p>\n<p><strong>2 Hour SAFE CE: Emerging Trends In Mortgage Fraud<\/strong><\/p>\n<p><span>NMLS ID: 17328<\/span><\/p>\n<p>This course is designed to fulfill the SAFE Act requirement as a 2-hour general elective for continuing education. The course will explore the latest and most sophisticated forms of mortgage fraud. As&nbsp;technology continues to evolve the tactics used by fraudsters are evolving. In this course we will&nbsp;examine synthetic ID schemes, AI-generated document fraud, real estate investment scams, wire&nbsp;fraud, and crypto-based laundering. We will also discuss how the various agencies tasked with&nbsp;oversight and working to detect, investigate and prosecute cases of mortgage fraud.<\/p>\n<p><\/p>\n<p><\/p>\n<p><strong>TECHNICAL REQUIREMENTS:<\/strong><\/p>\n<ul>\n<li><strong class=\"ql-size-large\">To attend this course, you must have a reliable high-speed internet connection and a working webcam.&nbsp;&nbsp;<\/strong><\/li>\n<li><strong class=\"ql-size-large\">Your webcam is required to be on for the duration of the course, and you must be physically present and visible from the shoulders up for the entirety of the course.&nbsp;&nbsp;<\/strong><\/li>\n<li><strong class=\"ql-size-large\">Important: You will not be permitted to attend this course without a working webcam.&nbsp;<\/strong><\/li>\n<\/ul>\n",
+        "short_description": "<p>Total Class Package will be held on 2 separate days in the same week.<\/p>\n",
+        "sku": "API-course:12551581",
+        "price": "249",
+        "regular_price": "",
+        "sale_price": "",
+        "date_on_sale_from": null,
+        "date_on_sale_from_gmt": null,
+        "date_on_sale_to": null,
+        "date_on_sale_to_gmt": null,
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 106,
+        "virtual": false,
+        "downloadable": false,
+        "downloads": [],
+        "download_limit": -1,
+        "download_expiry": -1,
+        "external_url": "",
+        "button_text": "",
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 100000,
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "low_stock_amount": null,
+        "sold_individually": true,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "shipping_required": true,
+        "shipping_taxable": true,
+        "shipping_class": "",
+        "shipping_class_id": 0,
+        "reviews_allowed": false,
+        "average_rating": "0.00",
+        "rating_count": 0,
+        "upsell_ids": [],
+        "cross_sell_ids": [],
+        "parent_id": 0,
+        "purchase_note": "",
+        "categories": [
+            {
+                "id": 15,
+                "name": "Uncategorized",
+                "slug": "uncategorized"
+            }
+        ],
+        "brands": [],
+        "tags": [
+            {
+                "id": 11111,
+                "name": "Continuing Education",
+                "slug": "continuing-education"
+            }
+        ],
+        "images": [
+            {
+                "id": 26413,
+                "date_created": "2025-10-22T14:21:10",
+                "date_created_gmt": "2025-10-22T14:21:10",
+                "date_modified": "2025-10-22T14:21:10",
+                "date_modified_gmt": "2025-10-22T14:21:10",
+                "src": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-0820175146.615NJ20STATE20to20USE_ada5033a66d34e70b64f3cca426b4875-8.png",
+                "name": "PACKAGE: 12 HOUR 2025 CONTINUING EDUCATION: PA &#038; NJ",
+                "alt": "",
+                "srcset": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-0820175146.615NJ20STATE20to20USE_ada5033a66d34e70b64f3cca426b4875-8.png 330w, https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-0820175146.615NJ20STATE20to20USE_ada5033a66d34e70b64f3cca426b4875-8-300x201.png 300w",
+                "sizes": "(max-width: 330px) 100vw, 330px",
+                "thumbnail": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-0820175146.615NJ20STATE20to20USE_ada5033a66d34e70b64f3cca426b4875-8-300x221.png"
+            }
+        ],
+        "attributes": [
+            {
+                "id": 0,
+                "name": "Instance",
+                "slug": "Instance",
+                "position": 1,
+                "visible": true,
+                "variation": true,
+                "options": [
+                    "Default Instance: SEPT PACKAGE: 12 HOUR 2025 CONTINUING EDUCATION: PA & NJ",
+                    "Instance Jun 12, 2025",
+                    "Instance Jun 13, 2025",
+                    "PACKAGE: 12 HOUR 2025 CONTINUING EDUCATION: PA & NJ October Session 1",
+                    "PACKAGE: 12 HOUR 2025 CONTINUING EDUCATION: PA & NJ September Session",
+                    "PACKAGE: 12 HOUR 2025 CONTINUING EDUCATION: PA & NJ October Session 2",
+                    "PACKAGE: 12 HOUR 2025 CONTINUING EDUCATION: PA & NJ November Session"
+                ]
+            }
+        ],
+        "default_attributes": [],
+        "variations": [
+            10238,
+            10239,
+            10240,
+            22185,
+            22186,
+            22187,
+            22188,
+            22189,
+            22190
+        ],
+        "grouped_products": [],
+        "menu_order": 0,
+        "price_html": "<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\">&#36;<\/span>249.00<\/bdi><\/span>",
+        "related_ids": [
+            26325,
+            14006,
+            2530,
+            23856,
+            22758
+        ],
+        "meta_data": [
+            {
+                "id": 39301,
+                "key": "rank_math_internal_links_processed",
+                "value": "1"
+            },
+            {
+                "id": 39322,
+                "key": "course_id",
+                "value": "course:12551581"
+            },
+            {
+                "id": 39323,
+                "key": "rating",
+                "value": "0"
+            },
+            {
+                "id": 39324,
+                "key": "ratings_count",
+                "value": "0"
+            },
+            {
+                "id": 39325,
+                "key": "type",
+                "value": "course"
+            },
+            {
+                "id": 39326,
+                "key": "format",
+                "value": "Webinar"
+            },
+            {
+                "id": 39327,
+                "key": "author",
+                "value": "1"
+            },
+            {
+                "id": 39328,
+                "key": "duration",
+                "value": "7500"
+            },
+            {
+                "id": 39329,
+                "key": "banner_image",
+                "value": ""
+            },
+            {
+                "id": 39330,
+                "key": "overview",
+                "value": "YOU ARE PURCHASING A PACKAGE OF 12 HOURS OF CONTINUING EDUCATION. CLASS WILL BE HELD ON TWO SEPARATE DAYS IN THE SAME WEEK. THIS IS A WEBINAR COURSE. A WORKING WEBCAM IS REQUIRED TO ATTEND THIS COURSE! Courses included in this package: 7 Hour SAFE Essential Topics 2025 NMLS Course ID: 17140 This 7-hour Continuing Education course provides essential knowledge for navigating the financial industry. Participants will explore critical topics, including\u00a0Federal Laws,\u00a0Ethics, and\u00a0Non-Traditional Lending\u00a0practices. These areas are designed to ensure compliance, protect consumers from harmful industry practices, and uphold professional standards. By mastering these frameworks, MLOs gain the knowledge and tools needed to ensure compliance, build trust with clients, and navigate the complexities of a highly regulated industry with confidence and integrity.\u00a0 1 Hour PA SAFE CE: Pennsylvania Mortgage Law NMLS: 17371 This 1-hour Pennsylvania SAFE Continuing Education (CE) course provides Mortgage Loan Originators with a comprehensive review of state-specific mortgage laws, regulatory requirements, and ethical lending practices. Covering key topics such as licensing and compliance obligations, prohibited and required conduct, consumer protection laws, and the role of the Pennsylvania Housing Finance Agency (PHFA), this course ensures that MLOs stay informed on the latest legal and ethical standards. Through real-world case studies, multiple-choice assessments, and practical applications, participants will gain the knowledge needed to navigate Pennsylvania\u2019s mortgage regulations effectively while maintaining compliance and protecting consumers in the lending process. 2 Hour NJ SAFE CE: New Jersey Mortgage Law NMLS ID: 17336 This course provides New Jersey MLOs with essential knowledge of state mortgage laws, licensing requirements, ethical lending practices, and consumer protection regulations. Topics include compliance with the NJ Home Ownership Security Act (HOSA), advertising and fee restrictions, disciplinary actions by DOBI, and state housing initiatives. Through real-world applications, MLOs will learn to navigate legal requirements and maintain ethical, compliant mortgage practices.\u00a0 2 Hour SAFE CE: Emerging Trends In Mortgage Fraud NMLS ID: 17328 This course is designed to fulfill the SAFE Act requirement as a 2-hour general elective for continuing education. The course will explore the latest and most sophisticated forms of mortgage fraud. As\u00a0technology continues to evolve the tactics used by fraudsters are evolving. In this course we will\u00a0examine synthetic ID schemes, AI-generated document fraud, real estate investment scams, wire\u00a0fraud, and crypto-based laundering. We will also discuss how the various agencies tasked with\u00a0oversight and working to detect, investigate and prosecute cases of mortgage fraud. TECHNICAL REQUIREMENTS: To attend this course, you must have a reliable high-speed internet connection and a working webcam.\u00a0\u00a0 Your webcam is required to be on for the duration of the course, and you must be physically present and visible from the shoulders up for the entirety of the course.\u00a0\u00a0 Important: You will not be permitted to attend this course without a working webcam.\u00a0"
+            },
+            {
+                "id": 39331,
+                "key": "date_updated",
+                "value": "2025-10-10T13:32:12.000Z"
+            },
+            {
+                "id": 39332,
+                "key": "state",
+                "value": "Published"
+            },
+            {
+                "id": 39333,
+                "key": "nmls_id",
+                "value": "17140,17371,17336,17328"
+            },
+            {
+                "id": 39334,
+                "key": "instances",
+                "value": "course:12551581_13274963,course:12551581_14495230,course:12551581_14507452,course:12551581_14507457,course:12551581_14507464,course:12551581_14521527,course:12551581_14521597,course:12551581_14521703,course:12551581_14521842"
+            },
+            {
+                "id": 39417,
+                "key": "_seo_setup_canonical_url",
+                "value": "https:\/\/nextleveled.com\/course\/package-12-hour-2025-continuing-education-pa-nj\/"
+            },
+            {
+                "id": 39421,
+                "key": "rank_math_seo_score",
+                "value": "7"
+            },
+            {
+                "id": 39423,
+                "key": "rank_math_primary_product_brand",
+                "value": "0"
+            },
+            {
+                "id": 39424,
+                "key": "rank_math_primary_product_cat",
+                "value": "0"
+            },
+            {
+                "id": 39425,
+                "key": "rank_math_primary_product_skill",
+                "value": "0"
+            },
+            {
+                "id": 39426,
+                "key": "rank_math_primary_product_state",
+                "value": "0"
+            },
+            {
+                "id": 39427,
+                "key": "rank_math_primary_license-type",
+                "value": "0"
+            },
+            {
+                "id": 39428,
+                "key": "rank_math_primary_course-format",
+                "value": "0"
+            },
+            {
+                "id": 43258,
+                "key": "hide_course",
+                "value": ""
+            },
+            {
+                "id": 43259,
+                "key": "show_contact",
+                "value": ""
+            },
+            {
+                "id": 47345,
+                "key": "ekit_post_views_count",
+                "value": "2264"
+            },
+            {
+                "id": 74094,
+                "key": "min_start_date",
+                "value": "2025-11-04 13:30:00"
+            },
+            {
+                "id": 77620,
+                "key": "price",
+                "value": "249"
+            },
+            {
+                "id": 77621,
+                "key": "max_end_date",
+                "value": "2025-11-06 17:30:00"
+            },
+            {
+                "id": 160093,
+                "key": "_elementor_page_assets",
+                "value": []
+            }
+        ],
+        "stock_status": "instock",
+        "has_options": true,
+        "post_password": "",
+        "global_unique_id": "",
+        "_links": {
+            "self": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products\/3896",
+                    "targetHints": {
+                        "allow": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 2612,
+        "name": "Mortgage Fundamentals 2025",
+        "slug": "mortgage-fundamentals-course-2025",
+        "permalink": "https:\/\/nextleveled.com\/course\/mortgage-fundamentals-course-2025\/",
+        "date_created": "2025-04-30T17:24:10",
+        "date_created_gmt": "2025-04-30T17:24:10",
+        "date_modified": "2025-10-22T14:24:01",
+        "date_modified_gmt": "2025-10-22T14:24:01",
+        "type": "variable",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "<p>This course introduces students to the full mortgage lifecycle\u2014from loan origination to closing\u2014and provides a foundation in industry regulations, credit analysis, processing, underwriting, and funding. Students will understand key lending practices, essential documentation, mortgage math, and regulatory frameworks that govern loan transactions. The course combines practical instruction with industry insights to prepare learners for successful careers in mortgage lending.<\/p>\n",
+        "short_description": "<p>This course introduces students to the full mortgage lifecycle\u2014from loan origination to closing<\/p>\n",
+        "sku": "API-course:12522087",
+        "price": "995",
+        "regular_price": "",
+        "sale_price": "",
+        "date_on_sale_from": null,
+        "date_on_sale_from_gmt": null,
+        "date_on_sale_to": null,
+        "date_on_sale_to_gmt": null,
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 0,
+        "virtual": false,
+        "downloadable": false,
+        "downloads": [],
+        "download_limit": -1,
+        "download_expiry": -1,
+        "external_url": "",
+        "button_text": "",
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 100000,
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "low_stock_amount": null,
+        "sold_individually": true,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "shipping_required": true,
+        "shipping_taxable": true,
+        "shipping_class": "",
+        "shipping_class_id": 0,
+        "reviews_allowed": false,
+        "average_rating": "0.00",
+        "rating_count": 0,
+        "upsell_ids": [],
+        "cross_sell_ids": [],
+        "parent_id": 0,
+        "purchase_note": "",
+        "categories": [
+            {
+                "id": 15,
+                "name": "Uncategorized",
+                "slug": "uncategorized"
+            }
+        ],
+        "brands": [],
+        "tags": [
+            {
+                "id": 94,
+                "name": "Contact Us for Enrollment",
+                "slug": "contact-us-for-enrollment"
+            },
+            {
+                "id": 2222,
+                "name": "Professional Development",
+                "slug": "professional-development"
+            }
+        ],
+        "images": [
+            {
+                "id": 26403,
+                "date_created": "2025-10-22T14:20:49",
+                "date_created_gmt": "2025-10-22T14:20:49",
+                "date_modified": "2025-10-22T14:20:49",
+                "date_modified_gmt": "2025-10-22T14:20:49",
+                "src": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-0920180332.363mtg20fund20to20use_5f827221206b4239961868f33f6583d5-6.png",
+                "name": "Mortgage Fundamentals 2025",
+                "alt": "",
+                "srcset": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-0920180332.363mtg20fund20to20use_5f827221206b4239961868f33f6583d5-6.png 330w, https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-0920180332.363mtg20fund20to20use_5f827221206b4239961868f33f6583d5-6-300x202.png 300w",
+                "sizes": "(max-width: 330px) 100vw, 330px",
+                "thumbnail": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-05-0920180332.363mtg20fund20to20use_5f827221206b4239961868f33f6583d5-6-300x222.png"
+            }
+        ],
+        "attributes": [
+            {
+                "id": 0,
+                "name": "Instance",
+                "slug": "Instance",
+                "position": 1,
+                "visible": true,
+                "variation": true,
+                "options": [
+                    "Default Instance"
+                ]
+            }
+        ],
+        "default_attributes": [],
+        "variations": [
+            10236
+        ],
+        "grouped_products": [],
+        "menu_order": 0,
+        "price_html": "",
+        "related_ids": [
+            2530,
+            7884,
+            25841,
+            25859,
+            22760
+        ],
+        "meta_data": [
+            {
+                "id": 30900,
+                "key": "rank_math_internal_links_processed",
+                "value": "1"
+            },
+            {
+                "id": 32930,
+                "key": "course_id",
+                "value": "course:12522087"
+            },
+            {
+                "id": 32931,
+                "key": "rating",
+                "value": "0"
+            },
+            {
+                "id": 32932,
+                "key": "ratings_count",
+                "value": "0"
+            },
+            {
+                "id": 32933,
+                "key": "type",
+                "value": "course"
+            },
+            {
+                "id": 32934,
+                "key": "format",
+                "value": "Webinar"
+            },
+            {
+                "id": 32935,
+                "key": "author",
+                "value": "1"
+            },
+            {
+                "id": 32936,
+                "key": "duration",
+                "value": "0"
+            },
+            {
+                "id": 32937,
+                "key": "banner_image",
+                "value": "https:\/\/cpcontents.adobe.com\/protected\/account\/131810\/banners\/courses\/12522087\/2025-04-23%2019:40:47.769Banner%20Image%20.png?cp_oauth_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjE3NDc2NDUsImlhdCI6MTc2MTE0Mjg0NSwicmlkIjoiMTkzNTUwMDkiLCJjaWQiOiIyODE0IiwidiI6IjEiLCJwIjoidXJsIiwicmFuZCI6ImY4MzJmZWRjMjg4ZThhNWQ4M2M1ZWNlOGM1OTdmYjI5Iiwib3JpZ2luYWxVcmxIYXNoIjoiNzAxOTNlMDg1MzdjYjIwM2EzYzQxMWE4MWU1MDlmOWU1ZGQyMmJiMiJ9.0fpZi6xtxsQ8xEuCxVHLwBha-G8244wnIxrt6Jni3uY"
+            },
+            {
+                "id": 32938,
+                "key": "overview",
+                "value": "This course introduces students to the full mortgage lifecycle\u2014from loan origination to closing\u2014and provides a foundation in industry regulations, credit analysis, processing, underwriting, and funding. Students will understand key lending practices, essential documentation, mortgage math, and regulatory frameworks that govern loan transactions. The course combines practical instruction with industry insights to prepare learners for successful careers in mortgage lending."
+            },
+            {
+                "id": 32939,
+                "key": "date_updated",
+                "value": "2025-05-20T13:51:52.000Z"
+            },
+            {
+                "id": 32940,
+                "key": "state",
+                "value": "Published"
+            },
+            {
+                "id": 32941,
+                "key": "instances",
+                "value": "course:12522087_13243938"
+            },
+            {
+                "id": 38569,
+                "key": "nmls_id",
+                "value": ""
+            },
+            {
+                "id": 38927,
+                "key": "_seo_setup_canonical_url",
+                "value": "https:\/\/nextleveled.com\/course\/mortgage-fundamentals-course-2025\/"
+            },
+            {
+                "id": 38928,
+                "key": "rank_math_seo_score",
+                "value": "11"
+            },
+            {
+                "id": 38929,
+                "key": "rank_math_primary_product_brand",
+                "value": "0"
+            },
+            {
+                "id": 38930,
+                "key": "rank_math_primary_product_cat",
+                "value": "0"
+            },
+            {
+                "id": 38931,
+                "key": "rank_math_primary_product_skill",
+                "value": "0"
+            },
+            {
+                "id": 38932,
+                "key": "rank_math_primary_product_state",
+                "value": "0"
+            },
+            {
+                "id": 38933,
+                "key": "rank_math_primary_license-type",
+                "value": "0"
+            },
+            {
+                "id": 38934,
+                "key": "rank_math_primary_course-format",
+                "value": "0"
+            },
+            {
+                "id": 43228,
+                "key": "hide_course",
+                "value": ""
+            },
+            {
+                "id": 43229,
+                "key": "show_contact",
+                "value": ""
+            },
+            {
+                "id": 47221,
+                "key": "ekit_post_views_count",
+                "value": "326"
+            },
+            {
+                "id": 74069,
+                "key": "min_start_date",
+                "value": ""
+            },
+            {
+                "id": 77590,
+                "key": "price",
+                "value": "995"
+            },
+            {
+                "id": 77591,
+                "key": "max_end_date",
+                "value": ""
+            },
+            {
+                "id": 160170,
+                "key": "_elementor_page_assets",
+                "value": []
+            }
+        ],
+        "stock_status": "instock",
+        "has_options": true,
+        "post_password": "",
+        "global_unique_id": "",
+        "_links": {
+            "self": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products\/2612",
+                    "targetHints": {
+                        "allow": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products"
+                }
+            ]
+        }
+    },
+    {
+        "id": 2530,
+        "name": "90 Days to Impact!: Take Your Sales to The Next Level by Elevating Your Expertise",
+        "slug": "90-days-to-impact-take-your-sales-to-the-next-level-by-elevating-your-expertise",
+        "permalink": "https:\/\/nextleveled.com\/course\/90-days-to-impact-take-your-sales-to-the-next-level-by-elevating-your-expertise\/",
+        "date_created": "2025-04-30T17:23:38",
+        "date_created_gmt": "2025-04-30T17:23:38",
+        "date_modified": "2025-10-22T14:24:01",
+        "date_modified_gmt": "2025-10-22T14:24:01",
+        "type": "variable",
+        "status": "publish",
+        "featured": false,
+        "catalog_visibility": "visible",
+        "description": "<p>This 13-week semi-private coaching experience is designed specifically for Mortgage Loan Officers who are serious about transformation, production growth, and becoming a trusted advisor in their market.<\/p>\n<p>This exclusive program is limited to 10 participants per quarter, ensuring highly personalized guidance, accountability, and interaction throughout. Whether you\u2019re a new or seasoned LO, this program will help you sharpen your skills, increase your confidence, and develop the mindset and strategies needed to achieve lasting success.<\/p>\n",
+        "short_description": "<p>This 13-week semi-private coaching experience is designed specifically for MLOs who are serious about production growth<\/p>\n",
+        "sku": "API-course:12522069",
+        "price": "1695",
+        "regular_price": "",
+        "sale_price": "",
+        "date_on_sale_from": null,
+        "date_on_sale_from_gmt": null,
+        "date_on_sale_to": null,
+        "date_on_sale_to_gmt": null,
+        "on_sale": false,
+        "purchasable": true,
+        "total_sales": 0,
+        "virtual": false,
+        "downloadable": false,
+        "downloads": [],
+        "download_limit": -1,
+        "download_expiry": -1,
+        "external_url": "",
+        "button_text": "",
+        "tax_status": "taxable",
+        "tax_class": "",
+        "manage_stock": true,
+        "stock_quantity": 100000,
+        "backorders": "no",
+        "backorders_allowed": false,
+        "backordered": false,
+        "low_stock_amount": null,
+        "sold_individually": true,
+        "weight": "",
+        "dimensions": {
+            "length": "",
+            "width": "",
+            "height": ""
+        },
+        "shipping_required": true,
+        "shipping_taxable": true,
+        "shipping_class": "",
+        "shipping_class_id": 0,
+        "reviews_allowed": false,
+        "average_rating": "0.00",
+        "rating_count": 0,
+        "upsell_ids": [],
+        "cross_sell_ids": [],
+        "parent_id": 0,
+        "purchase_note": "",
+        "categories": [
+            {
+                "id": 15,
+                "name": "Uncategorized",
+                "slug": "uncategorized"
+            }
+        ],
+        "brands": [],
+        "tags": [
+            {
+                "id": 94,
+                "name": "Contact Us for Enrollment",
+                "slug": "contact-us-for-enrollment"
+            },
+            {
+                "id": 2222,
+                "name": "Professional Development",
+                "slug": "professional-development"
+            }
+        ],
+        "images": [
+            {
+                "id": 26357,
+                "date_created": "2025-10-22T14:19:25",
+                "date_created_gmt": "2025-10-22T14:19:25",
+                "date_modified": "2025-10-22T14:19:25",
+                "date_modified_gmt": "2025-10-22T14:19:25",
+                "src": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-04-2320193658.4389020Days20to20Impact20_54e368c18a4e4fad93d75a014f8b747d-6.png",
+                "name": "90 Days to Impact!: Take Your Sales to The Next Level by Elevating Your Expertise",
+                "alt": "",
+                "srcset": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-04-2320193658.4389020Days20to20Impact20_54e368c18a4e4fad93d75a014f8b747d-6.png 290w, https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-04-2320193658.4389020Days20to20Impact20_54e368c18a4e4fad93d75a014f8b747d-6-264x300.png 264w",
+                "sizes": "(max-width: 290px) 100vw, 290px",
+                "thumbnail": "https:\/\/nextleveled.com\/wp-content\/uploads\/2025\/10\/2025-04-2320193658.4389020Days20to20Impact20_54e368c18a4e4fad93d75a014f8b747d-6-290x300.png"
+            }
+        ],
+        "attributes": [
+            {
+                "id": 0,
+                "name": "Instance",
+                "slug": "Instance",
+                "position": 1,
+                "visible": true,
+                "variation": true,
+                "options": [
+                    "Default Instance"
+                ]
+            }
+        ],
+        "default_attributes": [],
+        "variations": [
+            10235
+        ],
+        "grouped_products": [],
+        "menu_order": 0,
+        "price_html": "",
+        "related_ids": [
+            22644,
+            26314,
+            4041,
+            7882,
+            25839
+        ],
+        "meta_data": [
+            {
+                "id": 29875,
+                "key": "rank_math_internal_links_processed",
+                "value": "1"
+            },
+            {
+                "id": 32274,
+                "key": "course_id",
+                "value": "course:12522069"
+            },
+            {
+                "id": 32275,
+                "key": "rating",
+                "value": "0"
+            },
+            {
+                "id": 32276,
+                "key": "ratings_count",
+                "value": "0"
+            },
+            {
+                "id": 32277,
+                "key": "type",
+                "value": "course"
+            },
+            {
+                "id": 32278,
+                "key": "format",
+                "value": "Webinar"
+            },
+            {
+                "id": 32279,
+                "key": "author",
+                "value": "1"
+            },
+            {
+                "id": 32280,
+                "key": "duration",
+                "value": "0"
+            },
+            {
+                "id": 32281,
+                "key": "banner_image",
+                "value": "https:\/\/cpcontents.adobe.com\/protected\/account\/131810\/banners\/courses\/12522069\/2025-04-23%2019:36:59.973Banner%20Image%20.png?cp_oauth_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjE3NDc1NTcsImlhdCI6MTc2MTE0Mjc1NywicmlkIjoiMTkzNTUwMDkiLCJjaWQiOiIyODE0IiwidiI6IjEiLCJwIjoidXJsIiwicmFuZCI6IjVlZmM2YjY1ZjBlZjIyYjMyYmU5YmZkY2UyOTEzMzQzIiwib3JpZ2luYWxVcmxIYXNoIjoiOWU1MDRjODRkMTZjNmIxYmEwMjcyYzgwNmJkMjZmNjBmNzRjZmVlYyJ9.DAfGE5eFI3FzAXoqNYIk5KRJDKyvPkV-be7IhJbm4vY"
+            },
+            {
+                "id": 32282,
+                "key": "overview",
+                "value": "This 13-week semi-private coaching experience is designed specifically for Mortgage Loan Officers who are serious about transformation, production growth, and becoming a trusted advisor in their market. This exclusive program is limited to 10 participants per quarter, ensuring highly personalized guidance, accountability, and interaction throughout. Whether you\u2019re a new or seasoned LO, this program will help you sharpen your skills, increase your confidence, and develop the mindset and strategies needed to achieve lasting success."
+            },
+            {
+                "id": 32283,
+                "key": "date_updated",
+                "value": "2025-05-20T13:50:52.000Z"
+            },
+            {
+                "id": 32284,
+                "key": "state",
+                "value": "Published"
+            },
+            {
+                "id": 32285,
+                "key": "instances",
+                "value": "course:12522069_13243920"
+            },
+            {
+                "id": 38384,
+                "key": "nmls_id",
+                "value": ""
+            },
+            {
+                "id": 38917,
+                "key": "rank_math_seo_score",
+                "value": "7"
+            },
+            {
+                "id": 38918,
+                "key": "rank_math_primary_product_brand",
+                "value": "0"
+            },
+            {
+                "id": 38919,
+                "key": "rank_math_primary_product_cat",
+                "value": "0"
+            },
+            {
+                "id": 38920,
+                "key": "rank_math_primary_product_skill",
+                "value": "0"
+            },
+            {
+                "id": 38921,
+                "key": "rank_math_primary_product_state",
+                "value": "0"
+            },
+            {
+                "id": 38922,
+                "key": "rank_math_primary_license-type",
+                "value": "0"
+            },
+            {
+                "id": 38923,
+                "key": "rank_math_primary_course-format",
+                "value": "0"
+            },
+            {
+                "id": 38925,
+                "key": "_seo_setup_canonical_url",
+                "value": "https:\/\/nextleveled.com\/course\/90-days-to-impact-take-your-sales-to-the-next-level-by-elevating-your-expertise\/"
+            },
+            {
+                "id": 42966,
+                "key": "hide_course",
+                "value": ""
+            },
+            {
+                "id": 42967,
+                "key": "show_contact",
+                "value": ""
+            },
+            {
+                "id": 47204,
+                "key": "ekit_post_views_count",
+                "value": "245"
+            },
+            {
+                "id": 73874,
+                "key": "min_start_date",
+                "value": ""
+            },
+            {
+                "id": 77350,
+                "key": "price",
+                "value": "1695"
+            },
+            {
+                "id": 77351,
+                "key": "max_end_date",
+                "value": ""
+            },
+            {
+                "id": 160155,
+                "key": "_elementor_page_assets",
+                "value": []
+            }
+        ],
+        "stock_status": "instock",
+        "has_options": true,
+        "post_password": "",
+        "global_unique_id": "",
+        "_links": {
+            "self": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products\/2530",
+                    "targetHints": {
+                        "allow": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https:\/\/nextleveled.com\/wp-json\/wc\/v3\/products"
+                }
+            ]
+        }
+    }
+]

@@ -1,0 +1,1119 @@
+{
+  "dataset_stats": {
+    "total_documents": 15,
+    "average_quality_score": 96,
+    "median_quality_score": 100,
+    "min_quality_score": 80,
+    "max_quality_score": 100,
+    "quality_distribution": {
+      "excellent": 14,
+      "good": 1,
+      "acceptable": 0,
+      "needs_improvement": 0,
+      "poor": 0
+    },
+    "common_issues": [
+      {
+        "issue": "Content contains excluded patterns (legal text, boilerplate)",
+        "count": 2
+      },
+      {
+        "issue": "Low keyword relevance (1/5 required keywords)",
+        "count": 2
+      },
+      {
+        "issue": "Content appears to be duplicate or low-quality",
+        "count": 1
+      },
+      {
+        "issue": "No H1 heading found",
+        "count": 1
+      }
+    ],
+    "recommendations": []
+  },
+  "individual_analyses": [
+    {
+      "quality_score": 100,
+      "max_score": 100,
+      "quality_percentage": 100.0,
+      "issues": [],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "Next Level Education Skip",
+          "Explained",
+          "mortgage loan",
+          "Understanding",
+          "Licensing",
+          "Explore"
+        ],
+        "identified_entities": [
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Financial"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Bank"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "financial"
+          },
+          {
+            "type": "organization",
+            "value": "financial"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "financial"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          }
+        ],
+        "content_intent": "advisory",
+        "extracted_questions": [],
+        "suggested_tags": [
+          "loans",
+          "licensing",
+          "mlo",
+          "nmls",
+          "mortgage",
+          "industry-news",
+          "interest_rates",
+          "education",
+          "mlo_training"
+        ],
+        "content_summary": "Explore NMLS Licensing - Next Level Education Skip to content NMLS Explained: Understanding your Mortgage License The Nationwide Multistate Licensing System (“NMLS” or the “System”) is the system of record for non-depository, financial services licensing or registration in participating state agencies, including the District of Columbia and U. S.  Territories of Puerto Rico, the U."
+      },
+      "recommendation": "excellent"
+    },
+    {
+      "quality_score": 100,
+      "max_score": 100,
+      "quality_percentage": 100.0,
+      "issues": [],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "loan officer",
+          "About Us The",
+          "Next Level Education",
+          "Elevate",
+          "Next Level Education Skip",
+          "mortgage loan"
+        ],
+        "identified_entities": [
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Bank"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "state",
+            "value": "Tennessee"
+          },
+          {
+            "type": "percentage",
+            "value": "3%"
+          }
+        ],
+        "content_intent": "informational",
+        "extracted_questions": [
+          "The goal? Elevate the expertise of mortgage professionals while having a little fun along the way… Debbie Gadberry, CMB COO & SENIOR VP Debbie Gadberry has over four decades of experience in the Mortgage Banking Industry, specializing in sales, operations and service within the Retail, Wholesale and Correspondent Channels"
+        ],
+        "suggested_tags": [
+          "success_tips",
+          "loans",
+          "licensing",
+          "mlo",
+          "nmls",
+          "mortgage",
+          "industry-news",
+          "education",
+          "mlo_training",
+          "success-tips"
+        ],
+        "content_summary": "Elevate with Next Level Education - Next Level Education Skip to content About Us The motivation behind founding Next Level Education was clear: to help industry experts Advance Home Ownership across the country J. R.  and Debbie saw an opportunity to expand their vision."
+      },
+      "recommendation": "excellent"
+    },
+    {
+      "quality_score": 100,
+      "max_score": 100,
+      "quality_percentage": 100.0,
+      "issues": [],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "What You Should Be Getting Ready For September",
+          "loan officer",
+          "interest rates",
+          "credit score",
+          "Next Level Education Skip",
+          "Our Blogs The Mortgage Industry",
+          "Principal William Wright",
+          "Big"
+        ],
+        "identified_entities": [
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "financial"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "percentage",
+            "value": "0.25%"
+          }
+        ],
+        "content_intent": "advisory",
+        "extracted_questions": [
+          "These Read More » The Art and Power of Networking May 31, 2025 Have you ever entered a room and noticed a person surrounded by a crowd, everyone eager to shake their hand and engage in conversation? It’s as if they possess a magnetic presence, drawing people toward them"
+        ],
+        "suggested_tags": [
+          "success_tips",
+          "loans",
+          "mlo",
+          "mortgage",
+          "industry-news",
+          "interest_rates",
+          "education",
+          "mlo_training",
+          "success-tips"
+        ],
+        "content_summary": "Principal William Wright - Next Level Education Skip to content Our Blogs The Mortgage Industry in 2025: What You Should Be Getting Ready For September 30, 2025 Big news hit the financial world on September 17, 2025: the Federal Reserve cut interest rates by 0. 25%.  And according to many predictions, this may Read More » What Top Producing Loan Officers Do Differently August 28, 2025 It’s been a few years since I was originating loans full-time, but not long enough to forget the “learned” habits that led to success."
+      },
+      "recommendation": "excellent"
+    },
+    {
+      "quality_score": 100,
+      "max_score": 100,
+      "quality_percentage": 100.0,
+      "issues": [],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "Whether",
+          "Contact Us Our",
+          "Contact Information",
+          "Next Level Education Skip",
+          "We"
+        ],
+        "identified_entities": [
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          }
+        ],
+        "content_intent": "educational",
+        "extracted_questions": [],
+        "suggested_tags": [
+          "licensing",
+          "nmls",
+          "mortgage",
+          "industry-news",
+          "education"
+        ],
+        "content_summary": "Contact Information - Next Level Education Skip to content Contact Us Our experienced team is available to provide guidance and answer any questions you may have.  We are here to help you take the next step in your mortgage career.  Whether you're looking to get certified, renew your NMLS license, or expand your knowledge in the mortgage industry, we're ready to assist you every step of the way."
+      },
+      "recommendation": "excellent"
+    },
+    {
+      "quality_score": 100,
+      "max_score": 100,
+      "quality_percentage": 100.0,
+      "issues": [],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "Mission Statement At Next Level Education",
+          "Next Level Education Skip",
+          "We",
+          "continuing education",
+          "Our",
+          "Empowering Mortgage Professionals"
+        ],
+        "identified_entities": [
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          }
+        ],
+        "content_intent": "instructional",
+        "extracted_questions": [
+          "Ready to move forward with a team that actually walks its talk? Reach out today—we’re here to help you rise"
+        ],
+        "suggested_tags": [
+          "success_tips",
+          "licensing",
+          "mortgage",
+          "industry-news",
+          "education",
+          "guidelines",
+          "success-tips"
+        ],
+        "content_summary": "Empowering Mortgage Professionals - Next Level Education Skip to content Mission Statement At Next Level Education, we’re redefining mortgage education by making learning modern, engaging, and impactful.  Our mission is to empower aspiring and experienced mortgage professionals with top-tier licensing and continuing education courses that are accessible, interactive, and fun.  We believe that education should be an experience, not a chore—so we combine cutting-edge content with real-world application to help our students excel in their careers and confidently navigate the mortgage industry."
+      },
+      "recommendation": "excellent"
+    },
+    {
+      "quality_score": 100,
+      "max_score": 100,
+      "quality_percentage": 100.0,
+      "issues": [],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "Continuing Education",
+          "Deadline Dates",
+          "License Renewal Steps",
+          "Next Level Education Skip",
+          "continuing education",
+          "mortgage loan",
+          "Annual"
+        ],
+        "identified_entities": [
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "state",
+            "value": "Alabama"
+          },
+          {
+            "type": "state",
+            "value": "Alaska"
+          },
+          {
+            "type": "state",
+            "value": "Arizona"
+          },
+          {
+            "type": "state",
+            "value": "Arkansas"
+          },
+          {
+            "type": "state",
+            "value": "California"
+          },
+          {
+            "type": "state",
+            "value": "Colorado"
+          },
+          {
+            "type": "state",
+            "value": "Connecticut"
+          },
+          {
+            "type": "state",
+            "value": "Delaware"
+          },
+          {
+            "type": "state",
+            "value": "Florida"
+          },
+          {
+            "type": "state",
+            "value": "Georgia"
+          },
+          {
+            "type": "state",
+            "value": "Hawaii"
+          },
+          {
+            "type": "state",
+            "value": "Idaho"
+          },
+          {
+            "type": "state",
+            "value": "Illinois"
+          },
+          {
+            "type": "state",
+            "value": "Indiana"
+          },
+          {
+            "type": "state",
+            "value": "Iowa"
+          },
+          {
+            "type": "state",
+            "value": "Kansas"
+          },
+          {
+            "type": "state",
+            "value": "Louisiana"
+          },
+          {
+            "type": "state",
+            "value": "Maine"
+          },
+          {
+            "type": "state",
+            "value": "Maryland"
+          }
+        ],
+        "content_intent": "educational",
+        "extracted_questions": [],
+        "suggested_tags": [
+          "loans",
+          "licensing",
+          "mlo",
+          "nmls",
+          "mortgage",
+          "interest_rates",
+          "education",
+          "mlo_training"
+        ],
+        "content_summary": "NMLS License Renewal Steps - Next Level Education Skip to content 2025 Deadline Dates NMLS Continuing Education (CE) deadlines can vary depending on the state, but generally, here are some important details:Annual CE Requirement: Mortgage Loan Originators (MLOs) must complete at least 8 hours of NMLS-approved continuing education every year.  This is typically broken down into topics such as federal law, ethics, and non-traditional mortgage lending. Renewal Period: The renewal period generally runs from November 1 to December 31."
+      },
+      "recommendation": "excellent"
+    },
+    {
+      "quality_score": 100,
+      "max_score": 100,
+      "quality_percentage": 100.0,
+      "issues": [],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "Discounts",
+          "loan officer",
+          "Veterans",
+          "Discounts Veteran",
+          "Next Level Education",
+          "Next Level Education Skip",
+          "mortgage loan"
+        ],
+        "identified_entities": [
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "percentage",
+            "value": "10%"
+          }
+        ],
+        "content_intent": "educational",
+        "extracted_questions": [],
+        "suggested_tags": [
+          "success_tips",
+          "loans",
+          "licensing",
+          "mlo",
+          "nmls",
+          "mortgage",
+          "industry-news",
+          "education",
+          "mlo_training",
+          "success-tips"
+        ],
+        "content_summary": "Discounts for Veterans - Next Level Education Skip to content Discounts Veteran DiscountsAt Next Level Education, we proudly support our veterans by offering exclusive discounts on our training programs.  We recognize and appreciate the hard work and sacrifices you have made in service to our country.  Our mission is to empower you on your journey to becoming a successful mortgage loan officer."
+      },
+      "recommendation": "excellent"
+    },
+    {
+      "quality_score": 90,
+      "max_score": 100,
+      "quality_percentage": 90.0,
+      "issues": [
+        "Content contains excluded patterns (legal text, boilerplate)"
+      ],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "Frequently Asked Questions What",
+          "pre-licensing",
+          "What",
+          "Next Level Education",
+          "Next Level Education Skip",
+          "We",
+          "continuing education",
+          "mortgage loan"
+        ],
+        "identified_entities": [
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "lending"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          }
+        ],
+        "content_intent": "instructional",
+        "extracted_questions": [
+          "FAQ - Next Level Education Skip to content FAQ Frequently Asked Questions What courses does Next Level Education provide? We offer a comprehensive range of courses, including pre-licensing education, exam preparation, continuing education, professional development, and regulatory compliance training for mortgage professionals",
+          "What are the continuing education requirements for mortgage loan originators? The SAFE Act mandates that state-licensed MLOs complete 8 hours of continuing education annually, including:• 3 hours of Federal law and regulations• 2 hours of ethics, including instruction on fraud, consumer protection, and fair lending• 2 hours related to nontraditional mortgage products• 1 hour of elective content Do states have different requirements for mortgage continuing education",
+          "? Yes, while the SAFE Act sets minimum standards, some states have additional requirements",
+          "Can I complete the same course in two successive renewals? No, the SAFE Act prohibits MLOs from taking the same continuing education course in consecutive years",
+          "What are the requirements to get NMLS-licensed in my state? Licensing requirements vary by state"
+        ],
+        "suggested_tags": [
+          "success_tips",
+          "loans",
+          "licensing",
+          "mlo",
+          "nmls",
+          "mortgage",
+          "interest_rates",
+          "education",
+          "mlo_training",
+          "success-tips"
+        ],
+        "content_summary": "FAQ - Next Level Education Skip to content FAQ Frequently Asked Questions What courses does Next Level Education provide? We offer a comprehensive range of courses, including pre-licensing education, exam preparation, continuing education, professional development, and regulatory compliance training for mortgage professionals.  What are the continuing education requirements for mortgage loan originators? The SAFE Act mandates that state-licensed MLOs complete 8 hours of continuing education annually, including:• 3 hours of Federal law and regulations• 2 hours of ethics, including instruction on fraud, consumer protection, and fair lending• 2 hours related to nontraditional mortgage products• 1 hour of elective content Do states have different requirements for mortgage continuing education? Yes, while the SAFE Act sets minimum standards, some states have additional requirements.  Refer to our State-Specific Education Chart for detailed information."
+      },
+      "recommendation": "excellent"
+    },
+    {
+      "quality_score": 90,
+      "max_score": 100,
+      "quality_percentage": 90.0,
+      "issues": [
+        "Content appears to be duplicate or low-quality"
+      ],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "Courses",
+          "Mortgage Education",
+          "Professional Development",
+          "Licensing Skip",
+          "loan officer",
+          "pre-licensing",
+          "continuing education",
+          "mortgage loan",
+          "Explore"
+        ],
+        "identified_entities": [
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "lending"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "VA"
+          },
+          {
+            "type": "state",
+            "value": "Alabama"
+          },
+          {
+            "type": "state",
+            "value": "Alaska"
+          },
+          {
+            "type": "state",
+            "value": "Arizona"
+          },
+          {
+            "type": "state",
+            "value": "Arkansas"
+          },
+          {
+            "type": "state",
+            "value": "California"
+          },
+          {
+            "type": "state",
+            "value": "Colorado"
+          },
+          {
+            "type": "state",
+            "value": "Connecticut"
+          },
+          {
+            "type": "state",
+            "value": "Delaware"
+          }
+        ],
+        "content_intent": "instructional",
+        "extracted_questions": [
+          "Learn More AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC Have a group of 20 or more? We will bring the class to you"
+        ],
+        "suggested_tags": [
+          "success_tips",
+          "loans",
+          "licensing",
+          "mlo",
+          "nmls",
+          "mortgage",
+          "industry-news",
+          "interest_rates",
+          "education",
+          "mlo_training"
+        ],
+        "content_summary": "Explore MLO Courses for Professional Development & Licensing Skip to content Mortgage Education: New Licensing, Continuing Education & Professional Development EXPLORE COURSES Training Built for Mortgage Professionals We offer more than just classes; we provide direction.  Learn what you need to thrive in today’s fast-moving mortgage industry.  Continuing Education EXPLORE COURSES New License EXPLORE COURSES Exam Prep EXPLORE COURSES Professional Development EXPLORE COURSES VIEW ALL COURSES State-Specific Mortgage Training This is the MLO training you need to move forward."
+      },
+      "recommendation": "excellent"
+    },
+    {
+      "quality_score": 100,
+      "max_score": 100,
+      "quality_percentage": 100.0,
+      "issues": [],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "License",
+          "License Renewal Step",
+          "License Renewal Steps",
+          "Next Level Education Skip",
+          "continuing education",
+          "mortgage loan",
+          "Step Instructions"
+        ],
+        "identified_entities": [
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "bank"
+          },
+          {
+            "type": "percentage",
+            "value": "2.5%"
+          }
+        ],
+        "content_intent": "instructional",
+        "extracted_questions": [],
+        "suggested_tags": [
+          "loans",
+          "licensing",
+          "mlo",
+          "nmls",
+          "mortgage",
+          "education",
+          "mlo_training"
+        ],
+        "content_summary": "NMLS License Renewal Steps - Next Level Education Skip to content License Renewal Step-by-Step Instructions for License RenewalRenewing your license through the Nationwide Multistate Licensing System (NMLS) is an annual requirement for mortgage loan originators (MLOs).  The renewal period runs from November 1 to December 31 each year.  To ensure a smooth renewal process, follow these steps: 1."
+      },
+      "recommendation": "excellent"
+    },
+    {
+      "quality_score": 100,
+      "max_score": 100,
+      "quality_percentage": 100.0,
+      "issues": [],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "Approved Training",
+          "Continuing Education Provider Establishes Greater Presence",
+          "Media Next Level Education Acquires Summit Mortgage Training May",
+          "Media",
+          "Next Level Education Skip",
+          "continuing education"
+        ],
+        "identified_entities": [
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          }
+        ],
+        "content_intent": "educational",
+        "extracted_questions": [],
+        "suggested_tags": [
+          "licensing",
+          "nmls",
+          "mortgage",
+          "industry-news",
+          "education"
+        ],
+        "content_summary": "Media - Next Level Education Skip to content Media Next Level Education Acquires Summit Mortgage Training May 15, 2025 NMLS-Approved Training and Continuing Education Provider Establishes Greater Presence in Eastern U. S.  Marketplace Read More » Two Mortgage Industry Veterans Form Next Level Education April 7, 2025 NMLS-Approved Training and Continuing Education Provider Deploys Fresh Approach to Professional Development Read More » × Inquire For Please enter a valid Name."
+      },
+      "recommendation": "excellent"
+    },
+    {
+      "quality_score": 100,
+      "max_score": 100,
+      "quality_percentage": 100.0,
+      "issues": [],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "Step Guide",
+          "New License Step",
+          "Next Level Education Skip",
+          "continuing education",
+          "mortgage loan",
+          "Obtaining",
+          "Mortgage Loan Originator License"
+        ],
+        "identified_entities": [
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "financial"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "percentage",
+            "value": "75%"
+          }
+        ],
+        "content_intent": "instructional",
+        "extracted_questions": [],
+        "suggested_tags": [
+          "success_tips",
+          "loans",
+          "licensing",
+          "mlo",
+          "nmls",
+          "mortgage",
+          "interest_rates",
+          "education",
+          "guidelines",
+          "mlo_training"
+        ],
+        "content_summary": "Mortgage Loan Originator License - Next Level Education Skip to content New License Step-by-Step Guide to Obtaining a Mortgage Loan Originator (MLO) LicenseThe process of obtaining a Mortgage Loan Originator (MLO) license runs through the Nationwide Multistate Licensing System (NMLS), but licenses are issued by individual states.  Each state has its own requirements, fees, and procedures, so it is essential to review your state’s specific guidelines before applying.  Below is a general outline of the process:1."
+      },
+      "recommendation": "excellent"
+    },
+    {
+      "quality_score": 90,
+      "max_score": 100,
+      "quality_percentage": 90.0,
+      "issues": [
+        "No H1 heading found"
+      ],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "real estate",
+          "Passing",
+          "pre-licensing",
+          "Test",
+          "Mortgage Loan Originator",
+          "Guide",
+          "mortgage loan",
+          "Exam\nThe Nationwide Multistate Licensing System"
+        ],
+        "identified_entities": [
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "lending"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "lending"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "lending"
+          },
+          {
+            "type": "organization",
+            "value": "Lending"
+          },
+          {
+            "type": "organization",
+            "value": "lending"
+          },
+          {
+            "type": "organization",
+            "value": "Bank"
+          },
+          {
+            "type": "organization",
+            "value": "financial"
+          },
+          {
+            "type": "organization",
+            "value": "Mortgage"
+          },
+          {
+            "type": "organization",
+            "value": "lending"
+          },
+          {
+            "type": "organization",
+            "value": "FHA"
+          },
+          {
+            "type": "organization",
+            "value": "VA"
+          }
+        ],
+        "content_intent": "instructional",
+        "extracted_questions": [],
+        "suggested_tags": [
+          "loans",
+          "mlo",
+          "nmls",
+          "mortgage",
+          "industry-news",
+          "mortgage_licensing",
+          "mortgage_education",
+          "education",
+          "federal_laws",
+          "test_preparation"
+        ],
+        "content_summary": "Guide to Passing the NMLS Exam\nThe Nationwide Multistate Licensing System (NMLS) exam—also known as the SAFE MLO\nTest—is the required step to become a licensed Mortgage Loan Originator (MLO).  With a\nnational first-time pass rate of just 56% as of 2023, focused and strategic preparation is\nessential. \nThis guide outlines proven strategies, effective scheduling tips, and expert-backed study\nmethods to help you pass the NMLS exam on your first attempt."
+      },
+      "recommendation": "excellent"
+    },
+    {
+      "quality_score": 80,
+      "max_score": 100,
+      "quality_percentage": 80.0,
+      "issues": [
+        "Low keyword relevance (1/5 required keywords)",
+        "Content contains excluded patterns (legal text, boilerplate)"
+      ],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "Next Level Skip",
+          "Level Education",
+          "This Privacy Policy",
+          "Privacy Policy Privacy",
+          "Learn About Our Privacy Policy"
+        ],
+        "identified_entities": [],
+        "content_intent": "informational",
+        "extracted_questions": [],
+        "suggested_tags": [
+          "education"
+        ],
+        "content_summary": "Learn About Our Privacy Policy - Next Level Skip to content Privacy Policy Privacy PolicyIntroductionNext Level Education, LLC (\"we,\" \"our,\" \"us\") is committed to protecting your privacy.  This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.  Please read this Privacy Policy carefully."
+      },
+      "recommendation": "good"
+    },
+    {
+      "quality_score": 90,
+      "max_score": 100,
+      "quality_percentage": 90.0,
+      "issues": [
+        "Low keyword relevance (1/5 required keywords)"
+      ],
+      "enhancements": {
+        "extracted_key_phrases": [
+          "Full Refund Eligibility",
+          "Students",
+          "Next Level Education Skip",
+          "Refund Policy Next Level Education",
+          "Transparent Refunds"
+        ],
+        "identified_entities": [
+          {
+            "type": "percentage",
+            "value": "50%"
+          }
+        ],
+        "content_intent": "educational",
+        "extracted_questions": [],
+        "suggested_tags": [
+          "education"
+        ],
+        "content_summary": "Transparent Refunds - Next Level Education Skip to content Refund Policy Next Level Education offers a transparent and student-friendly refund policy as follows:1.  Full Refund Eligibility:Students are eligible for a full refund if they cancel their enrollment at least 7 days before the course start date. 2."
+      },
+      "recommendation": "excellent"
+    }
+  ]
+}
