@@ -29,11 +29,12 @@ class VectorIndexBuilder:
     def __init__(self):
         # Configure SSL verification based on settings
         import ssl
+        import os
 
         if not settings.verify_ssl:
-            ssl_context = ssl.create_default_context()
-            ssl_context.check_hostname = False
-            ssl_context.verify_mode = ssl.CERT_NONE
+            # Disable SSL verification globally
+            os.environ["PYTHONHTTPSVERIFY"] = "0"
+            ssl._create_default_https_context = ssl._create_unverified_context
 
         self.embed_model = OpenAIEmbedding(
             model=settings.openai_embedding_model, api_key=settings.openai_api_key
@@ -89,9 +90,19 @@ class VectorIndexBuilder:
 
             # Recreate ChromaDB connection for loading
             chroma_client = chromadb.PersistentClient(path=settings.chroma_persist_dir)
-            chroma_collection = chroma_client.get_or_create_collection(
-                "nextleveled_docs_fresh"
-            )
+
+            # Try to get existing collection, fallback to creating new one
+            try:
+                chroma_collection = chroma_client.get_collection("nextleveled_docs")
+                logger.info(
+                    f"Found existing collection 'nextleveled_docs' with {chroma_collection.count()} items"
+                )
+            except Exception as e:
+                logger.warning(
+                    f"Could not get existing collection: {e}. Creating new one."
+                )
+                chroma_collection = chroma_client.create_collection("nextleveled_docs")
+
             vector_store = ChromaVectorStore(chroma_collection=chroma_collection)
 
             # Create storage context with both file storage AND vector store
@@ -133,7 +144,7 @@ class VectorIndexBuilder:
             # Setup ChromaDB with persistent client
             chroma_client = chromadb.PersistentClient(path=settings.chroma_persist_dir)
             chroma_collection = chroma_client.get_or_create_collection(
-                "nextleveled_docs_fresh"
+                "nextleveled_docs"
             )
             vector_store = ChromaVectorStore(chroma_collection=chroma_collection)
 

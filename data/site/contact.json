@@ -57,29 +57,6 @@
   "metadata": {
     "description": "Contact us to elevate your mortgage career. Get certified or renew your license today!"
   },
-  "org_facts": {
-    "website": "https://nextleveled.com",
-    "website_aliases": [
-      "website",
-      "url",
-      "link",
-      "homepage",
-      "site"
-    ],
-    "support_email": "support@nextleveled.com",
-    "email_aliases": [
-      "email",
-      "support email",
-      "contact email"
-    ],
-    "phone": "615-899-5343",
-    "phone_aliases": [
-      "phone",
-      "telephone",
-      "tel"
-    ],
-    "address": "381 Mallory Station Rd. Ste. 202, Franklin, TN, 37067"
-  },
   "source": "nextleveled.com",
   "optimized_for": [
     "MemGPT",

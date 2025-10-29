@@ -161,7 +161,11 @@ class DocumentConverter:
     def _convert_site_pages_to_documents(
         self, site_pages: List[Dict[str, Any]]
     ) -> List[Document]:
-        """Convert site pages to Documents"""
+        """Convert site pages to Documents with semantic enhancement
+
+        Adds a semantic topic, top-level headings, a compact paragraph summary,
+        and extracts key phrases (e.g., core values) into text and metadata.
+        """
         documents = []
 
         for page in site_pages:
@@ -170,12 +174,79 @@ class DocumentConverter:
                 content = page.get("content", "")
                 title = page.get("title", "")
                 page_name = page.get("page_name", "")
+                headings = page.get("headings", [])
+                paragraphs = page.get("paragraphs", [])
 
-                # Create document text
-                doc_text = f"Page: {title}\n\n{content}"
+                # Build semantic prefix using page_name and headings for better retrieval
+                # Convert page_name from snake_case to Title Case for readability
+                semantic_topic = page_name.replace("_", " ").title()
+
+                # Add key headings to semantic context
+                key_headings = [
+                    h.get("text", "") for h in headings if h.get("level", 0) <= 2
+                ]
+                if key_headings:
+                    heading_context = " | ".join(key_headings[:3])
+                else:
+                    heading_context = ""
+
+                # Build compact paragraph summary (first 1-2 non-empty paragraphs, trimmed)
+                summary_lines: list[str] = []
+                for p in paragraphs:
+                    text = (p or "").strip()
+                    if not text:
+                        continue
+                    if len(text) > 300:
+                        text = text[:300].rstrip() + "..."
+                    summary_lines.append(text)
+                    if len(summary_lines) >= 2:
+                        break
+                summary_text = " ".join(summary_lines) if summary_lines else ""
+
+                # Extract key phrases (e.g., core values lines like "Customer First – ...")
+                key_phrases: list[str] = []
+                for p in paragraphs:
+                    t = (p or "").strip()
+                    if not t:
+                        continue
+                    if " – " in t or " - " in t or ": " in t:
+                        label = None
+                        for sep in [" – ", " - ", ": "]:
+                            if sep in t:
+                                label = t.split(sep, 1)[0].strip()
+                                break
+                        if label and 2 <= len(label) <= 80:
+                            key_phrases.append(label)
+                # De-dup and cap
+                seen_labels = set()
+                dedup_phrases = []
+                for kp in key_phrases:
+                    low = kp.lower()
+                    if low not in seen_labels:
+                        seen_labels.add(low)
+                        dedup_phrases.append(kp)
+                key_phrases = dedup_phrases[:10]
+
+                # Compose semantic prefix
+                prefix_parts: list[str] = [f"Topic: {semantic_topic}"]
+                if heading_context:
+                    prefix_parts.append(f"Key Sections: {heading_context}")
+                if summary_text:
+                    prefix_parts.append(f"Summary: {summary_text}")
+                if key_phrases:
+                    prefix_parts.append(f"Key Phrases: {', '.join(key_phrases)}")
+                semantic_prefix = "\n".join(prefix_parts) + "\n\n"
+
+                # Create document text with semantic enrichment
+                doc_text = f"{semantic_prefix}Page: {title}\n\n{content}"
 
                 # Extract metadata
                 metadata = self._extract_site_page_metadata(page)
+
+                # Add semantic topic to metadata for filtering
+                metadata["semantic_topic"] = semantic_topic.lower()
+                if key_phrases:
+                    metadata["keywords_enriched"] = ", ".join(key_phrases)
 
                 # Create Document
                 doc = Document(

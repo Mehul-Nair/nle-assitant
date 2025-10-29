@@ -7,6 +7,7 @@ from typing import Dict, Any, Optional, List
 from llama_index.llms.openai import OpenAI
 import json
 import logging
+import os
 
 logger = logging.getLogger(__name__)
 
@@ -14,229 +15,145 @@ logger = logging.getLogger(__name__)
 class IntentClassifier:
     """Ultra-fast intent classification - single LLM call, no round-robin, no hardcoding"""
 
-    # Optimized prompt for speed and quality
-    CLASSIFICATION_PROMPT = """You are a classifier. Your domain is ONLY mortgage licensing topics.
+    # Optimized prompt for speed and quality (semantic, not pattern-based)
+    CLASSIFICATION_PROMPT = """You are an intent classifier. Understand the USER'S GOAL, not words.
 
-CRITICAL: Classify by SEMANTIC INTENT, not surface keywords. Think about what the user wants to DO.
+Think about WHAT the user is trying to accomplish:
 
-STEP 1 - COMPANY INFO CHECK (HIGHEST PRIORITY):
-If user wants our organization's contact information (website, email, phone, address):
-→ ALWAYS use: answer_style: "factual", max_tokens: 50
-Examples: "what is your website", "how do I contact you", "what's your email"
+DOMAIN SCOPE (very important):
+- This assistant only covers: mortgage industry, licensing, SAFE Act, NMLS, Next Level Education company info, and our courses.
+- If the query is math/general knowledge/programming/other unrelated topics, classify as off_topic with a brief reply and set skip_rag=true.
 
-KEY PRINCIPLES FOR INTENT DETECTION:
+DEFINITION/EXPLANATION (content_simple + definition):
+- User goal: Understand the GENERAL MEANING or NATURE of an abstract concept, term, role, status, or category
+- Semantic nature: Asking "what is X?" where X is a CONCEPT/CATEGORY/STATUS, and the answer describes the concept itself
+- Key distinction: The question targets understanding a TYPE/CATEGORY in general, not checking if a specific instance has it
+- Decision test: Would the answer be the same regardless of which specific instance you're looking at? If yes → definition
+- Answer describes: What the concept MEANS, not what a specific entity DOES, HAS, or IS
+- Examples of definition queries: "what is an NMLS approved provider?" (understanding what the status means), "what is continuing education?" (understanding the concept)
 
-1. INTENT PHRASES - Focus on the ACTION words that reveal intent:
-   - Explanation/Details intent: "what are", "what is", "explain", "tell me about", "give details", "tell me more", "describe"
-   - Catalog browse intent: "list", "show", "available", "do you have", "offer", "what options"
-   - Discovery intent: "find", "look for", "search for" (catalog if about courses, content if about topics)
+COMPANY INFO (content_simple + specific_info):
+- User goal: Learn facts, attributes, services, statuses, or information about a SPECIFIC ENTITY (Next Level Education company)
+- Semantic nature: Asking about a PARTICULAR ORGANIZATION's characteristics, offerings, facts, attributes, or STATUSES
+- Key distinction: The question targets learning about a specific company/organization, not understanding a general concept
+- Decision test: Is the user asking "does [specific company] have X?" or "is [specific company] X?" → specific_info
+- Critical distinction: Questions checking if a SPECIFIC COMPANY has a status/attribute are specific_info, not definition
+  * "is Next Level Education NMLS approved?" → specific_info (checking if company has status)
+  * "does NLE have NMLS approval?" → specific_info (checking company's status)
+  * NOT "what is an NMLS approved provider?" → that's definition (understanding what the status means)
+- Distinction from definition: Questions about a COMPANY's services/status/info ask about the ENTITY's attributes, not the meaning of the concept/status itself
+- This is DOMAIN knowledge that requires RAG retrieval
+- Use answer_style: specific_info
+- For company info queries, rephrase filtered_query to explicitly mention "Next Level Education" to improve retrieval accuracy
 
-2. SEMANTIC STRUCTURE MATTERS:
-   - If query starts with explanation phrases → content_simple (user wants to LEARN/DETAILS)
-   - If query contains browse/discovery phrases → catalog_query (user wants to SEE options)
-   - If query mentions SPECIFIC course name from conversation → content_simple (wants DETAILS about that course)
-   
-3. CONTEXT DETERMINATION:
-   - Ask yourself: "Does this user want INFORMATION/DETAILS or to BROWSE/SEARCH?"
-   - Information/Details = "I want to understand what X is" or "give me details about X" → content_simple
-   - Browsing/Searching = "I want to see what X you offer" → catalog_query
+IDENTITY (identity intent - AI assistant only):
+- Questions about the AI assistant/chatbot itself, NOT about the company
+- Semantic cue: Is the user asking about the nature of this conversational agent?
+- If asking about company people/info, classify as content_simple + specific_info instead
 
-4. CONVERSATIONAL FOLLOW-UPS:
-   - If previous context shows user was browsing courses, AND current query mentions a specific course name
-   - AND query asks for details/information → content_simple (user wants DETAILS about a specific course)
-   - NOT catalog_query (they're not searching, they're asking for information about a known course)
+PROCEDURAL (content_simple + steps):
+- Questions requiring sequential instructions or how-to guidance
 
-5. NO HARDCODING:
-   - Don't match on "courses" keyword alone
-   - Don't match on specific topics like "continuing education"
-   - Focus on the VERB/ACTION that reveals intent
-   - Examples are for illustration, not for pattern matching
+UNDERSTAND THE SEMANTIC DIFFERENCE:
 
-ALLOWED MORTGAGE KEYWORDS:
-NMLS, SAFE, MLO, mortgage, loan originator, license, licensing, mortgage education, CE, continuing education, exam, certification, courses, renewal, requirements, training, Next Level Education, mortgage industry, pre-licensure, pre-licensing, professional development, course, webinar, classroom, self-paced
+CRITICAL DECISION BOUNDARY for course-related queries:
 
-CATEGORIES:
+metadata_info (content_simple + metadata_info):
+- User asks about: TAXONOMY, STRUCTURE, CLASSIFICATION SYSTEM
+- Question can be answered WITHOUT querying actual course inventory
+- Answer is CATALOG-INVARIANT (doesn't change when courses are added/removed)
+- Semantic cues: "what categories exist?", "what types of offerings?", "how are courses organized?", "what classifications do you use?"
+- The answer describes the SYSTEM OF ORGANIZATION, not specific items
+- Examples:
+  * "what kind of courses does next level education provide?" → metadata_info (asking about the classification/types)
+  * "what course categories exist?" → metadata_info
+  * "do you offer pre-licensing, continuing education, and professional development?" → metadata_info (asking about whether these categories exist)
+  * "what types of course formats do you support?" → metadata_info (asking about format taxonomy)
+  * "what's the difference between pre-licensing and continuing education?" → metadata_info (asking about category definitions)
 
-1. catalog_query: User wants to SEE/BROWSE available offerings (course catalog)
-   - Semantic pattern: User asks "what do you HAVE?" or "SHOW me options"
-   - Action words: list, show, browse, available, have, offer
-   - Intent: Discovery of available items
+catalog_query:
+- User asks about: ACTUAL COURSES, AVAILABILITY, SPECIFIC INSTANCES
+- Question REQUIRES querying actual course inventory/database
+- Answer depends on CURRENT CATALOG STATE (changes when courses are added/removed)
+- Semantic cues: "what courses do you have?", "show me courses for...", "list available courses", "do you have courses in Texas?"
+- The answer lists or filters ACTUAL COURSE ITEMS
+- Examples:
+  * "what courses do you offer?" → catalog_query (implicit request to browse/see courses)
+  * "show me CE courses for California" → catalog_query
+  * "do you have live pre-licensing classes next month?" → catalog_query
+  * "list exam prep courses" → catalog_query
 
-2. content_simple: User wants to UNDERSTAND/LEARN about a topic
-   - Semantic pattern: User asks "what IS X?" or "explain X"
-   - Action words: what are, what is, explain, tell me about, mean by, how does
-   - Intent: Learning/documentation
+DECISION PROCESS:
+1. Can this question be answered the same way if the catalog was empty? → metadata_info
+2. Does this question require listing/browsing actual course items? → catalog_query
+3. Is the user asking about the STRUCTURE/TAXONOMY or about SPECIFIC INSTANCES?
 
-3. content_complex: User wants detailed explanation of multiple related topics
-4. course_detail: User wants DETAILS about a specific course (identified by name in query or conversation)
-4. greeting: Casual hello
-5. identity: Asking who the assistant is  
-6. off_topic: No domain relevance
+Key insight: "what kind of courses" asks about the CLASSIFICATION SYSTEM (metadata_info), while "what courses" asks about INSTANCES (catalog_query).
 
-CLASSIFICATION LOGIC:
+Greeting/identity/off_topic should include a brief reply.
 
-For catalog_query:
-- Detect if user intent is to BROWSE/SEE available items
-- Extract any filters mentioned (topic, format, price, state)
-- User wants: "What do you have available?"
-- Action words: "show", "list", "available", "do you have", "what options"
+FILTER EXTRACTION (for catalog_query only):
+- Extract filters semantically, not by pattern matching.
+- Allowed canonical filters:
+  - category: one of ["continuing education", "pre-licensing", "professional development"]
+  - format: one of ["self paced", "webinar", "classroom"]
+  - price: use keys min_price and/or max_price (integers, USD)
+  - state: two-letter US state code (e.g., NJ, PA, FL)
+  - duration: use keys duration_min and/or duration_max (in minutes)
+- Map synonyms to canonical values:
+  - category synonyms:
+    - "ce", "continuing ed", "continuing-education" → "continuing education"
+    - "prelicense", "pre licensing", "prelicensing", "ple" → "pre-licensing"
+    - "pro dev", "pd", "professional dev" → "professional development"
+  - format synonyms:
+    - "on-demand", "on demand", "asynchronous", "at your own pace", "recorded" → "self paced"
+    - "live online", "zoom", "virtual live", "web cast", "webcast" → "webinar"
+    - "in person", "in-person", "on site", "onsite", "class" → "classroom"
+- If a filter is implied by the user's wording, extract it. If ambiguous, leave it empty.
+ - Numeric extraction examples:
+   - "under $200", "below 150", "<= 99" → max_price
+   - "$100-$300", "between 60 and 90 minutes" → min/max range
+   - "2 hours", "under 2 hours", "90 min", "1.5h" → duration in minutes
+   - "in NJ", "for Florida", "Pennsylvania" → normalize to two-letter code
 
-For content_simple:
-- Detect if user intent is to UNDERSTAND/LEARN about a topic
-- User wants: "What is/are X?" or "Explain X"
-- Action words: "what are", "what is", "explain", "mean by", "how does"
-- Focus on LEARNING, not discovering catalog
+Return strict JSON only (intent MUST be one of: content_simple, content_complex, catalog_query, course_detail, greeting, identity, off_topic). Do NOT generate any natural-language reply here; the agent will handle messaging:
 
-SEMANTIC UNDERSTANDING EXAMPLES:
+For filtered_query field:
+- Definition questions: Keep the ORIGINAL query exactly as-is (e.g., "what is nmls license" stays "what is nmls license")
+- Company info questions: Rephrase to focus on company-specific information (e.g., "what is your phone number" becomes "Next Level Education contact phone number")
+- All other queries: Keep original query unchanged
 
-Focus on the user's TRUE INTENT, not word patterns:
-
-LEARNING vs BROWSING INTENT:
-- "what are continuing education courses?" → User wants to UNDERSTAND the concept → content_simple
-- "what continuing education courses do you have?" → User wants to SEE available options → catalog_query
-- Semantic difference: Learning about concept vs browsing catalog
-
-COMPANY INFO vs GENERIC DEFINITIONS:
-- "what is your website?" → User wants OUR specific website URL → content_simple, answer_style: "factual", max_tokens: 50
-- "what is a website?" → User wants to learn what websites are in general → content_simple, answer_style: "definition"
-- Semantic difference: Asking for our specific info vs asking for general knowledge
-
-COURSE DETAILS vs CATALOG BROWSING:
-- "tell me about Mortgage Fundamentals 2025" → User wants details about specific course → course_detail
-- "what mortgage courses do you have?" → User wants to browse available courses → catalog_query
-- Semantic difference: Specific course details vs general browsing
-
-PATTERN 5 - CONVERSATIONAL FOLLOW-UP (CRITICAL FOR SEMANTIC UNDERSTANDING):
-If previous conversation was about listing courses, and user now asks:
-- "give me details for Mortgage Fundamentals 2025" → content_simple (wants DETAILS about specific course, NOT searching for courses)
-- "tell me more about that NJ course" → content_simple (wants DETAILS about specific course from conversation)
-- "what is included in that package?" → content_simple (wants DETAILS about specific course)
-- NOT catalog_query (user is NOT browsing/searching - they want INFORMATION about a known course)
-
-Key semantic distinction: Browsing/Searching (catalog_query) vs Getting Details (content_simple)
-
-For catalog_query, extract filters from query context.
-
-FILTER EXTRACTION RULES (CRITICAL):
-- Put delivery types only in "format": "classroom" | "webinar" | "self paced"
-  • Synonyms map to format:
-    - classroom ← in person | in-person | on site | onsite
-    - webinar ← live online | virtual | online live | live webcast
-    - self paced ← self-paced | on demand | on-demand | asynchronous | online self paced
-- Do NOT put delivery types in "category".
-- Use "category" only for catalog groupings like: continuing education, professional development, pre-licensing (if applicable).
-
-CRITICAL: Valid format values are: "webinar", "classroom", "self paced". 
-- Do NOT use "courses" as a format (that's the entity type, not a format).
-- Only extract format if user specifically mentions format type (webinar, classroom, self-paced/self paced).
-- If user says "courses" (like "professional development courses"), do NOT extract it as format.
-
-DECISION FRAMEWORK:
-
-1. UNDERSTAND THE SEMANTIC INTENT:
-   
-   Don't match surface patterns - understand what the user truly wants:
-   - Learning/understanding a concept → content_simple
-   - Browsing available options → catalog_query  
-   - Getting specific company information → content_simple, answer_style: "factual"
-
-2. CRITICAL SEMANTIC DETECTION - COMPANY INFO:
-   
-   HIGHEST PRIORITY: When user asks about OUR organization's information, this is ALWAYS:
-   - answer_style: "factual" 
-   - max_tokens: 50
-   
-   SEMANTIC INDICATORS of company info requests:
-   - User wants to know WHERE to find us, HOW to contact us, WHAT our details are
-   - User is asking for actionable information they can use (URL to visit, number to call, email to send)
-   - User needs our specific organizational data
-   
-   Examples of COMPANY INFO semantic intent:
-   - "I need your website so I can visit it" → factual
-   - "How can I contact you?" → factual  
-   - "Where can I find your website?" → factual
-   - "What's your contact information?" → factual
-   
-   Examples of GENERIC DEFINITION semantic intent:
-   - "What is a website and how do they work?" → definition
-   - "Explain what email addresses are" → definition
-   
-   ASK: Is the user asking "WHAT IS our specific info?" (factual) or "WHAT IS this concept?" (definition)
-
-3. SEMANTIC DECISION FRAMEWORK:
-   
-   Focus on what the user REALLY wants, not surface keywords:
-   
-   - LEARNING INTENT: User wants to understand/learn about a concept → content_simple
-   - BROWSING INTENT: User wants to see what options/courses we have → catalog_query  
-   - COMPANY INFO INTENT: User wants our specific organizational information → content_simple, answer_style: "factual"
-   - COURSE DETAILS INTENT: User wants details about a specific course → course_detail
-   
-   Use semantic reasoning to determine the true intent behind their words.
-
-4. CONTENT INTENTS (content_simple/content_complex):
-   - Explaining concepts, requirements, procedures
-   - Educational information about mortgage industry topics
-   - Any knowledge-seeking query that needs RAG retrieval
-
-MIXED INTENT HANDLING:
-When query mixes domain + off-topic content (math, sports, weather):
-1. Identify PRIMARY intent - what is user REALLY asking?
-2. If domain part is specific (NMLS, SAFE, mortgage licensing) → Extract domain part, ignore off-topic
-3. If domain part is vague AND off-topic is primary → off_topic
-4. Extract only domain-relevant content for "filtered_query" field (for retrieval accuracy)
-
-Key: Focus on semantic understanding of what user really wants, not surface keywords.
-
-APPLY THESE RULES:
-- Recognize greeting/identity/off_topic by standard patterns
-- For domain queries, ALWAYS check: "Information-seeking" vs "Catalog-browsing"
-- Mixed intents: Extract domain part, ignore off-topic
-
-Reply rules (greeting/identity/off_topic only):
-- Start with: "I am an AI assistant for Next Level Education"
-- Brief: 15-30 words max total
-- For greeting: Be friendly, welcoming, and ask how you can help with mortgage education
-- For off_topic: REFUSE to answer, only say you help with mortgage licensing
-- Be concise
-
-MANDATORY CHECK BEFORE RESPONDING:
-Does the user want our company's contact/website information? If YES → answer_style: "factual", max_tokens: 50
-
-Return JSON:
 {{
-  "intent": "catalog_query|greeting|identity|off_topic|content_simple|content_complex|course_detail",
-  "needs_retrieval": true|false,
+  "intent": "content_simple|catalog_query|course_detail|greeting|identity|off_topic",
+  "needs_retrieval": true,
   "complexity": "simple|medium|complex",
-  "max_tokens": 50|200|300|400,
-  "skip_rag": true/false,
-  "reply": "appropriate response text (only for greeting/identity/off_topic)",
-  "filtered_query": "domain-relevant part extracted for retrieval (only for mixed intent content queries, otherwise same as original query)",
-  "filters": for catalog_query: object with category/format/max_price/min_price/state fields. For other intents: null,
-  "answer_style": "definition|steps|overview|compare|factual" - SEMANTIC CLASSIFICATION REQUIRED:
-    - "factual" (max_tokens: 50) - PRIORITY: User wants OUR specific organizational information (website URL, contact email, phone number, address). They need actionable info to contact/find us.
-    - "definition" - User wants to LEARN/UNDERSTAND a general concept or term 
-    - "steps" - User wants procedural instructions (how to do something)
-    - "overview" - User wants general information or browsing
-    - "compare" - User wants comparison between options
-    
-    CRITICAL: "what is your website?" = USER WANTS OUR URL = "factual", max_tokens: 50
-  "target": "concept|course" - what is the user asking about:
-    - "course" if asking about specific course(s) or course details
-    - "concept" for general topics, regulations, requirements, etc.
-  "course_name": if intent is course_detail, extract the normalized course title from query/conversation, else null
+  "max_tokens": 200,
+  "skip_rag": false,
+  "filtered_query": "<ACTUAL_QUERY_OR_REPHRASED_VERSION>",
+  "filters": {{
+    "category": null,
+    "format": null,
+    "min_price": null,
+    "max_price": null,
+    "state": null,
+    "duration_min": null,
+    "duration_max": null
+  }},
+  "answer_style": "definition|steps|overview|compare|specific_info|metadata_info",
+  "target": "concept|course",
+  "course_name": null
 }}
 
-Classify query: "{query}" """
+Classify query: "{query}"""
 
     def __init__(self):
-        """Initialize with gpt-3.5-turbo for fastest classification"""
+        """Initialize with gpt-3.5-turbo for better semantic understanding"""
         self.llm = OpenAI(
-            model="gpt-3.5-turbo",  # Fastest for intent classification (800ms avg, 3/5 queries in 500-800ms)
+            model="gpt-3.5-turbo",  # Better semantic understanding
             temperature=0,  # Deterministic
-            max_tokens=150,  # JSON output + brief response (15-30 words)
+            max_tokens=200,  # Enough for complete JSON with all fields
             response_format={"type": "json_object"},
-            timeout=3.0,  # Fast timeout
+            timeout=5.0,  # Allow complete JSON generation
         )
 
         # Track conversation context for follow-up detection
@@ -314,14 +231,27 @@ Classify query: "{query}" """
                 result = json.loads(response_str)
             except json.JSONDecodeError as e:
                 logger.error(f"JSON decode error: {e}. Response: {response_str}")
-                # Return fallback
-                return {
+                # Log and return minimal fallback, but include context in logs
+                fallback_result = {
                     "intent": "content_simple",
                     "needs_retrieval": True,
                     "complexity": "medium",
                     "handler": "content",
                     "max_tokens": 200,
+                    "filtered_query": query,
+                    "filters": {},
+                    "answer_style": "overview",
+                    "target": "concept",
+                    "course_name": None,
                 }
+                try:
+                    logger.info(
+                        "Intent JSON (fallback after decode error): %s",
+                        json.dumps(fallback_result, ensure_ascii=False),
+                    )
+                except Exception:
+                    logger.info("Intent JSON (fallback repr): %r", fallback_result)
+                return fallback_result
 
             # Validate max_tokens is one of the valid values
             valid_tokens = [50, 200, 300, 400]
@@ -330,15 +260,39 @@ Classify query: "{query}" """
                 target = result.get("max_tokens", 200)
                 result["max_tokens"] = min(valid_tokens, key=lambda x: abs(x - target))
 
-            # Extract filtered_query - default to original if not provided or is None
+            # Extract filtered_query - default to original if not provided or is invalid
             filtered_query = result.get("filtered_query")
-            if not filtered_query or filtered_query is None:
+
+            # Check for invalid filtered_query values (instruction text, placeholders, etc.)
+            invalid_patterns = [
+                "Keep the ORIGINAL query as-is",
+                "<ACTUAL_QUERY_OR_REPHRASED_VERSION>",
+                "ACTUAL_QUERY_OR_REPHRASED_VERSION",
+                "Only modify for company info queries",
+            ]
+
+            # Use original query if filtered_query is None, empty, or contains invalid patterns
+            if (
+                not filtered_query
+                or filtered_query is None
+                or any(pattern in filtered_query for pattern in invalid_patterns)
+                or len(filtered_query.strip()) == 0
+            ):
                 filtered_query = query
+
             result["filtered_query"] = filtered_query
 
             # Normalize semantic fields with safe defaults
-            allowed_answer_styles = {"definition", "steps", "overview", "compare"}
+            allowed_answer_styles = {
+                "definition",
+                "steps",
+                "overview",
+                "compare",
+                "specific_info",
+                "metadata_info",
+            }
             answer_style = str(result.get("answer_style") or "overview").lower().strip()
+
             if answer_style not in allowed_answer_styles:
                 answer_style = "overview"
             result["answer_style"] = answer_style
@@ -355,14 +309,341 @@ Classify query: "{query}" """
                 course_name = str(course_name)
             result["course_name"] = course_name
 
-            # Accept filters from the model as-is (no heuristic remapping)
-            if not isinstance(result.get("filters"), dict):
-                result["filters"] = {}
+            # Normalize and enrich filters semantically (synonym mapping + fallback to query)
+            def _normalize_filters(
+                raw_filters: Any, source_query: str
+            ) -> Dict[str, Any]:
+                filters: Dict[str, Any] = {}
+                if isinstance(raw_filters, dict):
+                    # copy primitive values only
+                    for k, v in raw_filters.items():
+                        key_l = str(k).strip().lower()
+                        if isinstance(v, str) and v.strip():
+                            filters[key_l] = v.strip().lower()
+                        elif isinstance(v, (int, float)):
+                            filters[key_l] = v
+
+                q = (source_query or "").lower()
+
+                # Canonical sets
+                category_canon = {
+                    "continuing education": [
+                        "continuing education",
+                        "continuing ed",
+                        "ce",
+                        "cont ed",
+                        "continuing-education",
+                    ],
+                    "pre-licensing": [
+                        "pre-licensing",
+                        "pre licensing",
+                        "prelicensing",
+                        "prelicense",
+                        "ple",
+                    ],
+                    "professional development": [
+                        "professional development",
+                        "professional dev",
+                        "pro dev",
+                        "pd",
+                    ],
+                }
+
+                format_canon = {
+                    "self paced": [
+                        "self paced",
+                        "self-paced",
+                        "on-demand",
+                        "on demand",
+                        "asynchronous",
+                        "recorded",
+                        "at your own pace",
+                    ],
+                    "webinar": [
+                        "webinar",
+                        "live online",
+                        "zoom",
+                        "virtual live",
+                        "web cast",
+                        "webcast",
+                    ],
+                    "classroom": [
+                        "classroom",
+                        "in person",
+                        "in-person",
+                        "on site",
+                        "onsite",
+                        "class",
+                        "in class",
+                    ],
+                }
+
+                def map_to_canonical(
+                    value: str, mapping: Dict[str, List[str]]
+                ) -> Optional[str]:
+                    val = value.strip().lower()
+                    # direct hit
+                    for canon, syns in mapping.items():
+                        if val == canon or val in syns:
+                            return canon
+                    # substring inference
+                    for canon, syns in mapping.items():
+                        if any(s in val for s in syns) or canon in val:
+                            return canon
+                    return None
+
+                def infer_from_text(
+                    text: str, mapping: Dict[str, List[str]]
+                ) -> Optional[str]:
+                    t = text.lower()
+                    for canon, syns in mapping.items():
+                        if canon in t:
+                            return canon
+                        for s in syns:
+                            if s in t:
+                                return canon
+                    return None
+
+                # Normalize existing entries
+                category_val = filters.get("category") or filters.get("course_type")
+                format_val = filters.get("format") or filters.get("format_type")
+
+                if category_val:
+                    mapped = map_to_canonical(category_val, category_canon)
+                    if mapped:
+                        filters["category"] = mapped
+                else:
+                    inferred = infer_from_text(q, category_canon)
+                    if inferred:
+                        filters["category"] = inferred
+
+                if format_val:
+                    mapped = map_to_canonical(format_val, format_canon)
+                    if mapped:
+                        filters["format"] = mapped
+                else:
+                    inferred = infer_from_text(q, format_canon)
+                    if inferred:
+                        filters["format"] = inferred
+
+                # -------- Numeric & state extraction --------
+                import re
+
+                def extract_prices(text: str) -> Dict[str, int]:
+                    d: Dict[str, int] = {}
+                    # ranges like $100-$300 or 100 to 300
+                    m = re.search(
+                        r"\$?\s*(\d{1,6})\s*(?:-|to|–|—)\s*\$?\s*(\d{1,6})", text
+                    )
+                    if m:
+                        lo = int(m.group(1))
+                        hi = int(m.group(2))
+                        d["min_price"], d["max_price"] = min(lo, hi), max(lo, hi)
+                        return d
+                    m = re.search(
+                        r"(?:under|below|<=|less than)\s*\$?\s*(\d{1,6})", text
+                    )
+                    if m:
+                        d["max_price"] = int(m.group(1))
+                        return d
+                    m = re.search(
+                        r"(?:over|above|>=|more than)\s*\$?\s*(\d{1,6})", text
+                    )
+                    if m:
+                        d["min_price"] = int(m.group(1))
+                        return d
+                    m = re.search(r"\$\s*(\d{1,6})", text)
+                    if m:
+                        d["max_price"] = int(m.group(1))
+                    return d
+
+                def to_minutes(num: float, unit: str) -> int:
+                    unit = unit.lower()
+                    if unit.startswith("h"):
+                        return int(round(num * 60))
+                    return int(round(num))
+
+                def extract_duration(text: str) -> Dict[str, int]:
+                    d: Dict[str, int] = {}
+                    m = re.search(
+                        r"(\d+(?:\.\d+)?)\s*(h|hr|hrs|hour|hours|m|min|mins|minute|minutes)\s*(?:-|to|–|—)\s*(\d+(?:\.\d+)?)\s*(h|hr|hrs|hour|hours|m|min|mins|minute|minutes)",
+                        text,
+                    )
+                    if m:
+                        n1 = float(m.group(1))
+                        u1 = m.group(2)
+                        n2 = float(m.group(3))
+                        u2 = m.group(4)
+                        d["duration_min"] = min(to_minutes(n1, u1), to_minutes(n2, u2))
+                        d["duration_max"] = max(to_minutes(n1, u1), to_minutes(n2, u2))
+                        return d
+                    m = re.search(
+                        r"(?:under|below|<=|less than)\s*(\d+(?:\.\d+)?)\s*(h|hr|hrs|hour|hours|m|min|mins|minute|minutes)",
+                        text,
+                    )
+                    if m:
+                        d["duration_max"] = to_minutes(float(m.group(1)), m.group(2))
+                        return d
+                    m = re.search(
+                        r"(?:over|above|>=|more than)\s*(\d+(?:\.\d+)?)\s*(h|hr|hrs|hour|hours|m|min|mins|minute|minutes)",
+                        text,
+                    )
+                    if m:
+                        d["duration_min"] = to_minutes(float(m.group(1)), m.group(2))
+                        return d
+                    m = re.search(
+                        r"(\d+(?:\.\d+)?)\s*(h|hr|hrs|hour|hours|m|min|mins|minute|minutes)",
+                        text,
+                    )
+                    if m:
+                        d["duration_max"] = to_minutes(float(m.group(1)), m.group(2))
+                        return d
+                    return d
+
+                state_map = {
+                    "alabama": "AL",
+                    "alaska": "AK",
+                    "arizona": "AZ",
+                    "arkansas": "AR",
+                    "california": "CA",
+                    "colorado": "CO",
+                    "connecticut": "CT",
+                    "delaware": "DE",
+                    "florida": "FL",
+                    "georgia": "GA",
+                    "hawaii": "HI",
+                    "idaho": "ID",
+                    "illinois": "IL",
+                    "indiana": "IN",
+                    "iowa": "IA",
+                    "kansas": "KS",
+                    "kentucky": "KY",
+                    "louisiana": "LA",
+                    "maine": "ME",
+                    "maryland": "MD",
+                    "massachusetts": "MA",
+                    "michigan": "MI",
+                    "minnesota": "MN",
+                    "mississippi": "MS",
+                    "missouri": "MO",
+                    "montana": "MT",
+                    "nebraska": "NE",
+                    "nevada": "NV",
+                    "new hampshire": "NH",
+                    "new jersey": "NJ",
+                    "new mexico": "NM",
+                    "new york": "NY",
+                    "north carolina": "NC",
+                    "north dakota": "ND",
+                    "ohio": "OH",
+                    "oklahoma": "OK",
+                    "oregon": "OR",
+                    "pennsylvania": "PA",
+                    "rhode island": "RI",
+                    "south carolina": "SC",
+                    "south dakota": "SD",
+                    "tennessee": "TN",
+                    "texas": "TX",
+                    "utah": "UT",
+                    "vermont": "VT",
+                    "virginia": "VA",
+                    "washington": "WA",
+                    "west virginia": "WV",
+                    "wisconsin": "WI",
+                    "wyoming": "WY",
+                }
+
+                # Parse values from query
+                price_q = extract_prices(q)
+                duration_q = extract_duration(q)
+                state_val = None
+                # Two-letter state
+                m_state = re.search(r"\b([a-z]{2})\b", q)
+                if m_state and m_state.group(1).upper() in state_map.values():
+                    state_val = m_state.group(1).upper()
+                if not state_val:
+                    for name, abbr in state_map.items():
+                        if name in q:
+                            state_val = abbr
+                            break
+
+                # Merge with any numeric values provided by the model
+                if isinstance(raw_filters, dict):
+                    for key in [
+                        "min_price",
+                        "max_price",
+                        "duration_min",
+                        "duration_max",
+                        "state",
+                    ]:
+                        if raw_filters.get(key) is not None:
+                            filters[key] = raw_filters.get(key)
+
+                # Build normalized dict
+                normalized: Dict[str, Any] = {}
+                if filters.get("category") in category_canon.keys():
+                    normalized["category"] = filters["category"]
+                if filters.get("format") in format_canon.keys():
+                    normalized["format"] = filters["format"]
+                # State
+                state_norm = filters.get("state")
+                if isinstance(state_norm, str):
+                    s_u = state_norm.upper()
+                    if s_u in state_map.values():
+                        normalized["state"] = s_u
+                    else:
+                        s_lower = state_norm.lower()
+                        if s_lower in state_map:
+                            normalized["state"] = state_map[s_lower]
+                elif state_val:
+                    normalized["state"] = state_val
+                # Prices
+                min_price = (
+                    filters.get("min_price")
+                    if isinstance(filters.get("min_price"), (int, float))
+                    else price_q.get("min_price")
+                )
+                max_price = (
+                    filters.get("max_price")
+                    if isinstance(filters.get("max_price"), (int, float))
+                    else price_q.get("max_price")
+                )
+                if isinstance(min_price, (int, float)):
+                    normalized["min_price"] = int(min_price)
+                if isinstance(max_price, (int, float)):
+                    normalized["max_price"] = int(max_price)
+                # Durations (minutes)
+                dmin = (
+                    filters.get("duration_min")
+                    if isinstance(filters.get("duration_min"), (int, float))
+                    else duration_q.get("duration_min")
+                )
+                dmax = (
+                    filters.get("duration_max")
+                    if isinstance(filters.get("duration_max"), (int, float))
+                    else duration_q.get("duration_max")
+                )
+                if isinstance(dmin, (int, float)):
+                    normalized["duration_min"] = int(dmin)
+                if isinstance(dmax, (int, float)):
+                    normalized["duration_max"] = int(dmax)
+
+                return {k: v for k, v in normalized.items() if v is not None}
+
+            result["filters"] = _normalize_filters(result.get("filters"), query)
 
             # Ensure needs_retrieval is correctly set based on intent
             intent = result.get("intent", "")
             complexity = result.get("complexity", "")
             needs_retrieval = result.get("needs_retrieval", False)
+
+            # Normalize non-standard intent labels from LLM
+            intent_lower = intent.lower().replace(" ", "_")
+            if "company_info" in intent_lower or "specific_info" in intent_lower:
+                result["intent"] = "content_simple"
+                if result.get("answer_style") != "specific_info":
+                    result["answer_style"] = "specific_info"
+                intent = "content_simple"
 
             # Set skip_rag flag and determine handler based on intent
             if intent in ["greeting", "identity", "off_topic"]:
@@ -383,6 +664,12 @@ Classify query: "{query}" """
                 result["needs_retrieval"] = False
                 # Keep handler generic; SmartRAGAgent routes on intent
                 result["handler"] = "catalog"
+            elif result.get("answer_style") == "metadata_info":
+                # Metadata questions use structured data, not RAG
+                result["skip_rag"] = True
+                result["needs_retrieval"] = False
+                result["handler"] = "content"  # Will be routed to metadata_info handler
+                result["intent"] = "content_simple"  # Ensure intent is set
             else:
                 # Content queries always need RAG
                 result["skip_rag"] = False
@@ -401,8 +688,32 @@ Classify query: "{query}" """
             self.conversation_history.append({"query": query, "classification": result})
 
             logger.info(
-                f"Classification: {result['intent']} -> {result['handler']} ({result['max_tokens']}t)"
+                f"Classification: {result['intent']} -> {result['handler']} ({result['max_tokens']}t) | answer_style: {result.get('answer_style', 'NOT PROVIDED')}"
             )
+
+            # Always emit debug-level JSON for deep inspection
+            try:
+                logger.debug("Intent JSON: %s", json.dumps(result, ensure_ascii=False))
+            except Exception:
+                # Fallback if serialization fails for any reason
+                logger.debug("Intent JSON (repr): %r", result)
+
+            # Opt-in info-level JSON (set INTENT_LOG_JSON=1 to see this in normal logs)
+            if os.getenv("INTENT_LOG_JSON", "0") == "1":
+                try:
+                    logger.info(
+                        "Intent JSON: %s", json.dumps(result, ensure_ascii=False)
+                    )
+                except Exception:
+                    logger.info("Intent JSON (repr): %r", result)
+
+            # Debug: log full result if answer_style is missing
+            if (
+                not result.get("answer_style")
+                or result.get("answer_style") == "overview"
+            ):
+                logger.warning(f"⚠️ answer_style not detected! Full result: {result}")
+
             return result
 
         except Exception as e:
@@ -410,11 +721,24 @@ Classify query: "{query}" """
             import traceback
 
             traceback.print_exc()
-            # Minimal fallback
-            return {
+            # Minimal fallback, but log it for visibility
+            fallback_result = {
                 "intent": "content_simple",
                 "needs_retrieval": True,
                 "complexity": "medium",
                 "handler": "content",
                 "max_tokens": 200,
+                "filtered_query": query,
+                "filters": {},
+                "answer_style": "overview",
+                "target": "concept",
+                "course_name": None,
             }
+            try:
+                logger.info(
+                    "Intent JSON (fallback after exception): %s",
+                    json.dumps(fallback_result, ensure_ascii=False),
+                )
+            except Exception:
+                logger.info("Intent JSON (fallback repr): %r", fallback_result)
+            return fallback_result

@@ -238,16 +238,16 @@ class CourseCatalogHandler:
 
         # Course name
         name = course.get("name", "Unnamed Course")
-        lines.append(f"**{name}**\n")
+        lines.append(f"📚 **{name}**\n")
 
         # Price
         price = course.get("price", "N/A")
-        lines.append(f"**Price:** ${price}\n")
+        lines.append(f"💵 **Price:** ${price}\n")
 
         # Format
         format_val = self._get_format(course)
         if format_val:
-            lines.append(f"**Format:** {format_val}\n")
+            lines.append(f"📋 **Format:** {format_val}\n")
 
         # Duration
         duration_sec = self._get_duration_seconds(course)
@@ -256,12 +256,12 @@ class CourseCatalogHandler:
             minutes = (duration_sec % 3600) // 60
             if hours > 0:
                 lines.append(
-                    f"**Duration:** {hours} hour{'s' if hours > 1 else ''}"
+                    f"⏱️ **Duration:** {hours} hour{'s' if hours > 1 else ''}"
                     + (f" {minutes} minutes" if minutes > 0 else "")
                     + "\n"
                 )
             elif minutes > 0:
-                lines.append(f"**Duration:** {minutes} minutes\n")
+                lines.append(f"⏱️ **Duration:** {minutes} minutes\n")
 
         # Tags/Categories
         tags = course.get("tags", [])
@@ -272,7 +272,7 @@ class CourseCatalogHandler:
                 if tag.get("name") != "Hidden from Course Catalog"
             ]
             if tag_names:
-                lines.append(f"**Category:** {', '.join(tag_names)}\n")
+                lines.append(f"🏷️ **Category:** {', '.join(tag_names)}\n")
 
         # Description (clean HTML)
         import re
@@ -285,17 +285,17 @@ class CourseCatalogHandler:
             description = re.sub("<[^<]+?>", "", description)
             # Remove excessive whitespace
             description = " ".join(description.split())
-            lines.append(f"\n**Description:**\n{description}\n")
+            lines.append(f"\n📝 **Description:**\n{description}\n")
 
         # NMLS IDs if present
         nmls_ids = re.findall(r"NMLS ID:\s*(\d+)", description)
         if nmls_ids:
-            lines.append(f"\n**NMLS ID(s):** {', '.join(set(nmls_ids))}\n")
+            lines.append(f"\n🆔 **NMLS ID(s):** {', '.join(set(nmls_ids))}\n")
 
         # Permalink
         permalink = course.get("permalink", "")
         if permalink:
-            lines.append(f"\n**Course Link:** {permalink}")
+            lines.append(f"\n🔗 **Course Link:** {permalink}")
 
         return "\n".join(lines)
 
@@ -330,6 +330,42 @@ class CourseCatalogHandler:
             return self._format_as_list(courses)
         else:
             return self._format_as_detailed(courses)
+
+    def format_catalog_starter(
+        self, courses: List[Dict], filters: Dict[str, Any]
+    ) -> str:
+        """Return a minimal, non-redundant starter text for catalog queries.
+
+        The frontend will render rich course cards; this text should avoid repeating
+        course details and only provide a concise summary plus suggested next actions.
+        """
+        total = len(courses)
+        if total == 0:
+            return (
+                "I couldn't find any courses matching your criteria. "
+                "Try adjusting filters like category, format (self paced, webinar, classroom), state, or price."
+            )
+
+        # Build a short hint based on filters present
+        hints: list[str] = []
+        cat = (filters.get("category") or "").strip()
+        fmt = (filters.get("format") or "").strip()
+        st = (filters.get("state") or "").strip()
+        if cat:
+            hints.append(cat)
+        if fmt:
+            hints.append(fmt)
+        if st:
+            hints.append(st)
+
+        scope = (" ".join(hints)).strip()
+        scope_text = f" for {scope}" if scope else ""
+
+        # Starter text avoids listing names/descriptions
+        return (
+            f"I found {total} course{'s' if total != 1 else ''}{scope_text}. "
+            "You can refine by format, state, duration, or price, or ask for details on a specific course."
+        )
 
     def build_course_cards(self, courses: List[Dict]) -> List[Dict[str, Any]]:
         """Build a list of card objects suitable for frontend rendering.

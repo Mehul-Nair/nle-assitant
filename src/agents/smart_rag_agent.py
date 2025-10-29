@@ -207,7 +207,7 @@ Answer:"""
             # Ensure filtered_query is always a non-empty string
             if not filtered_query or not isinstance(filtered_query, str):
                 filtered_query = message
-            logger.info(f"Using filtered query for retrieval: {filtered_query}")
+            # Note: only log retrieval usage for content/agent paths
 
             # Route course details explicitly before generic catalog handling
             if classification.get("intent") == "course_detail":
@@ -217,20 +217,14 @@ Answer:"""
             if classification.get("intent") == "catalog_query":
                 return await self._handle_catalog(message, classification)
 
+            # Handle metadata questions (structured data, no RAG needed)
+            if classification.get("answer_style") == "metadata_info":
+                return await self._handle_metadata_info(message, classification)
+
             # Handle simple queries (greeting, identity, off_topic) with skip_rag
             if classification.get("skip_rag", False):
-                logger.info("Skipping RAG - using reply from classification")
-                reply = classification.get(
-                    "reply", "I'm here to help with mortgage education."
-                )
-                if not reply or len(reply.strip()) < 3:
-                    # Fallback if LLM didn't generate proper reply
-                    logger.warning(
-                        "No proper reply in classification, falling back to handler"
-                    )
-                    if classification["handler"] == "simple":
-                        return await self._handle_simple(message, classification)
-                return reply
+                logger.info("Skipping RAG - simple canned response")
+                return await self._handle_simple(message, classification)
 
             # Course detail routing from classifier
             if classification.get("intent") == "course_detail":
@@ -238,15 +232,18 @@ Answer:"""
 
             # Handle content queries (content, agent handlers)
             if classification["handler"] == "content":
+                logger.info(f"Using filtered query for retrieval: {filtered_query}")
                 return await self._handle_content(
                     filtered_query, message, classification
                 )
             elif classification["handler"] == "agent":
+                logger.info(f"Using filtered query for retrieval: {filtered_query}")
                 return await self._handle_complex(
                     filtered_query, message, classification
                 )
             else:
                 # Fallback to content handler
+                logger.info(f"Using filtered query for retrieval: {filtered_query}")
                 return await self._handle_content(
                     filtered_query, message, classification
                 )
@@ -257,35 +254,107 @@ Answer:"""
                 "I apologize, but I encountered an error. Please try again."
             )
 
+    async def _handle_metadata_info(
+        self, query: str, classification: Dict[str, Any]
+    ) -> str:
+        """
+        Handle metadata questions - answer from structured data semantically
+        NO hardcoded heuristics - uses LLM to understand query and available metadata
+
+        These are questions about structured data like:
+        - Course categories/types
+        - Available formats
+        - Course options/structure
+        """
+        logger.info(
+            "Handling metadata question - answering from structured data using LLM"
+        )
+
+        # Gather available structured metadata
+        available_categories = self.catalog_handler.get_available_categories()
+        available_formats = ["Self Paced", "Webinar", "Classroom"]
+
+        # Build metadata context for LLM
+        metadata_context = f"""Available Course Categories:
+{chr(10).join(f"- {cat}" for cat in available_categories) if available_categories else "No categories available"}
+
+Available Course Formats:
+{chr(10).join(f"- {fmt}" for fmt in available_formats)}
+"""
+
+        # Use LLM to semantically answer the query based on metadata
+        metadata_prompt = f"""Answer the user's question about Next Level Education course metadata using ONLY the provided structured data.
+
+Available Metadata:
+{metadata_context}
+
+User Question: {query}
+
+Instructions:
+- Answer directly and concisely based on the structured data provided
+- If asking about categories/types, list the available categories
+- If asking about formats, list the available formats
+- Be helpful and natural in your response
+- Maximum 150 words
+- If the question can't be answered from the metadata, acknowledge that but offer to help with course listings instead
+
+Answer:"""
+
+        try:
+            response = self.response_llm.complete(metadata_prompt)
+            response_text = str(response).strip()
+            return self._json_payload(response_text)
+        except Exception as e:
+            logger.error(f"Error handling metadata question: {e}")
+            # Fallback: return metadata as-is if LLM fails
+            if available_categories:
+                fallback = (
+                    f"Next Level Education offers courses in these categories: "
+                    f"{', '.join(available_categories)}. "
+                    "Would you like to see courses in a specific category?"
+                )
+                return self._json_payload(fallback)
+            return self._json_payload(
+                "I apologize, but I encountered an error answering your question. Please try asking about specific courses instead."
+            )
+
     async def _handle_simple(self, query: str, classification: Dict[str, Any]) -> str:
         """
         Handle simple queries (greeting, identity, off-topic)
-        NO retrieval, direct LLM response
+        NO retrieval, fast canned response (skip LLM for latency)
         Expected time: ~400ms
 
         ALL prompting logic is dynamic based on LLM classification
         """
-        logger.info("Handling simple query - no retrieval")
+        logger.info("Handling simple query - canned response, skipping LLM")
 
-        # Add buffer to max_tokens to ensure complete responses
-        base_tokens = classification.get("max_tokens", 100)
-        self.response_llm.max_tokens = base_tokens + 50  # Safety buffer
+        intent = (classification.get("intent") or "").lower()
 
-        # Dynamic prompt with explicit completion instruction
-        prompt = f"""User query: "{query}"
+        if intent == "greeting":
+            text = (
+                "Hi! I'm the Next Level Education assistant. I can help with mortgage licensing, "
+                "SAFE Act, NMLS, and our courses. How can I help today?"
+            )
+            return self._json_payload(text)
 
-Provide a complete, appropriate response as the helpful assistant for Next Level Education, a mortgage industry education provider specializing in SAFE Act training and NMLS continuing education courses.
+        if intent == "identity":
+            text = (
+                "I'm the AI assistant for Next Level Education. I help with mortgage industry topics "
+                "(SAFE Act, NMLS, licensing) and information about our courses."
+            )
+            return self._json_payload(text)
 
-Be natural, helpful, and concise. Match your response length to the query complexity.
+        if intent == "off_topic":
+            text = (
+                "I'm an AI assistant for Next Level Education. I can help with mortgage industry topics—"
+                "SAFE Act, NMLS, licensing—and with our courses. Try asking something in this domain."
+            )
+            return self._json_payload(text)
 
-IMPORTANT: Complete your full thought - do not cut off mid-sentence.
-
-Respond:"""
-
-        response = self.response_llm.complete(prompt)
-        response_text = str(response).strip()
-
-        return self._json_payload(response_text)
+        # Fallback: minimal safe reply
+        return self._json_payload(
+            "I'm here to help with mortgage education. What would you like to know?"
+        )
 
     async def _handle_content(
         self, query: str, original_query: str, classification: Dict[str, Any]
@@ -302,10 +371,16 @@ Respond:"""
         """
         logger.info("Handling content query - retrieval + synthesis")
 
+        # Adapt answer style from classifier instead of heuristics
+        answer_style = classification.get("answer_style", "overview")
+
         # Check if query is asking for details about a specific course
-        course_details = self._extract_course_details(query)
-        if course_details:
-            return course_details
+        # BUT NOT if it's a specific_info query (asking for company details)
+        # OR a definition query (asking what a concept means)
+        if answer_style not in ["specific_info", "definition"]:
+            course_details = self._extract_course_details(query)
+            if course_details:
+                return course_details
 
         # Fixed word and token targets - calculate tokens from words
         target_words = 200
@@ -313,42 +388,37 @@ Respond:"""
         calculated_tokens = int(target_words / 0.75 * 1.5)
         self.response_llm.max_tokens = calculated_tokens  # ~320 tokens for 200 words
 
-        # Adapt answer style from classifier instead of heuristics
-        answer_style = classification.get("answer_style", "overview")
-
-        if answer_style == "factual":
-            prompt_text = f"""Extract the specific factual information requested. Maximum {target_words} words.
-
-CRITICAL: The user is asking for our organization's specific information (website, email, phone, address). Extract the exact value from the context and provide a direct, one-line factual answer. Do NOT provide generic definitions or explanations.
-
-Examples:
-- If asked for website: "Our website is https://nextleveled.com"
-- If asked for email: "You can contact us at support@nextleveled.com"
-- If asked for phone: "Our phone number is 615-899-5343"
-
-Context: {{context_str}}
-        
-Question: {{query_str}}
-
-Answer (direct factual response, max {target_words} words):"""
-        elif answer_style == "definition":
+        if answer_style == "definition":
             prompt_text = f"""Provide a precise definition and brief explanation. Maximum {target_words} words.
 
-CRITICAL STYLE:
-- Start with a one-sentence definition of the term.
-- Then list 3-5 key points that clarify scope, who it applies to, and any regulatory anchor.
-- Do NOT provide step-by-step licensing instructions unless explicitly asked.
-- Avoid action checklists and application steps.
+CRITICAL: You MUST provide a DEFINITION/EXPLANATION, NOT course listings or course details.
 
-IMPORTANT: If the user's query contains out-of-domain topics (math, sports, weather, etc.), IGNORE those parts and ONLY answer the mortgage licensing question.
+TASK: The user wants to UNDERSTAND a concept, not find courses about it.
 
-SMART FALLBACK: If the context doesn't provide enough information to fully answer the question, acknowledge this and offer to show available courses on the topic instead.
+EXTRACTION STRATEGY when context contains course information:
+1. IGNORE: Course names, prices, schedules, formats, packages, NMLS IDs
+2. EXTRACT: Educational concepts, regulatory requirements, industry definitions, compliance rules
+3. SYNTHESIZE: Create a clear definition from the educational fragments
+
+STYLE:
+- Start with: "[TERM] is..." or "[TERM] refers to..."  
+- Explain the PURPOSE and IMPORTANCE in mortgage licensing
+- Include KEY REQUIREMENTS or regulatory aspects
+- Mention WHO needs it and WHEN it's required
+- Do NOT mention specific courses, prices, or providers
+- Focus on WHAT the concept IS, not WHERE to learn about it
+
+EXAMPLES of good extraction:
+- Course says "7-hour Continuing Education course provides essential knowledge for navigating the financial industry"
+  → Extract: "Continuing education provides essential knowledge for navigating the financial industry"
+- Course mentions "compliance obligations, prohibited conduct, consumer protection laws" 
+  → Extract: "Includes compliance obligations, prohibited conduct rules, and consumer protection laws"
 
 Context: {{context_str}}
 
 Question: {{query_str}}
 
-Answer (definition + key points, max {target_words} words):"""
+Answer (definition and explanation only, max {target_words} words):"""
         elif answer_style == "steps":
             prompt_text = f"""Provide clear, ordered steps with brief rationale. Maximum {target_words} words.
 
@@ -362,6 +432,20 @@ Context: {{context_str}}
 Question: {{query_str}}
 
 Answer (numbered steps, max {target_words} words):"""
+        elif answer_style == "specific_info":
+            prompt_text = f"""Provide the specific information requested, directly and concisely. Maximum {min(80, target_words)} words.
+
+CRITICAL STYLE:
+- Answer with exact facts (URL, phone, email, address, names) when applicable.
+- Prefer canonical website URLs from company pages.
+- Do NOT provide definitions or background unless asked.
+- If multiple facts exist, list the most relevant 1-3 succinctly.
+
+Context: {{context_str}}
+
+Question: {{query_str}}
+
+Answer (concise factual info only, max {min(80, target_words)} words):"""
         else:
             # General comprehensive answer
             prompt_text = f"""Based on the following context, answer the question comprehensively. Maximum {target_words} words. You may use bullet points or paragraphs as appropriate.
@@ -369,8 +453,6 @@ Answer (numbered steps, max {target_words} words):"""
 IMPORTANT: If the user's query contains out-of-domain topics (math, sports, weather, etc.), IGNORE those parts and ONLY answer the mortgage licensing question. Focus solely on providing helpful information from the domain.
 
 SMART FALLBACK: If the context doesn't provide enough information to fully answer the question, acknowledge this honestly and offer to show available courses on the topic instead. Example: \"I don't have detailed information about [topic] in my knowledge base, but I can show you our available courses on this subject. Would you like me to list them?\"
-
-FACTUAL ORG ATTRIBUTES (CRITICAL): If the question asks for our organization's website URL, email, phone, or address, extract the exact value from the context and answer with that value (optionally with a one-line label). Do NOT define generic concepts like what a link is. If not present in the context, say you don't see it in your materials and suggest the Contact page.
 
 Context: {{context_str}}
         
@@ -393,14 +475,18 @@ Answer (max {target_words} words):"""
         # Also try direct update as fallback
         self.content_handler._text_qa_template = dynamic_prompt
 
-        # Dynamically adjust retrieval scope based on complexity
+        # Dynamically adjust retrieval scope based on complexity and answer style
         complexity = classification.get("complexity", "medium")
-        if complexity == "simple":
-            self.content_handler.retriever.similarity_top_k = 5
-        elif complexity == "medium":
-            self.content_handler.retriever.similarity_top_k = 5
-        else:  # complex
-            self.content_handler.retriever.similarity_top_k = 5
+        if answer_style == "specific_info":
+            # Keep scope tight for factual lookups
+            self.content_handler.retriever.similarity_top_k = 3
+        else:
+            if complexity == "simple":
+                self.content_handler.retriever.similarity_top_k = 3
+            elif complexity == "medium":
+                self.content_handler.retriever.similarity_top_k = 5
+            else:  # complex
+                self.content_handler.retriever.similarity_top_k = 5
 
         # Recreate query engine with fresh template to ensure it's used
         from llama_index.core.query_engine import RetrieverQueryEngine
@@ -411,8 +497,26 @@ Answer (max {target_words} words):"""
             llm=self.response_llm,
             response_mode=ResponseMode.COMPACT,
             text_qa_template=dynamic_prompt,
-            similarity_top_k=(3 if classification.get("complexity") == "simple" else 5),
+            similarity_top_k=(
+                3
+                if (
+                    answer_style == "specific_info"
+                    or classification.get("complexity") == "simple"
+                )
+                else 5
+            ),
         )
+
+        # Debug: Log what gets retrieved for definition queries
+        if answer_style == "definition":
+            debug_retriever = self.index.as_retriever(similarity_top_k=3)
+            debug_results = debug_retriever.retrieve(query)
+            logger.warning(f"🔍 DEFINITION QUERY RETRIEVAL DEBUG for '{query}':")
+            for i, result in enumerate(debug_results, 1):
+                node = result.node
+                logger.warning(
+                    f"  Result {i}: {node.metadata.get('document_type', 'N/A')} | {node.metadata.get('title', 'N/A')[:50]} | Score: {result.score:.3f}"
+                )
 
         # Get response from fresh handler
         response = fresh_handler.query(query)
@@ -487,10 +591,10 @@ Answer (max {target_words} words):"""
             # Query the catalog with filters
             matching_courses = self.catalog_handler.query(filters)
 
-            # Build cards payload and text response
+            # Build cards payload and minimal text starter to avoid duplication with cards
             cards_payload = self.catalog_handler.build_course_cards(matching_courses)
-            response_text = self.catalog_handler.format_course_list(
-                matching_courses, format_style
+            response_text = self.catalog_handler.format_catalog_starter(
+                matching_courses, filters
             )
 
             logger.info(f"Catalog query returned {len(matching_courses)} courses")
