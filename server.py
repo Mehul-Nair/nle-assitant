@@ -51,7 +51,7 @@ def main():
     logger.info(f"OpenAI model: {settings.openai_model}")
     logger.info(f"Server will run on: http://{settings.api_host}:{settings.api_port}")
 
-    # Start the server
+    # Start the server files
     try:
         uvicorn.run(
             "src.api.chat_api:app",  # Using SmartRAGAgent with intent classification
