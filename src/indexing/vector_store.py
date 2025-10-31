@@ -14,6 +14,27 @@ from llama_index.vector_stores.chroma import ChromaVectorStore
 from llama_index.embeddings.openai import OpenAIEmbedding
 from llama_index.core.node_parser import SentenceSplitter
 from llama_index.core.schema import Document, NodeWithScore
+from llama_index.core.postprocessor import SimilarityPostprocessor
+
+# Try multiple import paths for BM25Retriever and QueryFusionRetriever
+BM25Retriever = None
+QueryFusionRetriever = None
+
+try:
+    from llama_index.retrievers.bm25 import BM25Retriever
+except ImportError:
+    try:
+        from llama_index.core.retrievers import BM25Retriever
+    except ImportError:
+        BM25Retriever = None
+
+try:
+    from llama_index.core.retrievers import QueryFusionRetriever
+except ImportError:
+    try:
+        from llama_index.retrievers import QueryFusionRetriever
+    except ImportError:
+        QueryFusionRetriever = None
 import chromadb
 
 from config.settings import settings
@@ -202,6 +223,114 @@ class VectorIndexBuilder:
 
         return self.index.as_retriever(
             similarity_top_k=similarity_top_k or settings.similarity_top_k
+        )
+
+    def get_hybrid_retriever(self, fail_if_no_index: bool = True) -> Any:
+        """Build a LlamaIndex-native hybrid retriever with BM25 + Vector fused via RRF and multi-query.
+
+        Returns a retriever compatible with RetrieverQueryEngine (supports .retrieve()).
+        """
+        if not self.index:
+            self.index = self.build_index(fail_if_no_index=fail_if_no_index)
+
+        # Check if required components are available
+        if BM25Retriever is None or QueryFusionRetriever is None:
+            logger.warning(
+                "BM25Retriever or QueryFusionRetriever not available. Falling back to vector-only retriever."
+            )
+            return self.get_retriever(fail_if_no_index=fail_if_no_index)
+
+        # Prepare BM25 over raw documents
+        try:
+            # Recreate documents for BM25 from the data loader/converter to avoid relying on index internals
+            json_loader = JSONDataLoader()
+            json_loader.load_all_data()
+            converter = DocumentConverter(json_loader)
+            documents = converter.convert_all_to_documents()
+            documents = converter.filter_documents_by_domain(documents)
+        except Exception as e:
+            logger.error(f"Failed to prepare documents for BM25 retriever: {e}")
+            raise
+
+        # Try different approaches to create BM25 retriever
+        try:
+            # Method 1: Try from_documents if available (new package API)
+            if hasattr(BM25Retriever, "from_documents"):
+                bm25 = BM25Retriever.from_documents(
+                    documents, similarity_top_k=settings.bm25_top_k
+                )
+            elif hasattr(BM25Retriever, "from_defaults"):
+                # Method 2: Try from_defaults (alternative API)
+                bm25 = BM25Retriever.from_defaults(
+                    docstore=self.index.docstore, similarity_top_k=settings.bm25_top_k
+                )
+            else:
+                # Method 3: Try alternative initialization with nodes
+                # Get all nodes from the index
+                all_nodes = list(self.index.docstore.docs.values())
+                if not all_nodes:
+                    raise ValueError("No nodes found in docstore")
+
+                # Create BM25 retriever with nodes
+                bm25 = BM25Retriever(
+                    nodes=all_nodes, similarity_top_k=settings.bm25_top_k
+                )
+        except Exception as bm25_error:
+            logger.error(f"Failed to create BM25Retriever: {bm25_error}")
+            logger.info("Falling back to vector-only retrieval")
+            return self.get_retriever(fail_if_no_index=fail_if_no_index)
+        vec_ret = self.index.as_retriever(similarity_top_k=settings.vector_top_k)
+
+        fusion = QueryFusionRetriever(
+            retrievers=[bm25, vec_ret],
+            num_queries=settings.fusion_num_queries,
+            mode="reciprocal_rerank",
+            use_async=True,
+        )
+
+        # Wrap with a similarity cutoff to stabilize low-signal outputs
+        self._similarity_filter = SimilarityPostprocessor(
+            similarity_cutoff=settings.similarity_cutoff
+        )
+
+        class _HybridRetriever:
+            def __init__(self, fusion_ret, sim_filter, docstore, promote_parent: bool):
+                self._fusion = fusion_ret
+                self._sim_filter = sim_filter
+                self._docstore = docstore
+                self._promote = promote_parent
+
+            def retrieve(self, query: str):
+                nodes = self._fusion.retrieve(query)
+                nodes = self._sim_filter.postprocess_nodes(nodes)
+                if not self._promote:
+                    return nodes
+                # Promote to parent documents (coarse): map chunk -> source Document
+                promoted = []
+                seen = set()
+                for n in nodes:
+                    try:
+                        ref_id = getattr(n.node, "ref_doc_id", None) or getattr(
+                            n.node, "doc_id", None
+                        )
+                        if not ref_id or ref_id in seen:
+                            continue
+                        parent_doc = self._docstore.get_document(ref_id)
+                        if parent_doc:
+                            promoted.append(
+                                NodeWithScore(node=parent_doc, score=n.score)
+                            )
+                            seen.add(ref_id)
+                    except Exception:
+                        # Fallback: keep child node if promotion fails
+                        promoted.append(n)
+                return promoted or nodes
+
+        return _HybridRetriever(
+            fusion,
+            self._similarity_filter,
+            self.index.docstore,
+            settings.use_parent_promotion,
         )
 
     def search_documents(

@@ -237,23 +237,86 @@ class DocumentConverter:
                     prefix_parts.append(f"Key Phrases: {', '.join(key_phrases)}")
                 semantic_prefix = "\n".join(prefix_parts) + "\n\n"
 
-                # Create document text with semantic enrichment
-                doc_text = f"{semantic_prefix}Page: {title}\n\n{content}"
+                # Helper: segment content into heading-level sections using heading marker positions
+                def segment_content_by_headings(
+                    full_text: str, heading_list: List[Dict[str, Any]]
+                ) -> List[Dict[str, Any]]:
+                    sections: List[Dict[str, Any]] = []
+                    if not full_text or not heading_list:
+                        return sections
+                    # Find indices of each heading text within content
+                    indices = []
+                    for h in heading_list:
+                        h_text = (h.get("text") or "").strip()
+                        if not h_text:
+                            continue
+                        idx = full_text.find(h_text)
+                        if idx != -1:
+                            indices.append((idx, h))
+                    if not indices:
+                        return sections
+                    indices.sort(key=lambda x: x[0])
+                    for i, (start_idx, h) in enumerate(indices):
+                        end_idx = (
+                            indices[i + 1][0]
+                            if i + 1 < len(indices)
+                            else len(full_text)
+                        )
+                        sec_text = full_text[start_idx:end_idx].strip()
+                        if sec_text:
+                            sections.append({"heading": h, "text": sec_text})
+                    return sections
 
-                # Extract metadata
-                metadata = self._extract_site_page_metadata(page)
+                # Build section documents (heading-level parents)
+                sections = segment_content_by_headings(content, headings)
 
-                # Add semantic topic to metadata for filtering
-                metadata["semantic_topic"] = semantic_topic.lower()
-                if key_phrases:
-                    metadata["keywords_enriched"] = ", ".join(key_phrases)
+                if sections:
+                    for si, sec in enumerate(sections):
+                        h = sec.get("heading", {})
+                        h_text = h.get("text", "")
+                        h_level = h.get("level", 0)
+                        heading_path = h_text
 
-                # Create Document
-                doc = Document(
-                    text=doc_text, metadata=metadata, id_=f"site_{page_name}"
-                )
+                        # Section semantic prefix
+                        sec_prefix_parts: list[str] = [f"Topic: {semantic_topic}"]
+                        if heading_context:
+                            sec_prefix_parts.append(f"Key Sections: {heading_context}")
+                        if summary_text:
+                            sec_prefix_parts.append(f"Summary: {summary_text}")
+                        if key_phrases:
+                            sec_prefix_parts.append(
+                                f"Key Phrases: {', '.join(key_phrases)}"
+                            )
+                        sec_prefix = "\n".join(sec_prefix_parts) + "\n\n"
 
-                documents.append(doc)
+                        # Section document text includes its heading and sliced content
+                        sec_text = f"{sec_prefix}Page: {title}\nHeading: {h_text}\n\n{sec.get('text','')}"
+
+                        sec_meta = self._extract_site_page_metadata(page)
+                        sec_meta["semantic_topic"] = semantic_topic.lower()
+                        if key_phrases:
+                            sec_meta["keywords_enriched"] = ", ".join(key_phrases)
+                        sec_meta["heading_path"] = heading_path
+                        sec_meta["heading_level"] = h_level
+                        sec_meta["parent_id"] = f"site_{page_name}::sec::{si}"
+
+                        doc = Document(
+                            text=sec_text,
+                            metadata=sec_meta,
+                            id_=f"site_{page_name}::sec::{si}",
+                        )
+                        documents.append(doc)
+                else:
+                    # Fallback: single page document if we cannot section
+                    doc_text = f"{semantic_prefix}Page: {title}\n\n{content}"
+                    metadata = self._extract_site_page_metadata(page)
+                    metadata["semantic_topic"] = semantic_topic.lower()
+                    if key_phrases:
+                        metadata["keywords_enriched"] = ", ".join(key_phrases)
+                    doc = Document(
+                        text=doc_text, metadata=metadata, id_=f"site_{page_name}"
+                    )
+                    documents.append(doc)
 
             except Exception as e:
                 logger.error(

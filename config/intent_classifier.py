@@ -8,6 +8,8 @@ from llama_index.llms.openai import OpenAI
 import json
 import logging
 import os
+from config.settings import settings
+from config.prompts import SEMANTIC_ROUTER_PROMPT
 
 logger = logging.getLogger(__name__)
 
@@ -116,7 +118,13 @@ FILTER EXTRACTION (for catalog_query only):
    - "2 hours", "under 2 hours", "90 min", "1.5h" → duration in minutes
    - "in NJ", "for Florida", "Pennsylvania" → normalize to two-letter code
 
-Return strict JSON only (intent MUST be one of: content_simple, content_complex, catalog_query, course_detail, greeting, identity, off_topic). Do NOT generate any natural-language reply here; the agent will handle messaging:
+Return strict JSON only (intent MUST be one of: content_simple, content_complex, catalog_query, course_detail, greeting, identity, off_topic). Do NOT generate any natural-language reply here; the agent will handle messaging.
+
+Additionally return a calibrated confidence score in [0,1]:
+- 0.9–1.0: clear, unambiguous, in-domain, intent obvious, filters clear
+- 0.7–0.89: in-domain but some ambiguity or overlapping intents
+- 0.55–0.69: in-domain but unclear, likely needs follow-up clarification
+- <0.55: low confidence; prefer general_qa fallback
 
 For filtered_query field:
 - Definition questions: Keep the ORIGINAL query exactly as-is (e.g., "what is nmls license" stays "what is nmls license")
@@ -141,7 +149,8 @@ For filtered_query field:
   }},
   "answer_style": "definition|steps|overview|compare|specific_info|metadata_info",
   "target": "concept|course",
-  "course_name": null
+  "course_name": null,
+  "confidence": 0.0
 }}
 
 Classify query: "{query}"""
@@ -149,11 +158,15 @@ Classify query: "{query}"""
     def __init__(self):
         """Initialize with gpt-3.5-turbo for better semantic understanding"""
         self.llm = OpenAI(
-            model="gpt-3.5-turbo",  # Better semantic understanding
-            temperature=0,  # Deterministic
-            max_tokens=200,  # Enough for complete JSON with all fields
+            model="gpt-3.5-turbo",
+            temperature=(
+                settings.router_temperature
+                if getattr(settings, "semantic_router_enabled", False)
+                else 0
+            ),
+            max_tokens=200,
             response_format={"type": "json_object"},
-            timeout=5.0,  # Allow complete JSON generation
+            timeout=5.0,
         )
 
         # Track conversation context for follow-up detection
@@ -204,10 +217,18 @@ Classify query: "{query}"""
         try:
             logger.info(f"LLM classification for: {query}")
 
-            # Full prompt with conversation context
-            full_prompt = (
-                self.CLASSIFICATION_PROMPT.format(query=query) + conversation_summary
-            )
+            # Choose semantic router prompt if enabled
+            if getattr(settings, "semantic_router_enabled", False):
+                # Avoid Python .format() on a prompt that contains literal JSON braces
+                # Only substitute the two placeholders we expect.
+                full_prompt = SEMANTIC_ROUTER_PROMPT.replace("{query}", query).replace(
+                    "{conversation_summary}", conversation_summary or ""
+                )
+            else:
+                full_prompt = (
+                    self.CLASSIFICATION_PROMPT.format(query=query)
+                    + conversation_summary
+                )
 
             # Single LLM call - ultra-fast
             response = self.llm.complete(prompt=full_prompt)
@@ -311,7 +332,7 @@ Classify query: "{query}"""
 
             # Normalize and enrich filters semantically (synonym mapping + fallback to query)
             def _normalize_filters(
-                raw_filters: Any, source_query: str
+                raw_filters: Any, source_query: str, intent: str = ""
             ) -> Dict[str, Any]:
                 filters: Dict[str, Any] = {}
                 if isinstance(raw_filters, dict):
@@ -412,7 +433,9 @@ Classify query: "{query}"""
                     mapped = map_to_canonical(category_val, category_canon)
                     if mapped:
                         filters["category"] = mapped
-                else:
+                # Only infer category/format for catalog queries, not definition/general_qa queries
+                # (This prevents "NMLS license" from extracting "continuing education" category)
+                elif intent in {"catalog_query", "course_catalog"}:
                     inferred = infer_from_text(q, category_canon)
                     if inferred:
                         filters["category"] = inferred
@@ -421,7 +444,7 @@ Classify query: "{query}"""
                     mapped = map_to_canonical(format_val, format_canon)
                     if mapped:
                         filters["format"] = mapped
-                else:
+                elif intent in {"catalog_query", "course_catalog"}:
                     inferred = infer_from_text(q, format_canon)
                     if inferred:
                         filters["format"] = inferred
@@ -630,7 +653,45 @@ Classify query: "{query}"""
 
                 return {k: v for k, v in normalized.items() if v is not None}
 
-            result["filters"] = _normalize_filters(result.get("filters"), query)
+            # Merge router-proposed filters and top-level filters, then normalize
+            router_filters = {}
+            try:
+                router_filters = (result.get("retrieval") or {}).get("filters") or {}
+            except Exception:
+                router_filters = {}
+            merged_filters = {}
+            if isinstance(router_filters, dict):
+                merged_filters.update(router_filters)
+            if isinstance(result.get("filters"), dict):
+                merged_filters.update(result.get("filters") or {})
+            result["filters"] = _normalize_filters(
+                merged_filters, query, result.get("intent", "")
+            )
+
+            # Parse model-provided confidence (0..1), clamp and default to 0.5 if missing
+            llm_conf = result.get("confidence")
+            try:
+                llm_conf = float(llm_conf)
+            except Exception:
+                llm_conf = 0.5
+            llm_conf = max(0.0, min(1.0, llm_conf))
+            result["confidence"] = llm_conf
+
+            # Build a lightweight retrieval plan hint
+            retrieval_filters: Dict[str, Any] = {}
+            if result.get("answer_style") in {"specific_info"}:
+                retrieval_filters["source"] = ["site"]
+
+            # Get router-provided source filters if available
+            router_retrieval = result.get("retrieval") or {}
+            router_source = (router_retrieval.get("filters") or {}).get("source")
+            if router_source and isinstance(router_source, list):
+                retrieval_filters["source"] = router_source
+
+            result["retrieval"] = {
+                "query": result.get("filtered_query") or query,
+                "filters": retrieval_filters,
+            }
 
             # Ensure needs_retrieval is correctly set based on intent
             intent = result.get("intent", "")
@@ -646,11 +707,19 @@ Classify query: "{query}"""
                 intent = "content_simple"
 
             # Set skip_rag flag and determine handler based on intent
-            if intent in ["greeting", "identity", "off_topic"]:
+            if intent in [
+                "greeting",
+                "identity",
+                "off_topic",
+                "chit_chat",
+                "handoff",
+                "unknown",
+                "out_of_domain",
+            ]:
                 result["skip_rag"] = True
                 result["needs_retrieval"] = False
                 result["handler"] = "simple"
-            elif intent == "catalog_query":
+            elif intent in ["catalog_query", "course_catalog"]:
                 # Catalog queries use JSON lookup, not RAG
                 result["skip_rag"] = True
                 result["needs_retrieval"] = False
@@ -658,11 +727,11 @@ Classify query: "{query}"""
                 # Ensure filters exist
                 if "filters" not in result or result["filters"] is None:
                     result["filters"] = {}
-            elif intent == "course_detail":
+            elif intent in ["course_detail"]:
                 # Course detail uses JSON detail lookup, not RAG
+                result["intent"] = "course_detail"
                 result["skip_rag"] = True
                 result["needs_retrieval"] = False
-                # Keep handler generic; SmartRAGAgent routes on intent
                 result["handler"] = "catalog"
             elif result.get("answer_style") == "metadata_info":
                 # Metadata questions use structured data, not RAG
@@ -683,6 +752,34 @@ Classify query: "{query}"""
                     result["handler"] = "agent"
                 else:
                     result["handler"] = "content"
+
+            # Ensure retrieval filters.source is always set when needs_retrieval is True
+            if result.get("needs_retrieval", False):
+                # Ensure retrieval structure exists
+                if "retrieval" not in result:
+                    result["retrieval"] = {}
+                if "filters" not in result["retrieval"]:
+                    result["retrieval"]["filters"] = {}
+
+                retrieval_filters = result["retrieval"]["filters"]
+                source_list = retrieval_filters.get("source")
+
+                # Check if source is missing or empty
+                if (
+                    not source_list
+                    or not isinstance(source_list, list)
+                    or len(source_list) == 0
+                ):
+                    # Set default sources based on intent
+                    if intent in ["site_content", "content_simple"]:
+                        retrieval_filters["source"] = ["site"]
+                    elif intent == "blog":
+                        retrieval_filters["source"] = ["blog"]
+                    elif intent == "general_qa":
+                        retrieval_filters["source"] = ["site", "blog"]
+                    else:
+                        # Default fallback: search all sources
+                        retrieval_filters["source"] = ["site", "blog"]
 
             # Track history for conversation context
             self.conversation_history.append({"query": query, "classification": result})

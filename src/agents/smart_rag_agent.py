@@ -15,6 +15,7 @@ from config.intent_classifier import IntentClassifier
 from src.indexing.vector_store import VectorIndexBuilder
 from config.prompts import SYSTEM_PROMPT
 from src.agents.course_catalog_handler import CourseCatalogHandler
+from src.memory.conversation_memory import ConversationMemory
 
 logger = logging.getLogger(__name__)
 
@@ -44,6 +45,15 @@ class SmartRAGAgent:
         self.content_handler = None
         self.agent_handler = None
         self.catalog_handler = CourseCatalogHandler()
+        # Memory
+        try:
+            from config.settings import settings as _s
+
+            self.memory = ConversationMemory() if _s.mem_enabled else None
+        except Exception:
+            self.memory = None
+        self._current_session_id = "default"
+        self._current_memory_summary = ""
 
     def initialize(self) -> None:
         """Initialize the agent"""
@@ -52,7 +62,15 @@ class SmartRAGAgent:
         # Load index
         try:
             self.index = self.index_builder.build_index(fail_if_no_index=True)
-            self.retriever = self.index_builder.get_retriever(fail_if_no_index=True)
+            if settings.use_llama_hybrid:
+                logger.info(
+                    "Initializing LlamaIndex hybrid retriever (BM25 + Vector + RRF)"
+                )
+                self.retriever = self.index_builder.get_hybrid_retriever(
+                    fail_if_no_index=True
+                )
+            else:
+                self.retriever = self.index_builder.get_retriever(fail_if_no_index=True)
             logger.info("✅ Index loaded successfully")
         except Exception as e:
             logger.error(f"❌ Failed to load index: {e}")
@@ -147,6 +165,77 @@ Answer:"""
             similarity_top_k=3,
         )
 
+    def _build_citations(
+        self, source_nodes: Optional[List[Any]], max_items: int = 3
+    ) -> List[Dict[str, str]]:
+        """Extract compact citation metadata from source nodes."""
+        citations: List[Dict[str, str]] = []
+        try:
+            if not source_nodes:
+                return citations
+            seen = set()
+            for sn in source_nodes:
+                node = getattr(sn, "node", None) or getattr(sn, "source_node", None)
+                if not node:
+                    continue
+                meta = getattr(node, "metadata", {}) or {}
+                url = meta.get("url") or ""
+                title = (
+                    meta.get("title")
+                    or meta.get("page_name")
+                    or meta.get("document_type")
+                    or "Document"
+                )
+                key = (title, url)
+                if key in seen:
+                    continue
+                seen.add(key)
+                citations.append(
+                    {
+                        "title": str(title)[:120],
+                        "url": str(url),
+                        "document_type": str(meta.get("document_type", "")),
+                        "page_name": str(meta.get("page_name", "")),
+                    }
+                )
+                if len(citations) >= max_items:
+                    break
+        except Exception:
+            pass
+        return citations
+
+    def _format_with_citations(
+        self, text: str, citations: List[Dict[str, str]], concise: bool = False
+    ) -> str:
+        """Append a compact Sources section to the text."""
+        if not citations:
+            return text
+        lines = []
+        for i, c in enumerate(citations, 1):
+            title = c.get("title") or "Document"
+            url = c.get("url") or ""
+            if url:
+                lines.append(f"{i}. {title} — {url}")
+            else:
+                lines.append(f"{i}. {title}")
+        suffix_header = "Sources:" if not concise else "Srcs:"
+        return text + "\n\n" + suffix_header + "\n" + "\n".join(lines)
+
+    def _compute_retrieval_conf(self, nodes: List[Any]) -> float:
+        """Blend max similarity and margin into a 0..1 confidence for retrieval stability."""
+        try:
+            if not nodes:
+                return 0.0
+            scores = [float(getattr(n, "score", 0.0) or 0.0) for n in nodes]
+            scores.sort(reverse=True)
+            top = scores[0]
+            margin = scores[0] - scores[1] if len(scores) > 1 else scores[0]
+            max_norm = min(1.0, top / 0.6)
+            margin_norm = min(1.0, margin / 0.2)
+            return 0.6 * max_norm + 0.4 * margin_norm
+        except Exception:
+            return 0.0
+
     def _initialize_agent_handler(self):
         """Initialize agent handler for complex queries"""
         try:
@@ -164,7 +253,11 @@ Answer:"""
             self.agent_handler = None
 
     async def chat(
-        self, message: str, chat_history: List[Dict[str, str]] = None
+        self,
+        message: str,
+        chat_history: List[Dict[str, str]] = None,
+        session_id: str = "default",
+        user_id: Optional[str] = None,
     ) -> str:
         """
         Process chat message with intelligent routing
@@ -179,10 +272,30 @@ Answer:"""
         try:
             import time
 
+            # Attach session for memory
+            self._current_session_id = session_id or "default"
+
+            # Recall memory (summary + last turns + graph facts)
+            memory_context = None
+            if self.memory is not None:
+                try:
+                    mc = self.memory.recall(self._current_session_id, last_n_turns=4)
+                    self._current_memory_summary = mc.summary or ""
+                    memory_context = self._current_memory_summary
+                except Exception:
+                    memory_context = None
+
+            # Persist user turn early (for crash safety)
+            if self.memory is not None:
+                try:
+                    self.memory.append_user_turn(self._current_session_id, message)
+                except Exception:
+                    pass
+
             # Step 1: Classify intent (ultra-fast with conversation context)
             classify_start = time.time()
             classification = await self.intent_classifier.classify(
-                message, conversation_context=chat_history
+                message, conversation_context=memory_context or chat_history
             )
             classify_time = time.time() - classify_start
 
@@ -202,6 +315,22 @@ Answer:"""
 
             # Step 2: Route to handler based on classification
 
+            # Hard stop: skip retrieval for small-talk/identity/out-of-domain
+            intent_label = (classification.get("intent") or "").lower()
+            if intent_label in {
+                "greeting",
+                "identity",
+                "off_topic",
+                "chit_chat",
+                "out_of_domain",
+                "handoff",
+                "unknown",
+            }:
+                logger.info(f"Bypassing retrieval for simple intent: {intent_label}")
+                payload = await self._handle_simple(message, classification)
+                self._memory_append_assistant_from_payload(payload)
+                return payload
+
             # Extract filtered query for mixed intents (domain-relevant part only)
             filtered_query = classification.get("filtered_query") or message
             # Ensure filtered_query is always a non-empty string
@@ -211,42 +340,60 @@ Answer:"""
 
             # Route course details explicitly before generic catalog handling
             if classification.get("intent") == "course_detail":
-                return await self._handle_course_detail(message, classification)
+                payload = await self._handle_course_detail(message, classification)
+                self._memory_append_assistant_from_payload(payload)
+                return payload
 
-            # Handle catalog queries (catalog_query intent only)
-            if classification.get("intent") == "catalog_query":
-                return await self._handle_catalog(message, classification)
+            # Handle catalog queries (course catalog browsing)
+            if classification.get("intent") in {"catalog_query", "course_catalog"}:
+                payload = await self._handle_catalog(
+                    message, classification, user_id=user_id
+                )
+                self._memory_append_assistant_from_payload(payload)
+                return payload
 
             # Handle metadata questions (structured data, no RAG needed)
             if classification.get("answer_style") == "metadata_info":
-                return await self._handle_metadata_info(message, classification)
+                payload = await self._handle_metadata_info(message, classification)
+                self._memory_append_assistant_from_payload(payload)
+                return payload
 
             # Handle simple queries (greeting, identity, off_topic) with skip_rag
             if classification.get("skip_rag", False):
                 logger.info("Skipping RAG - simple canned response")
-                return await self._handle_simple(message, classification)
+                payload = await self._handle_simple(message, classification)
+                self._memory_append_assistant_from_payload(payload)
+                return payload
 
             # Course detail routing from classifier
             if classification.get("intent") == "course_detail":
-                return await self._handle_course_detail(message, classification)
+                payload = await self._handle_course_detail(message, classification)
+                self._memory_append_assistant_from_payload(payload)
+                return payload
 
             # Handle content queries (content, agent handlers)
             if classification["handler"] == "content":
                 logger.info(f"Using filtered query for retrieval: {filtered_query}")
-                return await self._handle_content(
+                payload = await self._handle_content(
                     filtered_query, message, classification
                 )
+                self._memory_append_assistant_from_payload(payload)
+                return payload
             elif classification["handler"] == "agent":
                 logger.info(f"Using filtered query for retrieval: {filtered_query}")
-                return await self._handle_complex(
+                payload = await self._handle_complex(
                     filtered_query, message, classification
                 )
+                self._memory_append_assistant_from_payload(payload)
+                return payload
             else:
                 # Fallback to content handler
                 logger.info(f"Using filtered query for retrieval: {filtered_query}")
-                return await self._handle_content(
+                payload = await self._handle_content(
                     filtered_query, message, classification
                 )
+                self._memory_append_assistant_from_payload(payload)
+                return payload
 
         except Exception as e:
             logger.error(f"Error in chat: {e}")
@@ -303,6 +450,15 @@ Answer:"""
         try:
             response = self.response_llm.complete(metadata_prompt)
             response_text = str(response).strip()
+            # Append memory after response
+            if self.memory is not None:
+                try:
+                    self.memory.append_assistant_turn(
+                        self._current_session_id, response_text
+                    )
+                    self.memory.maybe_summarize(self._current_session_id)
+                except Exception:
+                    pass
             return self._json_payload(response_text)
         except Exception as e:
             logger.error(f"Error handling metadata question: {e}")
@@ -329,8 +485,9 @@ Answer:"""
         logger.info("Handling simple query - canned response, skipping LLM")
 
         intent = (classification.get("intent") or "").lower()
+        print("debug intent", intent)
 
-        if intent == "greeting":
+        if intent in ("greeting", "chit_chat"):
             text = (
                 "Hi! I'm the Next Level Education assistant. I can help with mortgage licensing, "
                 "SAFE Act, NMLS, and our courses. How can I help today?"
@@ -382,83 +539,100 @@ Answer:"""
             if course_details:
                 return course_details
 
-        # Fixed word and token targets - calculate tokens from words
-        target_words = 200
-        # Convert words to tokens: words / 0.75 = tokens, add 20% buffer
-        calculated_tokens = int(target_words / 0.75 * 1.5)
-        self.response_llm.max_tokens = calculated_tokens  # ~320 tokens for 200 words
+        # Compute blended confidence (router + retrieval) and adjust retrieval scope if low
+        try:
+            quick_ret = self.index.as_retriever(similarity_top_k=10).retrieve(query)
+            retrieval_conf = self._compute_retrieval_conf(quick_ret)
+            router_conf = float(classification.get("confidence", 0.5))
+            final_conf = 0.6 * router_conf + 0.4 * retrieval_conf
+            logger.info(
+                f"Confidence blend → router={router_conf:.2f}, retrieval={retrieval_conf:.2f}, final={final_conf:.2f}"
+            )
+        except Exception:
+            final_conf = float(classification.get("confidence", 0.5))
+
+        # Router-driven retrieval plan (filters by source)
+        retrieval_plan = classification.get("retrieval") or {}
+        plan_filters = retrieval_plan.get("filters") or {}
+        requested_sources = plan_filters.get("source") or []
+        source_to_doc_type = {
+            "site": "site_page",
+            "blog": "blog_post",
+            "products": "course",
+        }
+        allowed_doc_types = [
+            source_to_doc_type[s] for s in requested_sources if s in source_to_doc_type
+        ]
+        try:
+            logger.info(
+                f"Router plan → sources={requested_sources} allowed_doc_types={allowed_doc_types} filtered_query='{retrieval_plan.get('query','')[:80]}'"
+            )
+        except Exception:
+            pass
+
+        # Let the LLM determine response length and format based on user's query
+        # Pass original_query to prompt so LLM can respect user preferences semantically
+        # Set high max_tokens to allow flexibility for detailed responses
+        # LLM will naturally limit itself based on user's preferences expressed in query
+        self.response_llm.max_tokens = (
+            1200  # High limit to allow detailed responses when requested
+        )
 
         if answer_style == "definition":
-            prompt_text = f"""Provide a precise definition and brief explanation. Maximum {target_words} words.
+            prompt_text = f"""Provide a definition and explanation. The user wants to understand a concept, not find courses about it.
 
-CRITICAL: You MUST provide a DEFINITION/EXPLANATION, NOT course listings or course details.
+CRITICAL: Extract conceptual understanding from the context. Ignore course names, prices, schedules - focus on what the concept IS.
 
-TASK: The user wants to UNDERSTAND a concept, not find courses about it.
+User's request: {original_query}
 
-EXTRACTION STRATEGY when context contains course information:
-1. IGNORE: Course names, prices, schedules, formats, packages, NMLS IDs
-2. EXTRACT: Educational concepts, regulatory requirements, industry definitions, compliance rules
-3. SYNTHESIZE: Create a clear definition from the educational fragments
-
-STYLE:
-- Start with: "[TERM] is..." or "[TERM] refers to..."  
-- Explain the PURPOSE and IMPORTANCE in mortgage licensing
-- Include KEY REQUIREMENTS or regulatory aspects
-- Mention WHO needs it and WHEN it's required
-- Do NOT mention specific courses, prices, or providers
-- Focus on WHAT the concept IS, not WHERE to learn about it
-
-EXAMPLES of good extraction:
-- Course says "7-hour Continuing Education course provides essential knowledge for navigating the financial industry"
-  → Extract: "Continuing education provides essential knowledge for navigating the financial industry"
-- Course mentions "compliance obligations, prohibited conduct, consumer protection laws" 
-  → Extract: "Includes compliance obligations, prohibited conduct rules, and consumer protection laws"
+Answer the user's question exactly as they requested - respect their format, length, and detail preferences. Stay within the mortgage licensing domain.
 
 Context: {{context_str}}
 
 Question: {{query_str}}
 
-Answer (definition and explanation only, max {target_words} words):"""
+Answer:"""
         elif answer_style == "steps":
-            prompt_text = f"""Provide clear, ordered steps with brief rationale. Maximum {target_words} words.
+            prompt_text = f"""Provide clear, ordered steps.
 
-CRITICAL STYLE:
-- Start with a one-sentence summary of the process.
-- Then provide 5-8 concise steps.
-- Keep it specific to the user's query; avoid unrelated details.
+User's request: {original_query}
+
+Answer the user's question exactly as they requested - respect their format, length, and detail preferences. Stay within the mortgage licensing domain.
 
 Context: {{context_str}}
 
 Question: {{query_str}}
 
-Answer (numbered steps, max {target_words} words):"""
+Answer:"""
         elif answer_style == "specific_info":
-            prompt_text = f"""Provide the specific information requested, directly and concisely. Maximum {min(80, target_words)} words.
+            prompt_text = f"""Provide the specific information requested.
 
-CRITICAL STYLE:
-- Answer with exact facts (URL, phone, email, address, names) when applicable.
-- Prefer canonical website URLs from company pages.
-- Do NOT provide definitions or background unless asked.
-- If multiple facts exist, list the most relevant 1-3 succinctly.
+User's request: {original_query}
+
+Answer the user's question exactly as they requested - respect their format, length, and detail preferences. Stay within the mortgage licensing domain.
 
 Context: {{context_str}}
 
 Question: {{query_str}}
 
-Answer (concise factual info only, max {min(80, target_words)} words):"""
+Answer:"""
         else:
             # General comprehensive answer
-            prompt_text = f"""Based on the following context, answer the question comprehensively. Maximum {target_words} words. You may use bullet points or paragraphs as appropriate.
+            prompt_text = f"""Answer the user's question based on the context.
 
-IMPORTANT: If the user's query contains out-of-domain topics (math, sports, weather, etc.), IGNORE those parts and ONLY answer the mortgage licensing question. Focus solely on providing helpful information from the domain.
+User's request: {original_query}
 
-SMART FALLBACK: If the context doesn't provide enough information to fully answer the question, acknowledge this honestly and offer to show available courses on the topic instead. Example: \"I don't have detailed information about [topic] in my knowledge base, but I can show you our available courses on this subject. Would you like me to list them?\"
+Answer the user's question exactly as they requested - respect their format (list, paragraph, detailed, brief, etc.), length, and detail preferences. Stay within the mortgage licensing domain.
+
+IMPORTANT: If the user's query contains out-of-domain topics, IGNORE those parts and ONLY answer the mortgage licensing question.
+
+If the context doesn't provide enough information, acknowledge this honestly and offer to show available courses on the topic instead.
 
 Context: {{context_str}}
         
 Question: {{query_str}}
 
-Answer (max {target_words} words):"""
+Answer:"""
 
         logger.info(f"[PROMPT TEMPLATE] {prompt_text[:150]}...")
 
@@ -475,36 +649,131 @@ Answer (max {target_words} words):"""
         # Also try direct update as fallback
         self.content_handler._text_qa_template = dynamic_prompt
 
-        # Dynamically adjust retrieval scope based on complexity and answer style
+        # Dynamically adjust retrieval scope based on complexity, style and confidence
         complexity = classification.get("complexity", "medium")
         if answer_style == "specific_info":
-            # Keep scope tight for factual lookups
-            self.content_handler.retriever.similarity_top_k = 3
+            base_k = 3
         else:
-            if complexity == "simple":
-                self.content_handler.retriever.similarity_top_k = 3
-            elif complexity == "medium":
-                self.content_handler.retriever.similarity_top_k = 5
-            else:  # complex
-                self.content_handler.retriever.similarity_top_k = 5
+            base_k = 3 if complexity == "simple" else 5
+        # If confidence is low, widen a bit
+        adjusted_k = (
+            base_k if final_conf >= settings.router_min_confidence else max(base_k, 6)
+        )
+        try:
+            self.content_handler.retriever.similarity_top_k = adjusted_k
+        except Exception:
+            pass
 
         # Recreate query engine with fresh template to ensure it's used
         from llama_index.core.query_engine import RetrieverQueryEngine
         from llama_index.core.response_synthesizers import ResponseMode
 
+        # Build a filtered retriever if router specified sources and confidence is OK
+        chosen_retriever = self.retriever
+        try:
+            intent_label = classification.get("intent", "").lower()
+            # Fallback: exclude courses for company info queries if router didn't set filters
+            if not allowed_doc_types and intent_label in {"site_content", "general_qa"}:
+                # Company info queries should NOT include courses unless explicitly about courses
+                allowed_doc_types = ["site_page", "blog_post"]
+                logger.info(
+                    f"Fallback: excluding courses for {intent_label} intent (sources={allowed_doc_types})"
+                )
+
+            if allowed_doc_types and final_conf >= settings.router_min_confidence:
+                base_ret = self.index.as_retriever(similarity_top_k=max(adjusted_k, 8))
+
+                class _FilteredRetriever:
+                    def __init__(self, base, allowed_types):
+                        self._base = base
+                        self._allowed = set(allowed_types)
+
+                    def retrieve(self, q: str):
+                        nodes = self._base.retrieve(q)
+                        filtered = [
+                            n
+                            for n in nodes
+                            if (
+                                n.node
+                                and n.node.metadata.get("document_type")
+                                in self._allowed
+                            )
+                        ]
+                        return filtered or nodes
+
+                chosen_retriever = _FilteredRetriever(base_ret, allowed_doc_types)
+                logger.info(
+                    f"Router filters applied → sources={requested_sources} doc_types={allowed_doc_types}"
+                )
+            elif final_conf < settings.router_min_confidence:
+                # Low confidence fallback: broaden scope (ignore filters), slightly higher k handled above
+                logger.info(
+                    "Low confidence: using broad retrieval without router filters"
+                )
+                chosen_retriever = self.index.as_retriever(
+                    similarity_top_k=max(adjusted_k, 8)
+                )
+        except Exception:
+            chosen_retriever = self.retriever
+
+        try:
+            chosen_name = getattr(
+                chosen_retriever, "__class__", type(chosen_retriever)
+            ).__name__
+            logger.info(f"Retriever chosen → {chosen_name} | k={adjusted_k}")
+        except Exception:
+            pass
+
+        # Optional gated reranker
+        node_postprocessors = []
+        try:
+            if settings.use_reranker and final_conf < settings.router_min_confidence:
+                CE = None
+                try:
+                    # Try FlagEmbedding reranker (free) or RankGPT (uses existing OpenAI)
+                    from llama_index.postprocessor.flag_embedding_reranker import (
+                        FlagEmbeddingReranker as CE,
+                    )
+                except ImportError:
+                    try:
+                        from llama_index.postprocessor.rankgpt_rerank import (
+                            RankGPTRerank as CE,
+                        )
+                    except ImportError:
+                        CE = None
+
+                if CE is not None:
+                    try:
+                        if "RankGPT" in CE.__name__:
+                            # RankGPT uses OpenAI (reuses existing API key)
+                            ce_rerank = CE(top_n=settings.reranker_top_n)
+                        else:
+                            # FlagEmbedding reranker (free)
+                            ce_rerank = CE(
+                                model=settings.reranker_model,
+                                top_n=settings.reranker_top_n,
+                            )
+
+                        node_postprocessors.append(ce_rerank)
+                        logger.info(
+                            f"Gated reranker enabled: {CE.__name__}, top_n={settings.reranker_top_n}"
+                        )
+                    except Exception as e:
+                        logger.warning(f"Failed to initialize reranker: {e}")
+                else:
+                    logger.warning(
+                        "No compatible reranker found. Install: pip install FlagEmbedding or set USE_RERANKER=false"
+                    )
+        except Exception:
+            pass
+
         fresh_handler = RetrieverQueryEngine.from_args(
-            retriever=self.retriever,
+            retriever=chosen_retriever,
             llm=self.response_llm,
             response_mode=ResponseMode.COMPACT,
             text_qa_template=dynamic_prompt,
-            similarity_top_k=(
-                3
-                if (
-                    answer_style == "specific_info"
-                    or classification.get("complexity") == "simple"
-                )
-                else 5
-            ),
+            similarity_top_k=adjusted_k,
+            node_postprocessors=node_postprocessors or None,
         )
 
         # Debug: Log what gets retrieved for definition queries
@@ -518,13 +787,47 @@ Answer (max {target_words} words):"""
                     f"  Result {i}: {node.metadata.get('document_type', 'N/A')} | {node.metadata.get('title', 'N/A')[:50]} | Score: {result.score:.3f}"
                 )
 
+        # Inject memory context into prompt by prefixing summary if available
+        if getattr(self, "_current_memory_summary", None):
+            memory_prefix = (
+                f"Memory Context (summary): {self._current_memory_summary}\n\n"
+            )
+            try:
+                # Prepend to template text
+                dynamic_prompt.template = memory_prefix + dynamic_prompt.template
+            except Exception:
+                pass
+
         # Get response from fresh handler
         response = fresh_handler.query(query)
         response_text = str(response).strip()
 
+        # Append citations based on retrieved source nodes
+        try:
+            source_nodes = getattr(response, "source_nodes", None)
+            citations = self._build_citations(source_nodes)
+            concise_citations = answer_style == "specific_info"
+            response_text = self._format_with_citations(
+                response_text, citations, concise=concise_citations
+            )
+            logger.info(
+                f"Citations included → count={len(citations)} concise={concise_citations}"
+            )
+        except Exception:
+            pass
+
         # Log actual token allocation for debugging
         logger.info(f"Allocated max_tokens: {self.response_llm.max_tokens}")
 
+        # Append memory after response
+        if self.memory is not None:
+            try:
+                self.memory.append_assistant_turn(
+                    self._current_session_id, response_text
+                )
+                self.memory.maybe_summarize(self._current_session_id)
+            except Exception:
+                pass
         return self._json_payload(response_text)
 
     async def _handle_complex(
@@ -552,10 +855,20 @@ Answer (max {target_words} words):"""
         # Use agent handler for complex queries with filtered query
         response = self.agent_handler.chat(query)
         response_text = str(response).strip()
-
+        # Append memory after response
+        if self.memory is not None:
+            try:
+                self.memory.append_assistant_turn(
+                    self._current_session_id, response_text
+                )
+                self.memory.maybe_summarize(self._current_session_id)
+            except Exception:
+                pass
         return self._json_payload(response_text)
 
-    async def _handle_catalog(self, query: str, classification: Dict[str, Any]) -> str:
+    async def _handle_catalog(
+        self, query: str, classification: Dict[str, Any], user_id: Optional[str] = None
+    ) -> str:
         """
         Handle catalog queries (course listings)
         Queries JSON database directly
@@ -590,6 +903,38 @@ Answer (max {target_words} words):"""
 
             # Query the catalog with filters
             matching_courses = self.catalog_handler.query(filters)
+
+            # Upsert offered courses and constraints to graph memory
+            try:
+                if self.memory is not None and matching_courses:
+                    self.memory.upsert_offers(
+                        self._current_session_id, user_id, matching_courses
+                    )
+                    if filters:
+                        if filters.get("max_price") is not None:
+                            self.memory.upsert_constraint(
+                                self._current_session_id,
+                                "max_price",
+                                filters.get("max_price"),
+                            )
+                        if filters.get("min_price") is not None:
+                            self.memory.upsert_constraint(
+                                self._current_session_id,
+                                "min_price",
+                                filters.get("min_price"),
+                            )
+                        if filters.get("format"):
+                            self.memory.upsert_constraint(
+                                self._current_session_id,
+                                "format",
+                                filters.get("format"),
+                            )
+                        if filters.get("state"):
+                            self.memory.upsert_constraint(
+                                self._current_session_id, "state", filters.get("state")
+                            )
+            except Exception:
+                pass
 
             # Build cards payload and minimal text starter to avoid duplication with cards
             cards_payload = self.catalog_handler.build_course_cards(matching_courses)
@@ -651,6 +996,20 @@ Answer (max {target_words} words):"""
             return self._json_payload(
                 "I ran into an issue fetching that course's details. Please try again."
             )
+
+    def _memory_append_assistant_from_payload(self, payload: str) -> None:
+        if not self.memory:
+            return
+        try:
+            import json as _json
+
+            data = _json.loads(payload)
+            text = data.get("text") or ""
+            if text:
+                self.memory.append_assistant_turn(self._current_session_id, text)
+                self.memory.maybe_summarize(self._current_session_id)
+        except Exception:
+            pass
 
     def _extract_course_details(self, query: str) -> Optional[str]:
         """

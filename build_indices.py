@@ -10,6 +10,7 @@ import sys
 import logging
 from pathlib import Path
 from dotenv import load_dotenv
+import argparse
 
 # Load environment variables
 project_root = Path(__file__).parent
@@ -39,6 +40,11 @@ def main():
     os.chdir(project_root)
     logger.info(f"Working directory: {os.getcwd()}")
 
+    # Parse CLI args (prefer non-interactive usage)
+    parser = argparse.ArgumentParser(description="Build/Reload indices")
+    parser.add_argument("--rebuild", action="store_true", help="Force rebuild indices")
+    args = parser.parse_args()
+
     # Check environment variables
     if not settings.openai_api_key:
         logger.error("OPENAI_API_KEY environment variable is required")
@@ -55,6 +61,9 @@ def main():
     logger.info(f"Indices directory: {settings.indices_dir}")
     logger.info(f"OpenAI model: {settings.openai_model}")
     logger.info(f"Embedding model: {settings.openai_embedding_model}")
+    logger.info(
+        f"Chunk size: {settings.chunk_size} | Overlap: {settings.chunk_overlap}"
+    )
 
     try:
         # Initialize index builder
@@ -63,22 +72,17 @@ def main():
 
         # Check if indices already exist
         indices_dir = Path(settings.indices_dir)
-        if indices_dir.exists() and (indices_dir / "index.json").exists():
-            logger.info("Existing indices found!")
-            logger.info("Options:")
-            logger.info("1. Load existing indices (fast)")
-            logger.info("2. Rebuild indices (slow, but fresh)")
-
-            choice = input("Choose option (1 or 2): ").strip()
-
-            if choice == "2":
-                logger.info("Rebuilding indices...")
-                index = index_builder.rebuild_index()
-                logger.info("✅ Indices rebuilt successfully!")
-            else:
-                logger.info("Loading existing indices...")
-                index = index_builder.build_index(force_rebuild=False)
-                logger.info("✅ Existing indices loaded successfully!")
+        index_json = indices_dir / "index.json"
+        if args.rebuild:
+            logger.info("--rebuild flag detected. Rebuilding indices...")
+            index = index_builder.rebuild_index()
+            logger.info("✅ Indices rebuilt successfully!")
+        elif index_json.exists():
+            logger.info(
+                "Existing indices found. Loading existing indices (use --rebuild to force rebuild)..."
+            )
+            index = index_builder.build_index(force_rebuild=False)
+            logger.info("✅ Existing indices loaded successfully!")
         else:
             logger.info("No existing indices found. Building new indices...")
             index = index_builder.build_index(force_rebuild=True)
